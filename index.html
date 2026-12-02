@@ -396,14 +396,15 @@
 
 
 
-
 <!-- === BATCH 8A OF 8: PLAYBACK ENGINE & PRESETS === -->
   var frameOn = false;
   var plainAudio = document.createElement("video");
   plainAudio.setAttribute("playsinline", "");
+  plainAudio.referrerPolicy = "no-referrer";
   plainAudio.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;";
   document.body.appendChild(plainAudio);
   audio.onvolumechange = function () { plainAudio.volume = audio.volume; };
+
 
   var PRESETS = {
     warm: new Array(3, 1, -2, -5, -7), flat: new Array(0, 0, 0, 0, 0),
