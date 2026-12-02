@@ -229,7 +229,9 @@
     <button type="button" class="pbtn" id="closeAbout" style="border-radius:6px;padding:6px 14px;">Close</button>
   </div></div>
 
-    <video id="radioAudio" playsinline referrerpolicy="no-referrer" style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;"></video>
+     <video id="radioAudio" playsinline referrerpolicy="no-referrer" style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;"></video>
+  <video id="plainAudio" playsinline referrerpolicy="no-referrer" style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;"></video>
+
 
 
     <iframe id="streamFrame" referrerpolicy="no-referrer" allow="autoplay" style="display:none;position:fixed;right:12px;bottom:52px;width:230px;height:38px;z-index:50;border:1px solid #22c55e;border-radius:8px;background:#080c0a;"></iframe>
@@ -398,11 +400,7 @@
 
 <!-- === BATCH 8A OF 8: PLAYBACK ENGINE & PRESETS === -->
   var frameOn = false;
-  var plainAudio = document.createElement("video");
-  plainAudio.setAttribute("playsinline", "");
-  plainAudio.referrerPolicy = "no-referrer";
-  plainAudio.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;";
-  document.body.appendChild(plainAudio);
+    var plainAudio = $("plainAudio");
   audio.onvolumechange = function () { plainAudio.volume = audio.volume; };
 
 
