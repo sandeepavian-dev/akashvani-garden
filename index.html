@@ -425,19 +425,16 @@
     plainAudio.pause(); plainAudio.removeAttribute("src");
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
-  function tune(st) {
+
+
+    function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
     var m = st.url.match(/([a-f0-9]{16}\/[a-f0-9]{16}\.m3u8)/i);
-    var u = m ? ("https://" + "radio." + "://wavespb.com" + m[1]) : st.url;
+    var u = m ? ("https://" + "d1cvqgmbcpg5yn." + "cloudfront.net/" + m[1]) : st.url;
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-    if (isApple && u.indexOf("wavespb") !== -1) {
-      plainAudio.volume = audio.volume; plainAudio.src = u;
-      plainAudio.onplaying = function () { updateUI("LIVE"); };
-      plainAudio.play().catch(function () { updateUI("TAP PLAY"); });
-    } else if (isApple) {
+    if (isApple) {
       audio.src = u; audio.play().catch(function () { updateUI("TAP PLAY"); });
     } else if (window.Hls && window.Hls.isSupported()) {
-      if (u.indexOf("wavespb") !== -1) { playing = false; updateUI("PLAY IN SAFARI"); return; }
       var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u);
       hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
       hls.loadSource(bridge); hls.attachMedia(audio);
@@ -445,9 +442,6 @@
       hls.on(window.Hls.Events.ERROR, function (e, d) { if (d && d.fatal) { playing = false; updateUI("ERR: " + d.details); } });
     } else { updateUI("UNSUPPORTED"); }
   }
-
-
-
 
 
 
