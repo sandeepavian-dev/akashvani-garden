@@ -421,9 +421,10 @@
 
 
 
-       function tune(st) {
+         function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
-    var u = st.url.replace(/^https?:\/\/[^/]+(wavespb\.com|workers\.dev)/, "https://" + "radio." + "wavespb.com");
+    var m = st.url.match(/([a-f0-9]{16}\/[a-f0-9]{16}\.m3u8)/i);
+    var u = m ? ("https://" + "radio." + "://wavespb.com" + m[1]) : st.url;
     var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u);
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     if (isApple) {
