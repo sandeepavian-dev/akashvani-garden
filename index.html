@@ -429,23 +429,27 @@
   }
 
 
-      function tune(st) {
+        function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
+    var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
+    var cfMap = { "75c01e54cb46ad29": "d1cvqgmbcpg5yn", "39d650ca0476a1fe": "d1cvqgmbcpg5yn", "fbcc67ea837b6ea7": "d3hrxqn1tritdh", "8d920d17847ba75e": "d3hrxqn1tritdh", "8e8696f98500ad60": "d3hrxqn1tritdh", "989abf4a5fee9240": "d1tmej9eu7kw5c" };
+    var u = cfMap[id] ? ("https://" + cfMap[id] + ".cloudfront.net/" + id + "/" + id + ".m3u8") : (id ? ("https://" + "radio." + "://wavespb.com" + id + "/" + id + ".m3u8") : st.url);
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-    if (isApple && st.url.indexOf("wavespb") !== -1) {
-      plainAudio.volume = audio.volume; plainAudio.src = st.url;
+    if (isApple && u.indexOf("wavespb") !== -1) {
+      plainAudio.volume = audio.volume; plainAudio.src = u;
       plainAudio.onplaying = function () { updateUI("LIVE"); };
       plainAudio.play().catch(function () { updateUI("TAP PLAY"); });
     } else if (isApple) {
-      audio.src = st.url; audio.play().catch(function () { updateUI("TAP PLAY"); });
+      audio.src = u; audio.play().catch(function () { updateUI("TAP PLAY"); });
     } else if (window.Hls && window.Hls.isSupported()) {
-      var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(st.url);
+      var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u);
       hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
       hls.loadSource(bridge); hls.attachMedia(audio);
       hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
       hls.on(window.Hls.Events.ERROR, function (e, d) { if (d && d.fatal) { playing = false; updateUI("ERR: " + d.details); } });
     } else { updateUI("UNSUPPORTED"); }
   }
+
 
 
 
