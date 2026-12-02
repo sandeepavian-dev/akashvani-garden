@@ -418,11 +418,13 @@
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
 
-        function tune(st) {
+         function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
     var cleanUrl = st.url.replace(/^https?:\/\/[^/]+(wavespb\.com|workers\.dev)/, "https://" + "radio." + "wavespb.com");
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-    if (isApple) {
+    if (isApple && cleanUrl.indexOf("wavespb") !== -1) {
+      $("streamFrame").style.display = "block"; $("streamFrame").src = cleanUrl; frameOn = true; updateUI("LIVE (PB)");
+    } else if (isApple) {
       audio.src = cleanUrl; audio.play().catch(function () { updateUI("TAP PLAY"); });
     } else if (window.Hls && window.Hls.isSupported()) {
       var src = cleanUrl.indexOf("cloudfront") !== -1 ? ("https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(cleanUrl)) : cleanUrl;
@@ -434,6 +436,7 @@
       });
     } else { updateUI("UNSUPPORTED"); }
   }
+
 
 
 
