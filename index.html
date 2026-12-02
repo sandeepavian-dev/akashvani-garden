@@ -399,6 +399,12 @@
 
 <!-- === BATCH 8A OF 8: PLAYBACK ENGINE & PRESETS === -->
   var frameOn = false;
+  var plainAudio = document.createElement("video");
+  plainAudio.setAttribute("playsinline", "");
+  plainAudio.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;";
+  document.body.appendChild(plainAudio);
+  audio.onvolumechange = function () { plainAudio.volume = audio.volume; };
+
   var PRESETS = {
     warm: new Array(3, 1, -2, -5, -7), flat: new Array(0, 0, 0, 0, 0),
     rock: new Array(5, 2, -2, 3, 5), jazz: new Array(3, 2, -1, 2, 4),
@@ -415,20 +421,23 @@
     playing = false; frameOn = false;
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     audio.pause(); audio.removeAttribute("src");
+    plainAudio.pause(); plainAudio.removeAttribute("src");
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
-
-
-
-
-       function tune(st) {
+  function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
-    audio.removeAttribute("crossorigin");
+    var m = st.url.match(/([a-f0-9]{16}\/[a-f0-9]{16}\.m3u8)/i);
+    var u = m ? ("https://" + "radio." + "://wavespb.com" + m[1]) : st.url;
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-    if (isApple) {
-      audio.src = st.url; audio.play().catch(function () { updateUI("TAP PLAY"); });
+    if (isApple && u.indexOf("wavespb") !== -1) {
+      plainAudio.volume = audio.volume; plainAudio.src = u;
+      plainAudio.onplaying = function () { updateUI("LIVE"); };
+      plainAudio.play().catch(function () { updateUI("TAP PLAY"); });
+    } else if (isApple) {
+      audio.src = u; audio.play().catch(function () { updateUI("TAP PLAY"); });
     } else if (window.Hls && window.Hls.isSupported()) {
-      var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(st.url);
+      if (u.indexOf("wavespb") !== -1) { playing = false; updateUI("PLAY IN SAFARI"); return; }
+      var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u);
       hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
       hls.loadSource(bridge); hls.attachMedia(audio);
       hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
