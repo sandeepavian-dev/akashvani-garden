@@ -256,18 +256,17 @@
 
 
 
-  // === STATIONS LIST (Add 200+ stations below, 1 line each) ===
     var STATIONS = new Array(
     { id: "air-delhi", name: "AIR Delhi Indraprastha", pin: "Delhi", freq: "819 kHz AM", city: "New Delhi", state: "Delhi", region: "Delhi", format: "HLS - HINDI/ENG", url: CF + "airdelhi04/air004_Auto.m3u8", x: 31.8, y: 29.0 },
-    { id: "air-lucknow", name: "Akashvani Lucknow", pin: "Lucknow", freq: "747 kHz AM", city: "Lucknow", state: "Uttar Pradesh", region: "Uttar Pradesh", format: "HLS - HINDI/URDU", url: "https://cloudfront.net", x: 45.5, y: 36.2 },
+    { id: "air-lucknow", name: "Akashvani Lucknow", pin: "Lucknow", freq: "747 kHz AM", city: "Lucknow", state: "Uttar Pradesh", region: "Uttar Pradesh", format: "HLS - HINDI/URDU", url: WP + "75c01e54cb46ad29/75c01e54cb46ad29.m3u8", x: 45.5, y: 36.2 },
     { id: "kolkata-geetanjali", name: "AIR Kolkata Geetanjali", pin: "Kolkata", freq: "657 kHz AM", city: "Kolkata", state: "West Bengal", region: "West Bengal", format: "HLS - BENGALI", url: CF + "airkol01/air065_Auto.m3u8", x: 68.8, y: 47.5 },
-    { id: "air-cuttack", name: "Akashvani Cuttack", pin: "Cuttack", freq: "972 kHz AM", city: "Cuttack", state: "Odisha", region: "Odisha", format: "HLS - ODIA/HINDI", url: "https://cloudfront.net", x: 60.8, y: 55.0 },
-    { id: "air-shillong", name: "Akashvani Shillong", pin: "Shillong", freq: "864 kHz AM", city: "Shillong", state: "Meghalaya", region: "North East", format: "HLS - KHASI/HINDI", url: "https://cloudfront.net", x: 78.6, y: 39.2 },
-    { id: "jongphi-shillong", name: "FM Jongphi Shillong", pin: "Jongphi", pinDown: true, freq: "103.6 MHz FM", city: "Shillong", state: "Meghalaya", region: "North East", format: "HLS - FM STEREO", url: "https://cloudfront.net", x: 75.8, y: 40.2 },
-    { id: "air-ne-live", name: "Akashvani North East Livestream", pin: "NE Live", freq: "NE Service", city: "Guwahati / NE", state: "Meghalaya", region: "North East", format: "HLS - NE SERVICE", url: "https://wavespb.com", x: 83.5, y: 35.5 },
-    { id: "air-agartala", name: "Akashvani Agartala", pin: "Agartala", freq: "1269 kHz AM", city: "Agartala", state: "Tripura", region: "North East", format: "HLS - BENGALI/KOKBOROK", url: "https://cloudfront.net", x: 80.2, y: 44.8 },
+    { id: "air-cuttack", name: "Akashvani Cuttack", pin: "Cuttack", freq: "972 kHz AM", city: "Cuttack", state: "Odisha", region: "Odisha", format: "HLS - ODIA/HINDI", url: WP + "fbcc67ea837b6ea7/fbcc67ea837b6ea7.m3u8", x: 60.8, y: 55.0 },
+    { id: "air-shillong", name: "Akashvani Shillong", pin: "Shillong", freq: "864 kHz AM", city: "Shillong", state: "Meghalaya", region: "North East", format: "HLS - KHASI/HINDI", url: WP + "8d920d17847ba75e/8d920d17847ba75e.m3u8", x: 78.6, y: 39.2 },
+    { id: "jongphi-shillong", name: "FM Jongphi Shillong", pin: "Jongphi", pinDown: true, freq: "103.6 MHz FM", city: "Shillong", state: "Meghalaya", region: "North East", format: "HLS - FM STEREO", url: WP + "989abf4a5fee9240/989abf4a5fee9240.m3u8", x: 75.8, y: 40.2 },
+    { id: "air-ne-live", name: "Akashvani North East Livestream", pin: "NE Live", freq: "NE Service", city: "Guwahati / NE", state: "Meghalaya", region: "North East", format: "HLS - NE SERVICE", url: WP + "0ce240322bab1873/0ce240322bab1873.m3u8", x: 83.5, y: 35.5 },
+    { id: "air-agartala", name: "Akashvani Agartala", pin: "Agartala", freq: "1269 kHz AM", city: "Agartala", state: "Tripura", region: "North East", format: "HLS - BENGALI/KOKBOROK", url: WP + "8e8696f98500ad60/8e8696f98500ad60.m3u8", x: 80.2, y: 44.8 },
     { id: "air-mumbai-asmita", name: "Akashvani Marathi Mumbai Asmita", pin: "Mumbai", freq: "558 kHz AM", city: "Mumbai", state: "Maharashtra", region: "Maharashtra", format: "HLS - MARATHI", url: CF + "airmum04/air052_Auto.m3u8", x: 18.2, y: 59.5 },
-    { id: "air-pune", name: "Akashvani Pune", pin: "Pune", pinDown: true, freq: "792 kHz AM", city: "Pune", state: "Maharashtra", region: "Maharashtra", format: "HLS - MARATHI/HINDI", url: "https://cloudfront.net", x: 22.0, y: 62.0 }
+    { id: "air-pune", name: "Akashvani Pune", pin: "Pune", pinDown: true, freq: "792 kHz AM", city: "Pune", state: "Maharashtra", region: "Maharashtra", format: "HLS - MARATHI/HINDI", url: WP + "39d650ca0476a1fe/39d650ca0476a1fe.m3u8", x: 22.0, y: 62.0 }
   );
 
 
@@ -429,29 +428,31 @@
   }
 
 
-        function tune(st) {
+            function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
     var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
-    var cfMap = { "75c01e54cb46ad29": "d1cvqgmbcpg5yn", "39d650ca0476a1fe": "d1cvqgmbcpg5yn", "fbcc67ea837b6ea7": "d3hrxqn1tritdh", "8d920d17847ba75e": "d3hrxqn1tritdh", "8e8696f98500ad60": "d3hrxqn1tritdh", "989abf4a5fee9240": "d1tmej9eu7kw5c" };
-    var u = cfMap[id] ? ("https://" + cfMap[id] + ".cloudfront.net/" + id + "/" + id + ".m3u8") : (id ? ("https://" + "radio." + "://wavespb.com" + id + "/" + id + ".m3u8") : st.url);
+    var host = "radio." + "://wavespb.com";
+    if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) host = "d1cvqgmbcpg5yn." + "cloudfront.net";
+    if ("fbcc67ea837b6ea7 8d920d17847ba75e 8e8696f98500ad60".indexOf(id) !== -1) host = "d3hrxqn1tritdh." + "cloudfront.net";
+    if (id === "989abf4a5fee9240") host = "d1tmej9eu7kw5c." + "cloudfront.net";
+    var u = id ? ("https://" + host + "/" + id + "/" + id + ".m3u8") : st.url;
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-    if (isApple && u.indexOf("wavespb") !== -1) {
-      plainAudio.volume = audio.volume; plainAudio.src = u;
-      plainAudio.onplaying = function () { updateUI("LIVE"); };
-      plainAudio.play().catch(function () { updateUI("TAP PLAY"); });
-    } else if (isApple) {
+    if (isApple) {
       audio.src = u; audio.play().catch(function () { updateUI("TAP PLAY"); });
     } else if (window.Hls && window.Hls.isSupported()) {
       var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u);
+      var triedBridge = false;
       hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
-      hls.loadSource(bridge); hls.attachMedia(audio);
+      hls.loadSource(u); hls.attachMedia(audio);
       hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
-      hls.on(window.Hls.Events.ERROR, function (e, d) { if (d && d.fatal) { playing = false; updateUI("ERR: " + d.details); } });
+      hls.on(window.Hls.Events.ERROR, function (e, d) {
+        if (d && d.fatal) {
+          if (!triedBridge) { triedBridge = true; hls.loadSource(bridge); }
+          else { playing = false; updateUI("ERR: " + d.details); }
+        }
+      });
     } else { updateUI("UNSUPPORTED"); }
   }
-
-
-
 
 
 
