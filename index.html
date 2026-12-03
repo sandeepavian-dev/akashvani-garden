@@ -405,56 +405,63 @@
 
 
 
-      (function loadLiveDirectory() {
+  (function loadLiveDirectory() {
     var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
     function titleCase(s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
-    function parseList(txt) {
-      var data = JSON.parse(txt);
-      if (!Array.isArray(data)) return false;
+    function addStation(idx, nm, rawUrl, stRaw, langRaw) {
+      var stClean = titleCase((stRaw || "India").replace(/^\s+|\s+$/g, ""));
+      var reg = neStates[stClean.toLowerCase()] ? "North East" : stClean;
+      STATIONS.push({
+        id: "air-gh-" + idx,
+        name: /^(akashvani|air|fm|vb|vbs)\b/i.test(nm) ? nm : ("Akashvani " + nm),
+        pin: "", freq: "LIVE STREAM", city: stClean, state: stClean, region: reg,
+        format: "HLS - " + (langRaw || "INDIA").toUpperCase(),
+        url: rawUrl, x: 0, y: 0
+      });
+    }
+    function parseAny(txt) {
       var seen = {}, added = 0;
       for (var k = 0; k < STATIONS.length; k++) {
         var ex = getAt(STATIONS, k);
         seen[ex.name.toLowerCase().replace(/^akashvani\s+|^air\s+/, "")] = true;
       }
-      for (var i = 0; i < data.length; i++) {
-        var item = data[i];
-        var nm = (item.name || item.channel || item.title || "").replace(/^\s+|\s+$/g, "");
-        var rawUrl = "";
-        var keys = Object.keys(item || {});
-        for (var j = 0; j < keys.length; j++) {
-          var v = item[keys[j]];
-          if (typeof v === "string" && v.indexOf("http") === 0 && keys[j].toLowerCase().indexOf("epg") === -1) { rawUrl = v.trim(); break; }
+      if (txt.replace(/^\s+/, "").charAt(0) === "[") {
+        var data = JSON.parse(txt);
+        for (var i = 0; i < data.length; i++) {
+          var item = data[i], nm = (item.name || item.channel || item.title || "").replace(/^\s+|\s+$/g, ""), rawUrl = "";
+          var keys = Object.keys(item || {});
+          for (var j = 0; j < keys.length; j++) {
+            var v = item[keys[j]];
+            if (typeof v === "string" && v.indexOf("http") === 0 && keys[j].toLowerCase().indexOf("epg") === -1) { rawUrl = v.trim(); break; }
+          }
+          var norm = nm.toLowerCase().replace(/^akashvani\s+|^air\s+/, "");
+          if (!nm || !rawUrl || seen[norm]) continue;
+          seen[norm] = true; addStation(i, nm, rawUrl, item.state, item.language); added++;
         }
-        if (!nm || !rawUrl) continue;
-        var norm = nm.toLowerCase().replace(/^akashvani\s+|^air\s+/, "");
-        if (seen[norm]) continue;
-        seen[norm] = true;
-        var stClean = titleCase((item.state || "India").replace(/^\s+|\s+$/g, ""));
-        var reg = neStates[stClean.toLowerCase()] ? "North East" : stClean;
-        STATIONS.push({
-          id: "air-gh-" + i,
-          name: /^(akashvani|air|fm|vb|vbs)\b/i.test(nm) ? nm : ("Akashvani " + nm),
-          pin: "", freq: "LIVE STREAM", city: stClean, state: stClean, region: reg,
-          format: "HLS - " + (item.language || "INDIA").toUpperCase(),
-          url: rawUrl, x: 0, y: 0
-        });
-        added++;
+      } else {
+        var lines = txt.split("\n");
+        for (var r = 0; r < lines.length; r++) {
+          var cols = lines[r].split("|");
+          if (cols.length < 5) continue;
+          var cName = cols[1].replace(/^\s+|\s+$/g, ""), mUrl = cols[2].match(/\((https?:\/\/[^)]+)\)/);
+          var norm2 = cName.toLowerCase().replace(/^akashvani\s+|^air\s+/, "");
+          if (!cName || !mUrl || seen[norm2]) continue;
+          seen[norm2] = true; addStation(r, cName, mUrl[1], cols[3], cols[4]); added++;
+        }
       }
       if (added > 0) renderList();
-      return added > 0;
+      return added;
     }
-    var cdnUrl = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/stations.json";
-    var ghUrl = "https://" + ["raw", "githubusercontent", "com"].join(".") + "/codito/akashvani/master/stations.json";
-    var bridgeUrl = "https://" + ["akashvani-bridge", "sandeep-avian", "workers", "dev"].join(".") + "/?u=" + encodeURIComponent(ghUrl);
-    var sources = [cdnUrl, bridgeUrl], idx = 0;
+    var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
+    var sources = [baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
     function tryNextSource() {
-      if (idx >= sources.length) return;
+      if (idx >= sources.length) { $("srchHint").textContent = "Showing " + STATIONS.length + " stations (Live sync unavailable)."; return; }
       var xhr = new XMLHttpRequest();
       xhr.open("GET", sources[idx], true);
-      xhr.timeout = 6000;
+      xhr.timeout = 8000;
       xhr.onload = function () {
         if (xhr.status >= 200 && xhr.status < 300) {
-          try { if (parseList(xhr.responseText)) return; } catch (e) {}
+          try { if (parseAny(xhr.responseText) > 0) return; } catch (e) {}
         }
         idx++; tryNextSource();
       };
