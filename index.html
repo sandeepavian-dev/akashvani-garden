@@ -405,17 +405,22 @@
 
 
 
-       (function loadLiveDirectory() {
+         (function loadLiveDirectory() {
     var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
     function titleCase(s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
     function parseList(txt) {
-      var list = JSON.parse(txt), seen = {};
+      var list = JSON.parse(txt);
+      if (list && list.content) list = JSON.parse(atob(list.content.replace(/\s/g, "")));
+      if (!Array.isArray(list)) return false;
+      var seen = {}, added = 0;
       for (var k = 0; k < STATIONS.length; k++) {
         var ex = getAt(STATIONS, k);
         seen[ex.name.toLowerCase().replace(/^akashvani\s+|^air\s+/, "")] = true;
       }
       for (var i = 0; i < list.length; i++) {
-        var item = list[i], nm = (item.name || "").replace(/^\s+|\s+$/g, ""), rawUrl = (item.stream_url || "").replace(/^\s+|\s+$/g, "");
+        var item = list[i];
+        var nm = (item.name || item.title || "").replace(/^\s+|\s+$/g, "");
+        var rawUrl = (item.stream_url || item.url || item.streamUrl || item.stream || "").replace(/^\s+|\s+$/g, "");
         if (!nm || !rawUrl) continue;
         var norm = nm.toLowerCase().replace(/^akashvani\s+|^air\s+/, "");
         if (seen[norm]) continue;
@@ -424,22 +429,35 @@
         var reg = neStates[stClean.toLowerCase()] ? "North East" : stClean;
         STATIONS.push({
           id: "air-gh-" + i,
-          name: nm.indexOf("Akashvani") === 0 || nm.indexOf("AIR") === 0 || nm.indexOf("FM") === 0 ? nm : ("Akashvani " + nm),
+          name: /^(akashvani|air|fm|vb|vbs)\b/i.test(nm) ? nm : ("Akashvani " + nm),
           pin: "", freq: "LIVE STREAM", city: stClean, state: stClean, region: reg,
           format: "HLS - " + (item.language || "INDIA").toUpperCase(),
           url: rawUrl, x: 0, y: 0
         });
+        added++;
       }
-      renderList();
+      if (added > 0) renderList();
+      return added > 0;
     }
-    var ghUrl = "https://" + "raw." + "://githubusercontent.com";
-    var src = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(ghUrl);
-    var xhr = new XMLHttpRequest();
-    xhr.open("GET", src, true);
-    xhr.onload = function () {
-      if (xhr.status >= 200 && xhr.status < 300) { try { parseList(xhr.responseText); } catch (e) {} }
-    };
-    xhr.send();
+    var ghRaw = "https://" + "raw." + "://githubusercontent.com";
+    var sources = [
+      "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(ghRaw),
+      "https://" + "api." + "://github.com"
+    ], idx = 0;
+    function tryNextSource() {
+      if (idx >= sources.length) return;
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", sources[idx], true);
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try { if (parseList(xhr.responseText)) return; } catch (e) {}
+        }
+        idx++; tryNextSource();
+      };
+      xhr.onerror = function () { idx++; tryNextSource(); };
+      xhr.send();
+    }
+    tryNextSource();
   })();
 
 
