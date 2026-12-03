@@ -407,26 +407,84 @@
 
     (function loadLiveDirectory() {
     var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
-    var FREQ_MAP = {
-      "guwahati mahabahu": "729 kHz AM", "guwahati": "729 kHz AM", "imphal": "882 kHz AM", "aizawl": "540 kHz AM",
-      "kohima": "639 kHz AM", "gangtok": "1404 kHz AM", "siliguri": "711 kHz AM", "karnataka": "612 kHz AM",
-      "bengaluru": "612 kHz AM", "chennai": "720 kHz AM", "kerala": "1161 kHz AM", "thiruvananthapuram": "1161 kHz AM",
-      "bhopal": "1593 kHz AM", "srinagar": "1116 kHz AM", "jammu": "990 kHz AM", "hyderabad": "738 kHz AM",
-      "jaipur": "603 kHz AM", "patna": "621 kHz AM", "ahmedabad": "846 kHz AM", "ranchi": "549 kHz AM",
-      "raipur": "981 kHz AM", "shimla": "774 kHz AM", "dehradun": "102.4 MHz FM", "chandigarh": "107.2 MHz FM",
-      "panaji": "1287 kHz AM", "port blair": "684 kHz AM", "leh": "1053 kHz AM", "itanagar": "675 kHz AM",
-      "dibrugarh": "567 kHz AM", "silchar": "828 kHz AM", "tezpur": "864 kHz AM", "tura": "1233 kHz AM",
-      "jowai": "101.8 MHz FM", "passighat": "1062 kHz AM", "tawang": "1521 kHz AM", "lunglei": "100.2 MHz FM",
-      "mokokchung": "100.9 MHz FM", "nagpur": "585 kHz AM", "aurangabad": "1521 kHz AM", "kolhapur": "102.7 MHz FM",
-      "varanasi": "1242 kHz AM", "allahabad": "1026 kHz AM", "prayagraj": "1026 kHz AM", "gorakhpur": "909 kHz AM",
-      "agra": "1530 kHz AM", "kanpur": "103.7 MHz FM", "indore": "648 kHz AM", "jabalpur": "801 kHz AM",
-      "gwalior": "1386 kHz AM", "kozhikode": "684 kHz AM", "thrissur": "630 kHz AM", "kochi": "102.3 MHz FM",
-      "madurai": "1269 kHz AM", "coimbatore": "999 kHz AM", "tiruchirappalli": "936 kHz AM", "vijayawada": "837 kHz AM",
-      "visakhapatnam": "927 kHz AM", "mysuru": "100.6 MHz FM", "dharwad": "765 kHz AM", "mangaluru": "100.3 MHz FM",
-      "vividh bharati": "102.8 MHz FM", "fm gold": "100.1 MHz FM", "fm rainbow": "102.6 MHz FM", "raagam": "AIR Classical"
+
+
+       var FREQ_MAP = {
+      "guwahati mahabahu": "729 kHz AM", "guwahati": "729 kHz AM", "imphal": "882 kHz AM",
+      "aizawl": "540 kHz AM", "kohima": "639 kHz AM", "gangtok": "1404 kHz AM",
+      "siliguri": "711 kHz AM", "itanagar": "675 kHz AM", "dibrugarh": "567 kHz AM",
+      "silchar": "828 kHz AM", "tezpur": "864 kHz AM", "tura": "1233 kHz AM",
+      "jowai": "101.8 MHz FM", "passighat": "1062 kHz AM", "tawang": "1521 kHz AM",
+      "lunglei": "100.2 MHz FM", "mokokchung": "100.9 MHz FM", "haflong": "101.1 MHz FM",
+      "diphu": "100.6 MHz FM", "kokrajhar": "101.2 MHz FM", "jorhat": "103.5 MHz FM",
+      "srinagar": "1116 kHz AM", "jammu": "990 kHz AM", "leh": "1053 kHz AM",
+      "kargil": "100.1 MHz FM", "shimla": "774 kHz AM", "dharamshala": "103.4 MHz FM",
+      "chandigarh": "107.2 MHz FM", "jalandhar": "873 kHz AM", "patiala": "100.2 MHz FM",
+      "rohtak": "1143 kHz AM", "kurukshetra": "101.2 MHz FM", "hisar": "102.3 MHz FM",
+      "dehradun": "102.4 MHz FM", "almora": "999 kHz AM", "pauri": "101.5 MHz FM",
+      "jaipur": "603 kHz AM", "jodhpur": "531 kHz AM", "udaipur": "1125 kHz AM",
+      "bikaner": "1395 kHz AM", "ajmer": "603 kHz AM", "kota": "102.0 MHz FM",
+      "varanasi": "1242 kHz AM", "allahabad": "1026 kHz AM", "prayagraj": "1026 kHz AM",
+      "gorakhpur": "909 kHz AM", "agra": "1530 kHz AM", "kanpur": "103.7 MHz FM",
+      "bareilly": "100.4 MHz FM", "rampur": "891 kHz AM", "mathura": "1530 kHz AM",
+      "patna": "621 kHz AM", "bhagalpur": "1458 kHz AM", "darbhanga": "1296 kHz AM",
+      "ranchi": "549 kHz AM", "jamshedpur": "1584 kHz AM", "hazaribagh": "102.1 MHz FM",
+      "raipur": "981 kHz AM", "ambikapur": "1260 kHz AM", "jagdalpur": "756 kHz AM",
+      "bilaspur": "103.2 MHz FM", "bhopal": "1593 kHz AM", "indore": "648 kHz AM",
+      "jabalpur": "801 kHz AM", "gwalior": "1386 kHz AM", "rewa": "103.2 MHz FM",
+      "sambalpur": "101.0 MHz FM", "jeypore": "1467 kHz AM", "bhawanipatna": "1206 kHz AM",
+      "berhampur": "100.6 MHz FM", "kurseong": "102.3 MHz FM", "murshidabad": "102.2 MHz FM"
     };
+
+
+
+
+var EXTRA_FREQS = {
+      "ahmedabad": "846 kHz AM", "vadodara": "101.6 MHz FM", "rajkot": "810 kHz AM",
+      "bhuj": "1314 kHz AM", "surat": "101.1 MHz FM", "panaji": "1287 kHz AM",
+      "nagpur": "585 kHz AM", "aurangabad": "1521 kHz AM", "kolhapur": "102.7 MHz FM",
+      "sangli": "1251 kHz AM", "jalgaon": "963 kHz AM", "ratnagiri": "1143 kHz AM",
+      "parbhani": "1305 kHz AM", "solapur": "103.4 MHz FM", "satara": "103.1 MHz FM",
+      "karnataka": "612 kHz AM", "bengaluru": "612 kHz AM", "mysuru": "100.6 MHz FM",
+      "dharwad": "765 kHz AM", "mangaluru": "100.3 MHz FM", "kalaburagi": "1107 kHz AM",
+      "gulbarga": "1107 kHz AM", "bhadravati": "675 kHz AM", "hassan": "102.7 MHz FM",
+      "madikeri": "103.1 MHz FM", "karwar": "101.6 MHz FM", "ballari": "100.8 MHz FM",
+      "chennai": "720 kHz AM", "madurai": "1269 kHz AM", "coimbatore": "999 kHz AM",
+      "tiruchirappalli": "936 kHz AM", "tirunelveli": "1197 kHz AM", "nagercoil": "101.0 MHz FM",
+      "ooty": "101.8 MHz FM", "udhagamandalam": "101.8 MHz FM", "puducherry": "1215 kHz AM",
+      "kerala": "1161 kHz AM", "thiruvananthapuram": "1161 kHz AM", "kozhikode": "684 kHz AM",
+      "thrissur": "630 kHz AM", "kochi": "102.3 MHz FM", "kannur": "101.5 MHz FM",
+      "alappuzha": "576 kHz AM", "devikulam": "101.4 MHz FM", "manjeri": "102.7 MHz FM",
+      "hyderabad": "738 kHz AM", "vijayawada": "837 kHz AM", "visakhapatnam": "927 kHz AM",
+      "tirupati": "103.2 MHz FM", "kadapa": "900 kHz AM", "adilabad": "1485 kHz AM",
+      "warangal": "101.3 MHz FM", "nizamabad": "103.5 MHz FM", "kothagudem": "1485 kHz AM",
+      "port blair": "684 kHz AM", "kavaratti": "1584 kHz AM", "daman": "103.0 MHz FM"
+    };
+    for (var ek in EXTRA_FREQS) { if (EXTRA_FREQS.hasOwnProperty(ek)) FREQ_MAP[ek] = EXTRA_FREQS[ek]; }
+
+
+
+
+
     function titleCase(s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
     function getFreq(nm) {
+      var raw = nm.toLowerCase();
+      if (/news\s*24|raagam|aaradhana|dth|external|urdu\s*service/.test(raw)) return "AIR Digital";
+      if (/vividh\s*bharati|^vbs\b|^vb\b/.test(raw)) return "102.8 MHz FM / VBS";
+      if (/fm\s*gold/.test(raw)) return "100.1 MHz FM";
+      if (/fm\s*rainbow/.test(raw)) return "102.6 MHz FM";
+      var k = raw.replace(/^(akashvani|air|fm|vbs|vb)\s+/i, "").replace(/\s+(fm|am|primary|rainbow|gold|vividhbharati)$/i, "").replace(/^\s+|\s+$/g, "");
+      if (FREQ_MAP[k]) return FREQ_MAP[k];
+      var keys = Object.keys(FREQ_MAP);
+      for (var i = 0; i < keys.length; i++) { if (k.indexOf(keys[i]) === 0) return FREQ_MAP[keys[i]]; }
+      return "AIR Digital";
+    }
+
+
+
+
+
+
       var k = nm.toLowerCase().replace(/^(akashvani|air|fm)\s+/i, "").replace(/^\s+|\s+$/g, "");
       if (FREQ_MAP[k]) return FREQ_MAP[k];
       var keys = Object.keys(FREQ_MAP);
