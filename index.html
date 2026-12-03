@@ -485,12 +485,9 @@ var EXTRA_FREQS = {
 
 
 
-      var k = nm.toLowerCase().replace(/^(akashvani|air|fm)\s+/i, "").replace(/^\s+|\s+$/g, "");
-      if (FREQ_MAP[k]) return FREQ_MAP[k];
-      var keys = Object.keys(FREQ_MAP);
-      for (var i = 0; i < keys.length; i++) { if (k.indexOf(keys[i]) === 0) return FREQ_MAP[keys[i]]; }
-      return "AIR Digital";
-    }
+    
+
+
     function addStation(idx, nm, rawUrl, stRaw, langRaw) {
       var stClean = titleCase((stRaw || "India").replace(/^\s+|\s+$/g, ""));
       var reg = neStates[stClean.toLowerCase()] ? "North East" : stClean;
