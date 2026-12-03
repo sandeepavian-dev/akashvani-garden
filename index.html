@@ -405,16 +405,41 @@
 
 
 
-  (function loadLiveDirectory() {
+    (function loadLiveDirectory() {
     var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
+    var FREQ_MAP = {
+      "guwahati mahabahu": "729 kHz AM", "guwahati": "729 kHz AM", "imphal": "882 kHz AM", "aizawl": "540 kHz AM",
+      "kohima": "639 kHz AM", "gangtok": "1404 kHz AM", "siliguri": "711 kHz AM", "karnataka": "612 kHz AM",
+      "bengaluru": "612 kHz AM", "chennai": "720 kHz AM", "kerala": "1161 kHz AM", "thiruvananthapuram": "1161 kHz AM",
+      "bhopal": "1593 kHz AM", "srinagar": "1116 kHz AM", "jammu": "990 kHz AM", "hyderabad": "738 kHz AM",
+      "jaipur": "603 kHz AM", "patna": "621 kHz AM", "ahmedabad": "846 kHz AM", "ranchi": "549 kHz AM",
+      "raipur": "981 kHz AM", "shimla": "774 kHz AM", "dehradun": "102.4 MHz FM", "chandigarh": "107.2 MHz FM",
+      "panaji": "1287 kHz AM", "port blair": "684 kHz AM", "leh": "1053 kHz AM", "itanagar": "675 kHz AM",
+      "dibrugarh": "567 kHz AM", "silchar": "828 kHz AM", "tezpur": "864 kHz AM", "tura": "1233 kHz AM",
+      "jowai": "101.8 MHz FM", "passighat": "1062 kHz AM", "tawang": "1521 kHz AM", "lunglei": "100.2 MHz FM",
+      "mokokchung": "100.9 MHz FM", "nagpur": "585 kHz AM", "aurangabad": "1521 kHz AM", "kolhapur": "102.7 MHz FM",
+      "varanasi": "1242 kHz AM", "allahabad": "1026 kHz AM", "prayagraj": "1026 kHz AM", "gorakhpur": "909 kHz AM",
+      "agra": "1530 kHz AM", "kanpur": "103.7 MHz FM", "indore": "648 kHz AM", "jabalpur": "801 kHz AM",
+      "gwalior": "1386 kHz AM", "kozhikode": "684 kHz AM", "thrissur": "630 kHz AM", "kochi": "102.3 MHz FM",
+      "madurai": "1269 kHz AM", "coimbatore": "999 kHz AM", "tiruchirappalli": "936 kHz AM", "vijayawada": "837 kHz AM",
+      "visakhapatnam": "927 kHz AM", "mysuru": "100.6 MHz FM", "dharwad": "765 kHz AM", "mangaluru": "100.3 MHz FM",
+      "vividh bharati": "102.8 MHz FM", "fm gold": "100.1 MHz FM", "fm rainbow": "102.6 MHz FM", "raagam": "AIR Classical"
+    };
     function titleCase(s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+    function getFreq(nm) {
+      var k = nm.toLowerCase().replace(/^(akashvani|air|fm)\s+/i, "").replace(/^\s+|\s+$/g, "");
+      if (FREQ_MAP[k]) return FREQ_MAP[k];
+      var keys = Object.keys(FREQ_MAP);
+      for (var i = 0; i < keys.length; i++) { if (k.indexOf(keys[i]) === 0) return FREQ_MAP[keys[i]]; }
+      return "AIR Digital";
+    }
     function addStation(idx, nm, rawUrl, stRaw, langRaw) {
       var stClean = titleCase((stRaw || "India").replace(/^\s+|\s+$/g, ""));
       var reg = neStates[stClean.toLowerCase()] ? "North East" : stClean;
       STATIONS.push({
         id: "air-gh-" + idx,
         name: /^(akashvani|air|fm|vb|vbs)\b/i.test(nm) ? nm : ("Akashvani " + nm),
-        pin: "", freq: "LIVE STREAM", city: stClean, state: stClean, region: reg,
+        pin: "", freq: getFreq(nm), city: stClean, state: stClean, region: reg,
         format: "HLS - " + (langRaw || "INDIA").toUpperCase(),
         url: rawUrl, x: 0, y: 0
       });
@@ -455,7 +480,7 @@
     var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
     var sources = [baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
     function tryNextSource() {
-      if (idx >= sources.length) { $("srchHint").textContent = "Showing " + STATIONS.length + " stations (Live sync unavailable)."; return; }
+      if (idx >= sources.length) { $("srchHint").textContent = "Showing " + STATIONS.length + " stations."; return; }
       var xhr = new XMLHttpRequest();
       xhr.open("GET", sources[idx], true);
       xhr.timeout = 8000;
