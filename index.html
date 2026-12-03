@@ -405,22 +405,31 @@
 
 
 
-         (function loadLiveDirectory() {
+           (function loadLiveDirectory() {
     var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
     function titleCase(s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+    function findUrl(obj) {
+      if (!obj || typeof obj !== "object") return "";
+      var keys = Object.keys(obj);
+      for (var i = 0; i < keys.length; i++) {
+        var v = obj[keys[i]];
+        if (typeof v === "string" && /^https?:\/\//i.test(v.trim()) && keys[i].toLowerCase().indexOf("epg") === -1) return v.trim();
+      }
+      return "";
+    }
     function parseList(txt) {
-      var list = JSON.parse(txt);
-      if (list && list.content) list = JSON.parse(atob(list.content.replace(/\s/g, "")));
-      if (!Array.isArray(list)) return false;
+      var data = JSON.parse(txt);
+      if (data && data.content) data = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\s/g, "")))));
+      if (!Array.isArray(data)) return false;
       var seen = {}, added = 0;
       for (var k = 0; k < STATIONS.length; k++) {
         var ex = getAt(STATIONS, k);
         seen[ex.name.toLowerCase().replace(/^akashvani\s+|^air\s+/, "")] = true;
       }
-      for (var i = 0; i < list.length; i++) {
-        var item = list[i];
-        var nm = (item.name || item.title || "").replace(/^\s+|\s+$/g, "");
-        var rawUrl = (item.stream_url || item.url || item.streamUrl || item.stream || "").replace(/^\s+|\s+$/g, "");
+      for (var i = 0; i < data.length; i++) {
+        var item = data[i];
+        var nm = (item.name || item.channel || item.title || "").replace(/^\s+|\s+$/g, "");
+        var rawUrl = findUrl(item);
         if (!nm || !rawUrl) continue;
         var norm = nm.toLowerCase().replace(/^akashvani\s+|^air\s+/, "");
         if (seen[norm]) continue;
@@ -439,11 +448,9 @@
       if (added > 0) renderList();
       return added > 0;
     }
-    var ghRaw = "https://" + "raw." + "://githubusercontent.com";
-    var sources = [
-      "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(ghRaw),
-      "https://" + "api." + "://github.com"
-    ], idx = 0;
+    var u1 = "https://" + "raw." + "://githubusercontent.com";
+    var u2 = "https://" + "api." + "://github.com";
+    var sources = [u1, u2], idx = 0;
     function tryNextSource() {
       if (idx >= sources.length) return;
       var xhr = new XMLHttpRequest();
