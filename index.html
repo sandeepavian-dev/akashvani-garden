@@ -269,52 +269,6 @@
     { id: "air-pune", name: "Akashvani Pune", pin: "Pune", pinDown: true, freq: "792 kHz AM", city: "Pune", state: "Maharashtra", region: "Maharashtra", format: "HLS - MARATHI/HINDI", url: WP + "39d650ca0476a1fe/39d650ca0476a1fe.m3u8", x: 22.0, y: 62.0 }
   );
 
-  var PIN_CITIES = {
-    "guwahati mahabahu": { pin: "Guwahati", x: 82.0, y: 37.5, down: true },
-    "imphal": { pin: "Imphal", x: 87.2, y: 41.2 },
-    "aizawl": { pin: "Aizawl", x: 84.5, y: 45.8, down: true },
-    "kohima": { pin: "Kohima", x: 87.8, y: 38.2 },
-    "gangtok": { pin: "Gangtok", x: 72.2, y: 34.8 },
-    "siliguri": { pin: "Siliguri", x: 71.0, y: 37.2, down: true },
-    "karnataka": { pin: "Bengaluru", x: 34.5, y: 78.5 },
-    "chennai": { pin: "Chennai", x: 44.5, y: 79.0 },
-    "kerala": { pin: "Thiruvananthapuram", x: 32.0, y: 91.5 },
-    "bhopal": { pin: "Bhopal", x: 34.0, y: 47.0 },
-    "srinagar": { pin: "Srinagar", x: 26.5, y: 12.5 }
-  };
-
-  fetch("https://githubusercontent.com")
-    .then(function (r) { return r.json(); })
-    .then(function (list) {
-      var seen = {};
-      STATIONS.forEach(function (s) { seen[s.name.toLowerCase()] = true; });
-      list.forEach(function (item, i) {
-        var nm = (item.name || "").trim();
-        var rawUrl = (item.stream_url || "").trim();
-        if (!nm || !rawUrl || seen[nm.toLowerCase()]) return;
-        seen[nm.toLowerCase()] = true;
-        var stName = (item.state || "India").trim();
-        var key = nm.toLowerCase().replace(/^akashvani\s+/, "").replace(/^air\s+/, "");
-        var p = PIN_CITIES[key] || null;
-        STATIONS.push({
-          id: "air-live-" + i,
-          name: nm,
-          pin: p ? p.pin : "",
-          pinDown: p ? !!p.down : false,
-          freq: "LIVE STREAM",
-          city: p ? p.pin : stName,
-          state: stName,
-          region: stName,
-          format: "HLS - " + (item.language || "INDIA").toUpperCase(),
-          url: rawUrl,
-          x: p ? p.x : 0,
-          y: p ? p.y : 0
-        });
-      });
-      if (typeof renderList === "function") renderList();
-      if (typeof renderPins === "function") renderPins();
-    })
-    .catch(function () {});
   
 
 
