@@ -428,30 +428,36 @@
   }
 
 
-            function tune(st) {
+             function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
     var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
-    var host = "radio." + "://wavespb.com";
-    if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) host = "d1cvqgmbcpg5yn." + "cloudfront.net";
-    if ("fbcc67ea837b6ea7 8d920d17847ba75e 8e8696f98500ad60".indexOf(id) !== -1) host = "d3hrxqn1tritdh." + "cloudfront.net";
-    if (id === "989abf4a5fee9240") host = "d1tmej9eu7kw5c." + "cloudfront.net";
-    var u = id ? ("https://" + host + "/" + id + "/" + id + ".m3u8") : st.url;
+    var urls = !id ? [st.url] : [
+      "https://cloudfront.net" + id + "/" + id + ".m3u8",
+      "https://cloudfront.net" + id + "/" + id + ".m3u8",
+      "https://cloudfront.net" + id + "/" + id + ".m3u8"
+    ];
+    if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) urls.unshift(urls.splice(1, 1)[0]);
+    if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) urls.unshift(urls.splice(2, 1)[0]);
+    var idx = 0, viaBridge = false;
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-    if (isApple) {
-      audio.src = u; audio.play().catch(function () { updateUI("TAP PLAY"); });
-    } else if (window.Hls && window.Hls.isSupported()) {
-      var bridge = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u);
-      var triedBridge = false;
-      hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
-      hls.loadSource(u); hls.attachMedia(audio);
-      hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
-      hls.on(window.Hls.Events.ERROR, function (e, d) {
-        if (d && d.fatal) {
-          if (!triedBridge) { triedBridge = true; hls.loadSource(bridge); }
-          else { playing = false; updateUI("ERR: " + d.details); }
-        }
-      });
-    } else { updateUI("UNSUPPORTED"); }
+    function tryNext() {
+      if (idx >= urls.length) { playing = false; updateUI("OFF AIR"); return; }
+      var u = urls[idx];
+      if (isApple) {
+        audio.onerror = function () { idx++; tryNext(); };
+        audio.src = u; audio.play().catch(function () { updateUI("TAP PLAY"); });
+      } else if (window.Hls && window.Hls.isSupported()) {
+        if (hls) { try { hls.destroy(); } catch (e) {} }
+        var src = viaBridge ? ("https://workers.dev" + encodeURIComponent(u)) : u;
+        hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
+        hls.loadSource(src); hls.attachMedia(audio);
+        hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
+        hls.on(window.Hls.Events.ERROR, function (e, d) {
+          if (d && d.fatal) { if (!viaBridge) { viaBridge = true; tryNext(); } else { viaBridge = false; idx++; tryNext(); } }
+        });
+      } else { updateUI("UNSUPPORTED"); }
+    }
+    tryNext();
   }
 
 
