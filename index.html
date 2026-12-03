@@ -90,10 +90,6 @@
 
 
 
- 
-
-
-
 .badge { background: #1e293b; color: #7dd3fc; font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 5px; } .fav-b { background: none; border: none; font-size: 18px; cursor: pointer; }
   .bbar { position: fixed; left: 0; right: 0; bottom: 0; background: #14171e; border-top: 1px solid #323846; padding: 8px 14px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; z-index: 40; }
   .pbtn { background: #22c55e; color: #052e16; border: none; border-radius: 20px; padding: 8px 18px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 0 12px rgba(34,197,94,0.5); } .pbtn.stop { background: #ef4444; color: #fff; }
@@ -210,18 +206,55 @@
           <button type="button" class="btn" id="resetZoomBtn" style="display:none;padding:2px 8px;font-size:10.5px;color:#39ff14;border-color:#22c55e;">Reset India</button>
         </div>
         <div class="map-viewport" id="mapViewport">
-          <svg class="india-svg" id="indiaSvg" viewBox="0 0 440 505">
+
+
+
+                    <svg class="india-svg" id="indiaSvg" viewBox="0 0 440 505">
             <path d="M108,16 L130,16 L142,24 L154,20 L174,26 L194,24 L206,30 L196,40 L196,54 L208,64 L204,74 L188,78 L184,86 L174,88 L164,80 L156,86 L166,96 L176,106 L172,116 L184,124 L196,136 L190,146 L182,150 L208,166 L238,180 L268,186 L286,186 L294,176 L294,162 L304,162 L306,178 L326,182 L346,178 L354,160 L378,148 L404,136 L426,142 L430,156 L416,170 L408,188 L394,206 L384,224 L378,242 L370,242 L366,220 L356,218 L354,232 L346,226 L346,206 L326,204 L310,198 L302,204 L310,218 L314,238 L304,258 L288,272 L268,288 L248,306 L224,324 L198,346 L180,370 L170,398 L164,428 L156,458 L144,480 L132,486 L122,470 L112,440 L100,406 L90,370 L82,336 L74,300 L72,270 L56,266 L36,266 L20,252 L18,238 L34,234 L38,226 L18,224 L12,214 L24,206 L48,204 L48,194 L38,184 L44,170 L62,158 L82,148 L94,136 L96,126 L106,120 L114,108 L118,98 L112,88 L98,80 L88,72 L88,58 L104,50 L98,44 L88,36 L94,26 Z" fill="#13221c" stroke="#22c55e" stroke-width="1.5" stroke-linejoin="round" />
-            <path class="st-poly" data-st="Delhi" d="M128,140 L150,140 L150,162 L128,162 Z" />
+            <path class="st-poly" data-st="Jammu & Kashmir" d="M88,36 L104,26 L136,36 L142,66 L112,78 L88,68 Z" />
+            <path class="st-poly" data-st="Ladakh" d="M136,20 L194,24 L206,64 L174,88 L142,66 Z" />
+            <path class="st-poly" data-st="Himachal Pradesh" d="M124,74 L156,74 L164,102 L134,104 Z" />
+            <path class="st-poly" data-st="Punjab" d="M104,92 L132,92 L134,122 L106,120 Z" />
+            <path class="st-poly" data-st="Chandigarh" d="M128,104 L138,104 L138,114 L128,114 Z" />
+            <path class="st-poly" data-st="Uttarakhand" d="M156,98 L188,108 L184,132 L154,126 Z" />
+            <path class="st-poly" data-st="Haryana" d="M110,120 L138,120 L140,152 L114,150 Z" />
+            <path class="st-poly" data-st="Delhi" d="M130,140 L148,140 L148,158 L130,158 Z" />
+            <path class="st-poly" data-st="Rajasthan" d="M44,168 L114,148 L132,188 L104,224 L52,216 L38,184 Z" />
             <path class="st-poly" data-st="Uttar Pradesh" d="M144,136 L182,150 L238,180 L232,206 L184,204 L164,190 L144,166 Z" />
+            <path class="st-poly" data-st="Bihar" d="M234,180 L286,186 L284,212 L232,208 Z" />
+            <path class="st-poly" data-st="Jharkhand" d="M232,208 L284,212 L278,242 L236,238 Z" />
             <path class="st-poly" data-st="West Bengal" d="M286,186 L304,178 L310,198 L314,238 L296,248 L284,236 L294,210 Z" />
             <path class="st-poly" data-st="Odisha" d="M254,238 L296,248 L288,272 L248,292 L236,266 Z" />
-            <path class="st-poly" data-st="North East" d="M294,162 L306,162 L308,178 L346,178 L354,160 L404,136 L430,156 L394,206 L378,242 L354,232 L346,206 L310,198 Z" />
+            <path class="st-poly" data-st="Chhattisgarh" d="M204,226 L236,226 L238,284 L204,284 Z" />
+            <path class="st-poly" data-st="Madhya Pradesh" d="M104,204 L198,200 L206,246 L112,252 Z" />
+            <path class="st-poly" data-st="Gujarat" d="M14,212 L74,212 L74,268 L22,256 L18,236 L36,230 Z" />
             <path class="st-poly" data-st="Maharashtra" d="M72,256 L146,252 L176,264 L168,296 L112,304 L74,296 Z" />
+            <path class="st-poly" data-st="Goa" d="M74,322 L86,322 L86,336 L74,336 Z" />
+            <path class="st-poly" data-st="Telangana" d="M148,286 L196,286 L198,324 L152,324 Z" />
+            <path class="st-poly" data-st="Andhra Pradesh" d="M146,324 L218,314 L182,374 L144,372 Z" />
+            <path class="st-poly" data-st="Karnataka" d="M84,316 L146,316 L146,386 L104,386 L82,340 Z" />
+            <path class="st-poly" data-st="Tamil Nadu" d="M132,376 L178,376 L154,478 L134,478 Z" />
+            <path class="st-poly" data-st="Kerala" d="M102,386 L132,386 L134,478 L118,468 L102,412 Z" />
+            <path class="st-poly" data-st="North East" d="M294,162 L306,162 L308,178 L346,178 L354,160 L404,136 L430,156 L394,206 L378,242 L354,232 L346,206 L310,198 Z" />
+            <path class="st-poly ne-sub" data-st="Sikkim" d="M294,162 L306,162 L306,178 L294,178 Z" />
+            <path class="st-poly ne-sub" data-st="Arunachal Pradesh" d="M348,158 L404,136 L428,154 L406,174 L350,174 Z" />
+            <path class="st-poly ne-sub" data-st="Assam" d="M312,178 L398,172 L396,192 L364,204 L312,196 Z" />
+            <path class="st-poly ne-sub" data-st="Meghalaya" d="M322,191 L354,191 L354,204 L322,204 Z" />
+            <path class="st-poly ne-sub" data-st="Nagaland" d="M386,184 L408,184 L404,204 L384,202 Z" />
+            <path class="st-poly ne-sub" data-st="Manipur" d="M380,202 L402,202 L398,224 L378,222 Z" />
+            <path class="st-poly ne-sub" data-st="Mizoram" d="M366,218 L382,218 L378,242 L366,242 Z" />
+            <path class="st-poly ne-sub" data-st="Tripura" d="M352,214 L366,214 L366,232 L352,232 Z" />
+            <circle class="st-poly" data-st="Lakshadweep" cx="49" cy="425" r="10" />
+            <path class="st-poly" data-st="Andaman & Nicobar" d="M368,362 L392,362 L392,462 L368,462 Z" />
             <path d="M112,48 Q128,50 136,60 Q142,74 156,86 M98,80 Q122,74 142,74 M114,108 Q140,108 164,104 M120,130 Q150,136 182,150 M66,192 Q104,182 140,194 M140,148 Q146,182 174,202 M174,202 Q216,210 254,202 M52,222 Q80,234 72,270 M72,270 Q132,262 186,252 M186,252 Q236,244 276,242 M254,202 Q268,232 298,238 M224,264 Q244,282 280,268 M74,300 Q136,306 192,300 M156,304 Q160,344 192,352 M100,370 Q132,382 160,364 M116,418 Q132,442 144,480 M322,191 L354,191 L354,202 L322,202 Z" fill="none" stroke="#254235" stroke-width="0.85" pointer-events="none" />
             <circle cx="48" cy="414" r="1.6" fill="#22c55e" /><circle cx="54" cy="426" r="1.6" fill="#22c55e" /><circle cx="46" cy="436" r="1.6" fill="#22c55e" />
             <path d="M376,366 L379,386 L376,404 M378,424 L382,440 L385,456" stroke="#22c55e" stroke-width="2" stroke-linecap="round" />
           </svg>
+
+
+
+
+
           <div id="pinsLayer"></div>
         </div>
       </div>
@@ -306,26 +339,97 @@
 <!-- === BATCH 6 OF 8: DUAL VU METER, NORTH EAST & STATE ZOOM === -->
   var zoomedState = "", activeBox = new Array(0, 0, 440, 505);
   var STATE_BOXES = {
-    "Delhi": new Array(95, 105, 95, 108),
-    "Uttar Pradesh": new Array(125, 118, 145, 165),
-    "West Bengal": new Array(250, 155, 105, 120),
-    "Odisha": new Array(210, 205, 115, 130),
-    "North East": new Array(278, 126, 158, 126),
-    "Maharashtra": new Array(55, 215, 150, 170)
+    "Jammu & Kashmir":, "Ladakh":,
+    "Himachal Pradesh":, "Punjab":,
+    "Chandigarh":, "Uttarakhand":,
+    "Haryana":, "Delhi":,
+    "Rajasthan":, "Uttar Pradesh":,
+    "Bihar":, "Jharkhand":,
+    "West Bengal":, "Odisha":,
+    "Chhattisgarh":, "Madhya Pradesh":,
+    "Gujarat":, "Maharashtra":,
+    "Goa":, "Telangana":,
+    "Andhra Pradesh":, "Karnataka":,
+    "Tamil Nadu":, "Kerala":,
+    "Lakshadweep":, "Andaman & Nicobar":,
+    "North East":, "Sikkim":,
+    "Arunachal Pradesh":, "Assam":,
+    "Meghalaya":, "Nagaland":,
+    "Manipur":, "Mizoram":,
+    "Tripura": [342, 204, 34, 38]
   };
+  var CAPITALS = [
+    { st: "Jammu & Kashmir", pin: "Srinagar", key: "srinagar", x: 25.5, y: 10.5 },
+    { st: "Ladakh", pin: "Leh", key: "leh", x: 38.0, y: 11.0 },
+    { st: "Himachal Pradesh", pin: "Shimla", key: "shimla", x: 32.5, y: 18.0 },
+    { st: "Punjab", pin: "Jalandhar", key: "jalandhar", x: 27.0, y: 21.0 },
+    { st: "Chandigarh", pin: "Chandigarh", key: "chandigarh", x: 30.2, y: 21.6, down: true },
+    { st: "Uttarakhand", pin: "Dehradun", key: "dehradun", x: 38.0, y: 22.5 },
+    { st: "Haryana", pin: "Rohtak", key: "rohtak", x: 28.0, y: 27.0 },
+    { st: "Delhi", pin: "Delhi", key: "delhi", x: 31.8, y: 29.0 },
+    { st: "Rajasthan", pin: "Jaipur", key: "jaipur", x: 22.0, y: 35.5 },
+    { st: "Uttar Pradesh", pin: "Lucknow", key: "lucknow", x: 45.5, y: 36.2 },
+    { st: "Bihar", pin: "Patna", key: "patna", x: 59.0, y: 38.8 },
+    { st: "Jharkhand", pin: "Ranchi", key: "ranchi", x: 58.5, y: 44.5 },
+    { st: "West Bengal", pin: "Kolkata", key: "kolkata", x: 68.8, y: 47.5 },
+    { st: "Odisha", pin: "Cuttack", key: "cuttack", x: 60.8, y: 55.0 },
+    { st: "Chhattisgarh", pin: "Raipur", key: "raipur", x: 50.0, y: 51.0 },
+    { st: "Madhya Pradesh", pin: "Bhopal", key: "bhopal", x: 34.0, y: 46.5 },
+    { st: "Gujarat", pin: "Ahmedabad", key: "ahmedabad", x: 12.5, y: 46.5 },
+    { st: "Maharashtra", pin: "Mumbai", key: "mumbai", x: 18.2, y: 59.5 },
+    { st: "Goa", pin: "Panaji", key: "panaji", x: 18.2, y: 65.2 },
+    { st: "Telangana", pin: "Hyderabad", key: "hyderabad", x: 38.5, y: 60.5 },
+    { st: "Andhra Pradesh", pin: "Vijayawada", key: "vijayawada", x: 43.5, y: 66.5 },
+    { st: "Karnataka", pin: "Bengaluru", key: "bengaluru", x: 31.5, y: 74.5 },
+    { st: "Tamil Nadu", pin: "Chennai", key: "chennai", x: 37.5, y: 78.5 },
+    { st: "Kerala", pin: "Thiruvananthapuram", key: "thiruvananthapuram", x: 27.5, y: 89.5 },
+    { st: "Lakshadweep", pin: "Kavaratti", key: "kavaratti", x: 11.2, y: 84.0 },
+    { st: "Andaman & Nicobar", pin: "Port Blair", key: "port blair", x: 86.5, y: 81.0 },
+    { st: "Sikkim", pin: "Gangtok", key: "gangtok", x: 68.2, y: 33.6 },
+    { st: "Arunachal Pradesh", pin: "Itanagar", key: "itanagar", x: 86.0, y: 32.5 },
+    { st: "Assam", pin: "Guwahati", key: "guwahati", x: 77.5, y: 36.8 },
+    { st: "Meghalaya", pin: "Shillong", key: "shillong", x: 76.5, y: 39.2 },
+    { st: "Nagaland", pin: "Kohima", key: "kohima", x: 89.8, y: 38.2 },
+    { st: "Manipur", pin: "Imphal", key: "imphal", x: 88.5, y: 42.0 },
+    { st: "Mizoram", pin: "Aizawl", key: "aizawl", x: 85.0, y: 45.8, down: true },
+    { st: "Tripura", pin: "Agartala", key: "agartala", x: 81.2, y: 44.5 }
+  ];
+  var NE_SET = { "Assam": 1, "Arunachal Pradesh": 1, "Manipur": 1, "Meghalaya": 1, "Mizoram": 1, "Nagaland": 1, "Sikkim": 1, "Tripura": 1 };
+  function findCapStation(cap) {
+    for (var i = 0; i < STATIONS.length; i++) {
+      var s = getAt(STATIONS, i), nm = s.name.toLowerCase();
+      if (nm.indexOf(cap.key) !== -1 || (cap.key === "bengaluru" && nm.indexOf("karnataka") !== -1) || (cap.key === "thiruvananthapuram" && nm.indexOf("kerala") !== -1)) return s;
+    }
+    for (var j = 0; j < STATIONS.length; j++) { if (getAt(STATIONS, j).state === cap.st) return getAt(STATIONS, j); }
+    return null;
+  }
+  function getStateCoords(st) {
+    if (st.x && st.y) return { x: st.x, y: st.y };
+    var box = STATE_BOXES[st.state];
+    if (!box) return null;
+    var sum = 0;
+    for (var c = 0; c < st.name.length; c++) sum = (sum * 31 + st.name.charCodeAt(c)) % 997;
+    var gx = box[0] + box[2] * (0.24 + ((sum % 13) / 12) * 0.52);
+    var gy = box[1] + box[3] * (0.24 + (((sum >> 3) % 11) / 10) * 0.52);
+    return { x: (gx / 440) * 100, y: (gy / 505) * 100 };
+  }
   function zoomToState(stName, keep) {
+    if (NE_SET[stName] && zoomedState !== "North East" && zoomedState !== stName && !keep) stName = "North East";
     var svg = $("indiaSvg"), polys = document.querySelectorAll(".st-poly");
     for (var i = 0; i < polys.length; i++) {
-      var p = polys.item(i); p.setAttribute("class", p.getAttribute("data-st") === stName ? "st-poly active-st" : "st-poly");
+      var p = polys.item(i);
+      p.setAttribute("class", p.getAttribute("data-st") === stName ? "st-poly active-st" : "st-poly");
     }
     if (!stName || !STATE_BOXES[stName] || (!keep && zoomedState === stName)) {
       zoomedState = ""; activeBox = new Array(0, 0, 440, 505); svg.setAttribute("viewBox", "0 0 440 505");
-      $("mapTitle").textContent = "India Transmitter Map (Tap State / NE to Zoom)"; $("resetZoomBtn").style.display = "none";
-      renderPins(); return;
+      $("mapTitle").textContent = "India Transmitter Map (Tap State / Capital to Zoom)";
+      $("resetZoomBtn").style.display = "none"; renderPins(); return;
     }
     zoomedState = stName; activeBox = STATE_BOXES[stName]; svg.setAttribute("viewBox", activeBox.join(" "));
-    $("mapTitle").textContent = (stName === "North East" ? "North Eastern States" : stName) + " (Zoomed)";
-    $("resetZoomBtn").style.display = "inline-block"; $("srchIn").value = stName; renderList(); renderPins();
+    $("mapTitle").textContent = (stName === "North East" ? "North Eastern States (Tap State to Zoom)" : stName) + " (Zoomed)";
+    $("resetZoomBtn").style.display = "inline-block";
+    if (!keep) { $("srchIn").value = stName; renderList(); }
+    renderPins();
   }
   function initVU() {
     $("vuL").innerHTML = ""; $("vuR").innerHTML = "";
@@ -345,26 +449,50 @@
     $("ndlL").style.webkitTransform = "rotate(" + degL + "deg)"; $("ndlL").style.transform = "rotate(" + degL + "deg)";
     $("ndlR").style.webkitTransform = "rotate(" + degR + "deg)"; $("ndlR").style.transform = "rotate(" + degR + "deg)";
   }
-
-
-
-    function renderPins() {
+  function addPinEl(layer, bx, by, bw, bh, xPct, yPct, label, isAct, down, onTap) {
+    var sx = (xPct / 100) * 440, sy = (yPct / 100) * 505;
+    var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
+    if (px < -4 || px > 104 || py < -4 || py > 104) return;
+    var pin = document.createElement("div");
+    pin.className = "map-pin" + (isAct ? " active" : "");
+    pin.style.left = px.toFixed(1) + "%"; pin.style.top = py.toFixed(1) + "%";
+    var ex = (down && !zoomedState) ? " style='margin-top:15px;margin-left:-12px;'" : "";
+    pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl'" + ex + ">" + label + "</span>";
+    pin.onclick = function (e) { e.stopPropagation(); onTap(); };
+    layer.appendChild(pin);
+  }
+  function renderPins() {
     var layer = $("pinsLayer"); layer.innerHTML = "";
     var bx = getAt(activeBox, 0), by = getAt(activeBox, 1), bw = getAt(activeBox, 2), bh = getAt(activeBox, 3);
-    for (var i = 0; i < STATIONS.length; i++) {
-      (function (st) {
-        if (!st.x && !st.y) { return; }
-        var sx = (st.x / 100) * 440, sy = (st.y / 100) * 505;
-        var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
-        if (px < -5 || px > 105 || py < -5 || py > 105) { return; }
-        var pin = document.createElement("div");
-        pin.className = "map-pin" + (current.id === st.id ? " active" : "");
-        pin.style.left = px.toFixed(1) + "%"; pin.style.top = py.toFixed(1) + "%";
-        var ex = (st.pinDown && !zoomedState) ? " style='margin-top:15px;margin-left:-12px;'" : "";
-        pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl'" + ex + ">" + (st.pin || st.city) + "</span>";
-        pin.onclick = function (e) { e.stopPropagation(); if (st.region) { zoomToState(st.region, true); } tune(st); };
-        layer.appendChild(pin);
-      })(getAt(STATIONS, i));
+    if (!zoomedState || zoomedState === "North East") {
+      var curInCap = false;
+      for (var i = 0; i < CAPITALS.length; i++) {
+        (function (cap) {
+          if (zoomedState === "North East" && !NE_SET[cap.st]) return;
+          var stObj = findCapStation(cap);
+          var isAct = !!(stObj && current && current.id === stObj.id);
+          if (isAct) curInCap = true;
+          addPinEl(layer, bx, by, bw, bh, cap.x, cap.y, cap.pin, isAct, cap.down, function () {
+            var target = (NE_SET[cap.st] && zoomedState !== "North East") ? "North East" : cap.st;
+            zoomToState(target, false);
+            if (stObj) tune(stObj);
+          });
+        })(CAPITALS[i]);
+      }
+      if (!curInCap && current && current.id) {
+        var ac = getStateCoords(current);
+        if (ac) addPinEl(layer, bx, by, bw, bh, ac.x, ac.y, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, false, function () { zoomToState(current.state, true); });
+      }
+    } else {
+      for (var j = 0; j < STATIONS.length; j++) {
+        (function (st) {
+          if (st.state !== zoomedState) return;
+          var pos = getStateCoords(st);
+          if (!pos) return;
+          var lbl = st.pin || st.name.replace(/^(Akashvani|AIR)\s+/i, "").slice(0, 14);
+          addPinEl(layer, bx, by, bw, bh, pos.x, pos.y, lbl, !!(current && current.id === st.id), false, function () { tune(st); });
+        })(getAt(STATIONS, j));
+      }
     }
   }
 
@@ -541,12 +669,14 @@ var EXTRA_FREQS = {
           seen[norm2] = true; addStation(r, cName, mUrl[1], cols[3], cols[4]); added++;
         }
       }
-      if (added > 0) renderList();
+
+      if (added > 0) { renderList(); renderPins(); }
       return added;
     }
     var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
     var sources = [baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
     function tryNextSource() {
+
       if (idx >= sources.length) { $("srchHint").textContent = "Showing " + STATIONS.length + " stations."; return; }
       var xhr = new XMLHttpRequest();
       xhr.open("GET", sources[idx], true);
@@ -598,8 +728,13 @@ var EXTRA_FREQS = {
     audio.pause(); audio.removeAttribute("src");
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
+
+
   function tune(st) {
-    current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
+
+    current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); if (st.state && STATE_BOXES[st.state]) { zoomToState(st.state, true); } else { renderPins(); }
+
+
     var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
     var hosts = ["d3hrxqn1tritdh", "d1cvqgmbcpg5yn", "d1tmej9eu7kw5c"];
     if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) hosts = ["d1cvqgmbcpg5yn", "d3hrxqn1tritdh", "d1tmej9eu7kw5c"];
