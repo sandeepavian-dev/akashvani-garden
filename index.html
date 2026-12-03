@@ -339,26 +339,44 @@
 <!-- === BATCH 6 OF 8: DUAL VU METER, NORTH EAST & STATE ZOOM === -->
   var zoomedState = "", activeBox = new Array(0, 0, 440, 505);
  
-  var STATE_BOXES = {
-    "Jammu & Kashmir":, "Ladakh":,
-    "Himachal Pradesh":, "Punjab":,
-    "Chandigarh":, "Uttarakhand":,
-    "Haryana":, "Delhi":,
-    "Rajasthan":, "Uttar Pradesh":,
-    "Bihar":, "Jharkhand":,
-    "West Bengal":, "Odisha":,
-    "Chhattisgarh":, "Madhya Pradesh":,
-    "Gujarat":, "Maharashtra":,
-    "Goa":, "Telangana":,
-    "Andhra Pradesh":, "Karnataka":,
-    "Tamil Nadu":, "Kerala":,
-    "Lakshadweep":, "Andaman & Nicobar":,
-    "North East":, "Sikkim":,
-    "Arunachal Pradesh":, "Assam":,
-    "Meghalaya":, "Nagaland":,
-    "Manipur":, "Mizoram":,
-    "Tripura": [342, 204, 34, 38]
+    var STATE_BOXES = {
+    "Jammu & Kashmir": new Array(80, 18, 72, 68),
+    "Ladakh": new Array(130, 14, 84, 80),
+    "Himachal Pradesh": new Array(118, 68, 54, 44),
+    "Punjab": new Array(98, 86, 44, 42),
+    "Chandigarh": new Array(118, 94, 30, 30),
+    "Uttarakhand": new Array(148, 92, 48, 48),
+    "Haryana": new Array(104, 114, 44, 46),
+    "Delhi": new Array(122, 132, 34, 34),
+    "Rajasthan": new Array(32, 142, 108, 92),
+    "Uttar Pradesh": new Array(136, 130, 110, 86),
+    "Bihar": new Array(226, 172, 68, 48),
+    "Jharkhand": new Array(224, 200, 68, 50),
+    "West Bengal": new Array(276, 172, 46, 84),
+    "Odisha": new Array(230, 232, 74, 68),
+    "Chhattisgarh": new Array(196, 220, 50, 72),
+    "Madhya Pradesh": new Array(98, 194, 116, 66),
+    "Gujarat": new Array(8, 204, 74, 72),
+    "Maharashtra": new Array(66, 246, 118, 66),
+    "Goa": new Array(66, 314, 30, 30),
+    "Telangana": new Array(142, 280, 62, 52),
+    "Andhra Pradesh": new Array(138, 308, 88, 74),
+    "Karnataka": new Array(76, 310, 78, 84),
+    "Tamil Nadu": new Array(124, 370, 62, 114),
+    "Kerala": new Array(96, 380, 46, 104),
+    "Lakshadweep": new Array(32, 405, 36, 40),
+    "Andaman & Nicobar": new Array(358, 354, 44, 116),
+    "North East": new Array(286, 130, 150, 120),
+    "Sikkim": new Array(286, 156, 28, 28),
+    "Arunachal Pradesh": new Array(342, 130, 92, 52),
+    "Assam": new Array(306, 166, 98, 46),
+    "Meghalaya": new Array(316, 184, 46, 28),
+    "Nagaland": new Array(378, 178, 36, 34),
+    "Manipur": new Array(372, 196, 36, 36),
+    "Mizoram": new Array(358, 212, 32, 36),
+    "Tripura": new Array(344, 206, 32, 34)
   };
+
 
 
   var CAPITALS = [
