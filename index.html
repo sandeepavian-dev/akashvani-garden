@@ -333,11 +333,15 @@
     $("ndlL").style.webkitTransform = "rotate(" + degL + "deg)"; $("ndlL").style.transform = "rotate(" + degL + "deg)";
     $("ndlR").style.webkitTransform = "rotate(" + degR + "deg)"; $("ndlR").style.transform = "rotate(" + degR + "deg)";
   }
-  function renderPins() {
+
+
+
+    function renderPins() {
     var layer = $("pinsLayer"); layer.innerHTML = "";
     var bx = getAt(activeBox, 0), by = getAt(activeBox, 1), bw = getAt(activeBox, 2), bh = getAt(activeBox, 3);
     for (var i = 0; i < STATIONS.length; i++) {
       (function (st) {
+        if (!st.x && !st.y) { return; }
         var sx = (st.x / 100) * 440, sy = (st.y / 100) * 505;
         var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
         if (px < -5 || px > 105 || py < -5 || py > 105) { return; }
@@ -398,6 +402,51 @@
       })(getAt(out, i));
     }
   }
+
+
+  (function loadLiveDirectory() {
+    var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
+    function titleCase(s) {
+      return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    }
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "https://githubusercontent.com", true);
+    xhr.onload = function () {
+      if (xhr.status < 200 || xhr.status >= 300) return;
+      try {
+        var list = JSON.parse(xhr.responseText), seen = {};
+        for (var k = 0; k < STATIONS.length; k++) {
+          var ex = getAt(STATIONS, k);
+          seen[ex.name.toLowerCase().replace(/^akashvani\s+|^air\s+/, "")] = true;
+        }
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i], nm = (item.name || "").replace(/^\s+|\s+$/g, ""), rawUrl = (item.stream_url || "").replace(/^\s+|\s+$/g, "");
+          if (!nm || !rawUrl) continue;
+          var norm = nm.toLowerCase().replace(/^akashvani\s+|^air\s+/, "");
+          if (seen[norm]) continue;
+          seen[norm] = true;
+          var stClean = titleCase((item.state || "India").replace(/^\s+|\s+$/g, ""));
+          var reg = neStates[stClean.toLowerCase()] ? "North East" : stClean;
+          STATIONS.push({
+            id: "air-gh-" + i,
+            name: nm.indexOf("Akashvani") === 0 || nm.indexOf("AIR") === 0 || nm.indexOf("FM") === 0 ? nm : ("Akashvani " + nm),
+            pin: "",
+            freq: "LIVE STREAM",
+            city: stClean,
+            state: stClean,
+            region: reg,
+            format: "HLS - " + (item.language || "INDIA").toUpperCase(),
+            url: rawUrl,
+            x: 0,
+            y: 0
+          });
+        }
+        renderList();
+      } catch (e) {}
+    };
+    xhr.send();
+  })();
+
 
 
 
