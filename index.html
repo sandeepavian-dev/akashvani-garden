@@ -404,7 +404,7 @@
   }
 
 
-    (function loadLiveDirectory() {
+      (function loadLiveDirectory() {
     var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
     function titleCase(s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
     function parseList(txt) {
@@ -431,22 +431,13 @@
       }
       renderList();
     }
-    var urls = [
-      "https://jsdelivr.net",
-      "https://githubusercontent.com"
-    ], idx = 0;
-    function tryFetch() {
-      if (idx >= urls.length) return;
-      var xhr = new XMLHttpRequest();
-      xhr.open("GET", urls[idx], true);
-      xhr.onload = function () {
-        if (xhr.status >= 200 && xhr.status < 300) { try { parseList(xhr.responseText); return; } catch (e) {} }
-        idx++; tryFetch();
-      };
-      xhr.onerror = function () { idx++; tryFetch(); };
-      xhr.send();
-    }
-    tryFetch();
+    var src = "https://workers.dev" + encodeURIComponent("https://githubusercontent.com");
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", src, true);
+    xhr.onload = function () {
+      if (xhr.status >= 200 && xhr.status < 300) { try { parseList(xhr.responseText); } catch (e) {} }
+    };
+    xhr.send();
   })();
 
 
