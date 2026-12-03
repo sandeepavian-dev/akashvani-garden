@@ -419,36 +419,35 @@
     $("bNow").textContent = (playing ? "ON AIR: " : "READY: ") + current.name;
     var pb = $("playBtn"); pb.innerHTML = playing ? "■ STOP" : "▶ PLAY"; pb.className = playing ? "pbtn stop" : "pbtn";
   }
-  function stopStream() {
+
+
+
+    function stopStream() {
     playing = false; frameOn = false;
+    audio.onerror = null;
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     audio.pause(); audio.removeAttribute("src");
-    plainAudio.pause(); plainAudio.removeAttribute("src");
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
-
-
-             function tune(st) {
+  function tune(st) {
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); renderPins();
     var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
-    var urls = !id ? [st.url] : [
-      "https://cloudfront.net" + id + "/" + id + ".m3u8",
-      "https://cloudfront.net" + id + "/" + id + ".m3u8",
-      "https://cloudfront.net" + id + "/" + id + ".m3u8"
-    ];
-    if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) urls.unshift(urls.splice(1, 1)[0]);
-    if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) urls.unshift(urls.splice(2, 1)[0]);
+    var hosts = ["d3hrxqn1tritdh", "d1cvqgmbcpg5yn", "d1tmej9eu7kw5c"];
+    if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) hosts = ["d1cvqgmbcpg5yn", "d3hrxqn1tritdh", "d1tmej9eu7kw5c"];
+    if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) hosts = ["d1tmej9eu7kw5c", "d1cvqgmbcpg5yn", "d3hrxqn1tritdh"];
     var idx = 0, viaBridge = false;
     var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     function tryNext() {
-      if (idx >= urls.length) { playing = false; updateUI("OFF AIR"); return; }
-      var u = urls[idx];
+      if (!playing) return;
+      if (!id && idx > 0 || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
+      var u = !id ? st.url : ("https://" + hosts[idx] + ".cloudfront.net/" + id + "/" + id + ".m3u8");
       if (isApple) {
-        audio.onerror = function () { idx++; tryNext(); };
-        audio.src = u; audio.play().catch(function () { updateUI("TAP PLAY"); });
+        audio.src = u;
+        audio.onerror = function () { if (audio.src === u) { idx++; tryNext(); } };
+        audio.play().catch(function () { updateUI("TAP PLAY"); });
       } else if (window.Hls && window.Hls.isSupported()) {
         if (hls) { try { hls.destroy(); } catch (e) {} }
-        var src = viaBridge ? ("https://workers.dev" + encodeURIComponent(u)) : u;
+        var src = viaBridge ? ("https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u)) : u;
         hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
