@@ -404,7 +404,8 @@
   }
 
 
-      (function loadLiveDirectory() {
+
+       (function loadLiveDirectory() {
     var neStates = { "assam": 1, "arunachal pradesh": 1, "manipur": 1, "meghalaya": 1, "mizoram": 1, "nagaland": 1, "sikkim": 1, "tripura": 1 };
     function titleCase(s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
     function parseList(txt) {
@@ -431,7 +432,8 @@
       }
       renderList();
     }
-    var src = "https://workers.dev" + encodeURIComponent("https://githubusercontent.com");
+    var ghUrl = "https://" + "raw." + "://githubusercontent.com";
+    var src = "https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(ghUrl);
     var xhr = new XMLHttpRequest();
     xhr.open("GET", src, true);
     xhr.onload = function () {
