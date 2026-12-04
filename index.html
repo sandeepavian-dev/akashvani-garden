@@ -94,9 +94,27 @@
   .bbar { position: fixed; left: 0; right: 0; bottom: 0; background: #14171e; border-top: 1px solid #323846; padding: 8px 14px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; z-index: 40; }
   .pbtn { background: #22c55e; color: #052e16; border: none; border-radius: 20px; padding: 8px 18px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 0 12px rgba(34,197,94,0.5); } .pbtn.stop { background: #ef4444; color: #fff; }
   .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.78); z-index: 80; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; padding: 14px; } .modal.open { display: -webkit-flex; display: flex; } .mbox { background: #181b22; border: 1px solid #374151; border-radius: 10px; max-width: 440px; width: 100%; padding: 16px; }
+  
+ 
+.sig-brush { font-family: "Brush Script MT", "Apple Chancery", "Snell Roundhand", cursive; font-size: 16px; color: #39ff14; font-weight: 400; letter-spacing: 0.4px; }
+  .callsign-glow { font-family: monospace; font-size: 11px; font-weight: 800; color: #39ff14; background: rgba(57,255,20,0.12); border: 1px solid rgba(57,255,20,0.45); border-radius: 4px; padding: 1px 6px; margin-left: 6px; text-shadow: 0 0 7px rgba(57,255,20,0.75); box-shadow: 0 0 8px rgba(57,255,20,0.25); }
+  @media (min-width: 901px) {
+    html, body { height: 100%; overflow: hidden; padding-bottom: 0; }
+    .topbar { height: 52px; padding: 6px 16px; }
+    .container { max-width: 1440px; width: 100%; height: calc(100vh - 96px); margin: 0 auto; padding: 10px 14px; display: -webkit-flex; display: flex; gap: 14px; }
+    .left-col { -webkit-flex: 0 0 47%; flex: 0 0 47%; height: 100%; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+    .right-col { -webkit-flex: 1; flex: 1; height: 100%; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; gap: 10px; min-width: 0; }
+    .map-card { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; min-height: 0; }
+    .map-viewport { -webkit-flex: 1; flex: 1; max-width: none; width: 100%; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; min-height: 0; }
+    .india-svg { width: auto; height: 100%; max-width: 100%; max-height: 100%; }
+    .console { margin-bottom: 0; padding: 10px 12px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+    .dir-card { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; min-height: 0; }
+    .st-list { -webkit-flex: 1; flex: 1; overflow-y: auto; padding-right: 4px; min-height: 0; }
+  }
   @media (max-width: 640px) { .vol-wrap { border-left: none; border-top: 1px solid #2a2f3a; padding-left: 0; padding-top: 9px; } .b-now { display: none; } }
 </style>
 </head>
+
 
 
 
@@ -116,16 +134,23 @@
           <line x1="16" y1="21" x2="16" y2="28" stroke="#39ff14" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </div>
-      <div>
+
+            <div>
         <div class="brand-title">Akashvani Garden</div>
-        <div class="brand-sub"><span class="c-green">ShandyBrandy</span> <span class="c-grey">(Sandeep Acharya)</span></div>
+        <div class="brand-sub"><span class="sig-brush">ShandyBrandy</span> <span class="c-grey">(Sandeep Acharya)</span> <span class="callsign-glow">VU3TQT</span></div>
       </div>
+
+
     </div>
+
     <button type="button" class="btn" id="openAbout">About</button>
   </header>
 
-  <main class="container">
-    <section class="console">
+   <main class="container">
+    <div class="right-col">
+      <section class="console">
+
+
       <div class="row-wrap">
         <div class="vfd">
           <div class="vfd-top">
@@ -190,18 +215,15 @@
           <input type="range" class="sldr vol" id="volSldr" min="0" max="100" value="85">
         </div>
       </div>
-    </section>
 
-
-
-
-
-
+            </section>
 
 <!-- === BATCH 4 OF 8: GOVT OF INDIA POLITICAL MAP & DIRECTORY === -->
-    <section class="work">
-      <div class="card">
+    <div class="left-col">
+      <div class="card map-card">
         <div class="c-hdr">
+
+
           <span id="mapTitle">India Transmitter Map (Tap State / NE to Zoom)</span>
           <button type="button" class="btn" id="resetZoomBtn" style="display:none;padding:2px 8px;font-size:10.5px;color:#39ff14;border-color:#22c55e;">Reset India</button>
         </div>
@@ -255,17 +277,23 @@
 
 
 
-          <div id="pinsLayer"></div>
+                    <div id="pinsLayer"></div>
         </div>
       </div>
-      <div class="card">
-        <div class="c-hdr">Akashvani Station Directory</div>
+    </div>
+    <div class="card dir-card">
+      <div class="c-hdr">Akashvani Station Directory</div>
+
+
         <div class="s-row"><input type="text" id="srchIn" class="s-in" placeholder="Search station, city (e.g. Calcutta), or state..."><button type="button" id="favTog" class="btn fav-tog">&#10084;&#65039; Favs</button></div>
         <div id="srchHint" style="font-size:11px;color:#9ca3af;margin-bottom:8px;">Showing verified stations.</div>
-        <div class="st-list" id="stList"></div>
+
+                <div class="st-list" id="stList"></div>
       </div>
-    </section>
+    </div>
   </main>
+
+
   <div class="bbar">
     <div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:12px;"><button type="button" class="pbtn" id="playBtn">&#9654; PLAY</button><div style="font-size:12px;"><span class="c-green">ShandyBrandy</span> <span class="c-grey">(Sandeep Acharya)</span></div></div>
     <div class="b-now" id="bNow" style="font-size:12px;color:#9ca3af;">Ready - Tap any station or Play</div>
