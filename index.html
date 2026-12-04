@@ -80,7 +80,9 @@
 
   .map-viewport { position: relative; width: 100%; max-width: 400px; margin: 0 auto; overflow: hidden; border-radius: 8px; background: #0d1311; border: 1px solid #1f2d27; }
   .india-svg { width: 100%; height: auto; display: block; }
-  .st-poly { fill: transparent; stroke: none; cursor: pointer; } .st-poly:hover { fill: rgba(57,255,20,0.08); } .st-poly.active-st { fill: rgba(57,255,20,0.14); stroke: #39ff14; stroke-width: 1.1; }
+
+   .st-poly { fill: transparent; stroke: none; vector-effect: non-scaling-stroke; cursor: pointer; } .st-poly:hover { fill: rgba(57,255,20,0.08); } .st-poly.active-st { fill: rgba(57,255,20,0.14); stroke: #39ff14; stroke-width: 1.2; }
+
 
 
   #pinsLayer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; } .map-pin { position: absolute; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); cursor: pointer; z-index: 5; pointer-events: auto; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
@@ -254,7 +256,7 @@
 
 
 
-                            <svg class="india-svg" id="indiaSvg" viewBox="0 0 440 505" preserveAspectRatio="none">
+                                     <svg class="india-svg" id="indiaSvg" viewBox="0 0 440 505">
 
             <path d="M108,16 L130,16 L142,24 L154,20 L174,26 L194,24 L206,30 L196,40 L196,54 L208,64 L204,74 L188,78 L184,86 L174,88 L164,80 L156,86 L166,96 L176,106 L172,116 L184,124 L196,136 L190,146 L182,150 L208,166 L238,180 L268,186 L286,186 L294,176 L294,162 L304,162 L306,178 L326,182 L346,178 L354,160 L378,148 L404,136 L426,142 L430,156 L416,170 L408,188 L394,206 L384,224 L378,242 L370,242 L366,220 L356,218 L354,232 L346,226 L346,206 L326,204 L310,198 L302,204 L310,218 L314,238 L304,258 L288,272 L268,288 L248,306 L224,324 L198,346 L180,370 L170,398 L164,428 L156,458 L144,480 L132,486 L122,470 L112,440 L100,406 L90,370 L82,336 L74,300 L72,270 L56,266 L36,266 L20,252 L18,238 L34,234 L38,226 L18,224 L12,214 L24,206 L48,204 L48,194 L38,184 L44,170 L62,158 L82,148 L94,136 L96,126 L106,120 L114,108 L118,98 L112,88 L98,80 L88,72 L88,58 L104,50 L98,44 L88,36 L94,26 Z" fill="#13221c" stroke="#22c55e" stroke-width="1.5" stroke-linejoin="round" />
             <path class="st-poly" data-st="Jammu & Kashmir" d="M88,36 L104,26 L136,36 L142,66 L112,78 L88,68 Z" />
@@ -526,35 +528,21 @@
   }
 
   
- function addPinEl(layer, bx, by, bw, bh, xPct, yPct, label, isAct, down, onTap) {
-
-       var ns = "http://" + "www.w3.org/2000/svg", sx = (xPct / 100) * 440, sy = (yPct / 100) * 505, sc = bw / 440;
-
-
-    var g = document.createElementNS(ns, "g"); g.setAttribute("style", "cursor:pointer;");
-    var c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", sx.toFixed(1)); c.setAttribute("cy", sy.toFixed(1)); c.setAttribute("r", (4.2 * sc).toFixed(2));
-    c.setAttribute("fill", isAct ? "#ffffff" : "#39ff14"); c.setAttribute("stroke", isAct ? "#39ff14" : "#052e16");
-    c.setAttribute("stroke-width", (1.3 * sc).toFixed(2));
-    var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", (sx + ((down && !zoomedState) ? -8 * sc : 6 * sc)).toFixed(1));
-    t.setAttribute("y", (sy + ((down && !zoomedState) ? 11 * sc : 3 * sc)).toFixed(1));
-    t.setAttribute("fill", isAct ? "#ffffff" : "#d1fae5");
-    t.setAttribute("font-size", (9.2 * sc).toFixed(2)); t.setAttribute("font-weight", "700");
-    t.setAttribute("font-family", "-apple-system, Helvetica, Arial, sans-serif");
-    t.textContent = label;
-    g.appendChild(c); g.appendChild(t);
-    g.onclick = function (e) { e.stopPropagation(); onTap(); };
-    layer.appendChild(g);
+  function addPinEl(layer, bx, by, bw, bh, xPct, yPct, label, isAct, down, onTap) {
+    var sx = (xPct / 100) * 440, sy = (yPct / 100) * 505;
+    var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
+    if (px < -4 || px > 104 || py < -4 || py > 104) return;
+    var pin = document.createElement("div");
+    pin.className = "map-pin" + (isAct ? " active" : "");
+    pin.style.left = px.toFixed(1) + "%"; pin.style.top = py.toFixed(1) + "%";
+    var ex = (down && !zoomedState) ? " style='margin-top:15px;margin-left:-12px;'" : "";
+    pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl'" + ex + ">" + label + "</span>";
+    pin.onclick = function (e) { e.stopPropagation(); onTap(); };
+    layer.appendChild(pin);
   }
   function renderPins() {
-    $("pinsLayer").innerHTML = "";
-    var svg = $("indiaSvg"), layer = $("svgPins");
-
-       if (!layer) { layer = document.createElementNS("http://" + "www.w3.org/2000/svg", "g"); layer.setAttribute("id", "svgPins"); svg.appendChild(layer); }
-
-
-    layer.innerHTML = "";
+    var oldSvgPins = $("svgPins"); if (oldSvgPins) oldSvgPins.parentNode.removeChild(oldSvgPins);
+    var layer = $("pinsLayer"); layer.innerHTML = "";
 
 
     var bx = getAt(activeBox, 0), by = getAt(activeBox, 1), bw = getAt(activeBox, 2), bh = getAt(activeBox, 3);
