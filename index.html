@@ -217,13 +217,15 @@
             <div class="eq-col"><span class="eq-v" id="ev4">0dB</span><input type="range" class="sldr eq-s" data-b="4" min="-12" max="12" value="0"><span class="eq-f">14k</span></div>
           </div>
         </div>
-        <div class="vol-wrap">
-          <div class="hw-hdr"><span style="color:#93c5fd;">Master Volume</span><span id="volTxt" class="c-green">85%</span></div>
-          <input type="range" class="sldr vol" id="volSldr" min="0" max="100" value="85">
-        </div>
-      </div>
 
-                </section>
+                  <div class="vol-wrap">
+            <div class="hw-hdr"><span style="color:#93c5fd;">Master Volume</span><span id="volTxt" class="c-green">85%</span></div>
+            <input type="range" class="sldr vol" id="volSldr" min="0" max="100" value="85">
+            <button type="button" class="alc-btn" id="boostBtn" style="margin-top:8px;padding:6px 8px;font-size:11px;">🔊 AUDIO BOOST: OFF</button>
+          </div>
+        </div>
+      </section>
+
 
 <!-- === BATCH 4 OF 8: GOVT OF INDIA POLITICAL MAP & DIRECTORY === -->
     <div class="left-col">
@@ -313,8 +315,8 @@
     <button type="button" class="pbtn" id="closeAbout" style="border-radius:6px;padding:6px 14px;">Close</button>
   </div></div>
 
-     <video id="radioAudio" playsinline referrerpolicy="no-referrer" style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;"></video>
-  <video id="plainAudio" playsinline referrerpolicy="no-referrer" style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;"></video>
+          <video id="radioAudio" crossorigin="anonymous" playsinline referrerpolicy="no-referrer" style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;"></video>
+
 
 
 
@@ -416,13 +418,13 @@
 
 
 
-  var CAPITALS = [
+    var CAPITALS = [
     { st: "Jammu & Kashmir", pin: "Srinagar", key: "srinagar", x: 25.5, y: 10.5 },
     { st: "Ladakh", pin: "Leh", key: "leh", x: 38.0, y: 11.0 },
     { st: "Himachal Pradesh", pin: "Shimla", key: "shimla", x: 32.5, y: 18.0 },
-    { st: "Punjab", pin: "Jalandhar", key: "jalandhar", x: 27.0, y: 21.0 },
-    { st: "Chandigarh", pin: "Chandigarh", key: "chandigarh", x: 30.2, y: 21.6, down: true },
-    { st: "Uttarakhand", pin: "Dehradun", key: "dehradun", x: 38.0, y: 22.5 },
+    { st: "Punjab", pin: "Jalandhar", key: "jalandhar", x: 26.2, y: 20.6 },
+    { st: "Chandigarh", pin: "Chandigarh", key: "chandigarh", x: 30.2, y: 21.8, down: true },
+    { st: "Uttarakhand", pin: "Dehradun", key: "dehradun", x: 39.2, y: 22.8 },
     { st: "Haryana", pin: "Rohtak", key: "rohtak", x: 28.0, y: 27.0 },
     { st: "Delhi", pin: "Delhi", key: "delhi", x: 31.8, y: 29.0 },
     { st: "Rajasthan", pin: "Jaipur", key: "jaipur", x: 22.0, y: 35.5 },
@@ -440,18 +442,20 @@
     { st: "Andhra Pradesh", pin: "Vijayawada", key: "vijayawada", x: 43.5, y: 66.5 },
     { st: "Karnataka", pin: "Bengaluru", key: "bengaluru", x: 31.5, y: 74.5 },
     { st: "Tamil Nadu", pin: "Chennai", key: "chennai", x: 37.5, y: 78.5 },
-    { st: "Kerala", pin: "Thiruvananthapuram", key: "thiruvananthapuram", x: 27.5, y: 89.5 },
+    { st: "Kerala", pin: "Thiruvananthapuram", key: "thiruvananthapuram", x: 26.2, y: 89.0 },
     { st: "Lakshadweep", pin: "Kavaratti", key: "kavaratti", x: 11.2, y: 84.0 },
-    { st: "Andaman & Nicobar", pin: "Port Blair", key: "port blair", x: 86.5, y: 81.0 },
+    { st: "Andaman & Nicobar", pin: "Port Blair", key: "port blair", x: 85.8, y: 76.5 },
     { st: "Sikkim", pin: "Gangtok", key: "gangtok", x: 68.2, y: 33.6 },
     { st: "Arunachal Pradesh", pin: "Itanagar", key: "itanagar", x: 86.0, y: 32.5 },
     { st: "Assam", pin: "Guwahati", key: "guwahati", x: 77.5, y: 36.8 },
     { st: "Meghalaya", pin: "Shillong", key: "shillong", x: 76.5, y: 39.2 },
-    { st: "Nagaland", pin: "Kohima", key: "kohima", x: 89.8, y: 38.2 },
+    { st: "Nagaland", pin: "Kohima", key: "kohima", x: 89.0, y: 38.2 },
     { st: "Manipur", pin: "Imphal", key: "imphal", x: 88.5, y: 42.0 },
     { st: "Mizoram", pin: "Aizawl", key: "aizawl", x: 85.0, y: 45.8, down: true },
     { st: "Tripura", pin: "Agartala", key: "agartala", x: 81.2, y: 44.5 }
   ];
+
+
   var NE_SET = { "Assam": 1, "Arunachal Pradesh": 1, "Manipur": 1, "Meghalaya": 1, "Mizoram": 1, "Nagaland": 1, "Sikkim": 1, "Tripura": 1 };
   function findCapStation(cap) {
     for (var i = 0; i < STATIONS.length; i++) {
@@ -833,20 +837,61 @@ var EXTRA_FREQS = {
 
 
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
+  var boostOn = false, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
+  function initDSP() {
+    if (acx) { if (acx.state === "suspended") acx.resume(); return; }
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      acx = new Ctx();
+      var src = acx.createMediaElementSource(audio);
+      var freqs = new Array(60, 230, 910, 3600, 14000), prev = src;
+      for (var i = 0; i < freqs.length; i++) {
+        var f = acx.createBiquadFilter();
+        f.type = i === 0 ? "lowshelf" : (i === 4 ? "highshelf" : "peaking");
+        f.frequency.value = getAt(freqs, i); f.Q.value = 1.1; f.gain.value = getAt(eqGains, i);
+        prev.connect(f); prev = f; eqFilters.push(f);
+      }
+      compNode = acx.createDynamicsCompressor();
+      compNode.threshold.value = -24; compNode.ratio.value = 1;
+      preGain = acx.createGain();
+      prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
+    } catch (e) { acx = null; }
+  }
   function setGain() {
     var v = (parseInt($("volSldr").value, 10) || 0) / 100;
-    var sum = getAt(eqGains, 0) + getAt(eqGains, 1) + getAt(eqGains, 2) + getAt(eqGains, 3) + getAt(eqGains, 4);
-    var boost = (1 + (sum / 5) * 0.015) * (alcMode > 0 ? 1.15 : 1);
-    audio.volume = Math.min(1, Math.max(0, v * boost));
+    if (acx && preGain) {
+      if (acx.state === "suspended") acx.resume();
+      for (var i = 0; i < eqFilters.length; i++) getAt(eqFilters, i).gain.value = getAt(eqGains, i);
+      if (compNode) compNode.ratio.value = alcMode > 0 ? 6 : 1;
+      preGain.gain.value = v * (boostOn ? 2.4 : 1.0) * (alcMode > 0 ? 1.25 : 1.0);
+      audio.volume = 1;
+    } else {
+      var sum = getAt(eqGains, 0) + getAt(eqGains, 1) + getAt(eqGains, 2) + getAt(eqGains, 3) + getAt(eqGains, 4);
+      var b = (1 + (sum / 5) * 0.02) * (boostOn ? 1.35 : 1) * (alcMode > 0 ? 1.15 : 1);
+      audio.volume = Math.min(1, Math.max(0, v * b));
+    }
     $("volTxt").textContent = (frameOn || $("streamFrame").style.display === "block") ? ($("volSldr").value + "% (MAC VOL)") : ($("volSldr").value + "%");
   }
+  $("boostBtn").onclick = function () {
+    initDSP(); boostOn = !boostOn;
+    this.className = boostOn ? "alc-btn orange" : "alc-btn";
+    this.textContent = boostOn ? "🔊 AUDIO BOOST: ON (+8dB)" : "🔊 AUDIO BOOST: OFF";
+    setGain();
+  };
+
+
+
   $("vuModeBtn").onclick = function () {
     analogVU = !analogVU; this.textContent = analogVU ? "VU: NEEDLE" : "VU: LED";
     this.className = analogVU ? "vu-toggle amber" : "vu-toggle";
     $("ledBox").style.display = analogVU ? "none" : "block";
     $("analogBox").className = analogVU ? "vu-box analog-wrap show" : "vu-box analog-wrap";
   };
-  $("playBtn").onclick = function () { if (playing) { stopStream(); updateUI("STOPPED"); } else { tune(current); } };
+
+  $("playBtn").onclick = function () { initDSP(); if (playing) { stopStream(); updateUI("STOPPED"); } else { tune(current); } };
+
+
   audio.addEventListener("playing", function () { playing = true; setGain(); updateUI("LIVE"); });
   audio.addEventListener("waiting", function () { if (playing) { updateUI("BUFFERING"); } });
   $("alcBtn").onclick = function () {
