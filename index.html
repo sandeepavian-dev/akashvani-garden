@@ -525,8 +525,12 @@
     $("ndlR").style.webkitTransform = "rotate(" + degR + "deg)"; $("ndlR").style.transform = "rotate(" + degR + "deg)";
   }
 
-    function addPinEl(layer, bx, by, bw, bh, xPct, yPct, label, isAct, down, onTap) {
-    var ns = "http://w3.org", sx = (xPct / 100) * 440, sy = (yPct / 100) * 505, sc = bw / 440;
+  
+ function addPinEl(layer, bx, by, bw, bh, xPct, yPct, label, isAct, down, onTap) {
+
+       var ns = "http://" + "www.w3.org/2000/svg", sx = (xPct / 100) * 440, sy = (yPct / 100) * 505, sc = bw / 440;
+
+
     var g = document.createElementNS(ns, "g"); g.setAttribute("style", "cursor:pointer;");
     var c = document.createElementNS(ns, "circle");
     c.setAttribute("cx", sx.toFixed(1)); c.setAttribute("cy", sy.toFixed(1)); c.setAttribute("r", (4.2 * sc).toFixed(2));
@@ -546,7 +550,10 @@
   function renderPins() {
     $("pinsLayer").innerHTML = "";
     var svg = $("indiaSvg"), layer = $("svgPins");
-    if (!layer) { layer = document.createElementNS("http://w3.org", "g"); layer.setAttribute("id", "svgPins"); svg.appendChild(layer); }
+
+       if (!layer) { layer = document.createElementNS("http://" + "www.w3.org/2000/svg", "g"); layer.setAttribute("id", "svgPins"); svg.appendChild(layer); }
+
+
     layer.innerHTML = "";
 
 
