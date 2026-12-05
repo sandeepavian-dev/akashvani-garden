@@ -435,44 +435,53 @@
 
 
 
-         var CAPITALS = [
-    { st: "Jammu & Kashmir", pin: "Srinagar", key: "srinagar", x: 30.2, y: 10.3 },
-    { st: "Ladakh", pin: "Leh", key: "leh", x: 40.5, y: 10.7 },
-    { st: "Himachal Pradesh", pin: "Shimla", key: "shimla", x: 36.2, y: 17.6 },
-    { st: "Punjab", pin: "Jalandhar", key: "jalandhar", x: 28.8, y: 20.0 },
-    { st: "Chandigarh", pin: "Chandigarh", key: "chandigarh", x: 32.0, y: 22.8, down: true },
-    { st: "Uttarakhand", pin: "Dehradun", key: "dehradun", x: 41.2, y: 22.6 },
-    { st: "Haryana", pin: "Rohtak", key: "rohtak", x: 31.4, y: 26.8 },
-    { st: "Delhi", pin: "Delhi", key: "delhi", x: 34.4, y: 29.5 },
-    { st: "Rajasthan", pin: "Jaipur", key: "jaipur", x: 26.8, y: 35.2 },
-    { st: "Uttar Pradesh", pin: "Lucknow", key: "lucknow", x: 46.2, y: 35.6 },
-    { st: "Bihar", pin: "Patna", key: "patna", x: 58.2, y: 38.6 },
-    { st: "Jharkhand", pin: "Ranchi", key: "ranchi", x: 57.8, y: 44.4 },
-    { st: "West Bengal", pin: "Kolkata", key: "kolkata", x: 66.4, y: 46.7 },
-    { st: "Odisha", pin: "Cuttack", key: "cuttack", x: 61.0, y: 53.1 },
-    { st: "Chhattisgarh", pin: "Raipur", key: "raipur", x: 51.0, y: 50.7 },
-    { st: "Madhya Pradesh", pin: "Bhopal", key: "bhopal", x: 37.5, y: 45.9 },
-    { st: "Gujarat", pin: "Ahmedabad", key: "ahmedabad", x: 18.8, y: 45.9 },
-    { st: "Maharashtra", pin: "Mumbai", key: "mumbai", x: 22.8, y: 58.2 },
-    { st: "Goa", pin: "Panaji", key: "panaji", x: 22.8, y: 65.1 },
-    { st: "Telangana", pin: "Hyderabad", key: "hyderabad", x: 41.0, y: 60.2 },
-    { st: "Andhra Pradesh", pin: "Vijayawada", key: "vijayawada", x: 44.6, y: 66.5 },
-    { st: "Karnataka", pin: "Bengaluru", key: "bengaluru", x: 34.2, y: 74.1 },
-    { st: "Tamil Nadu", pin: "Chennai", key: "chennai", x: 39.8, y: 78.0 },
-    { st: "Kerala", pin: "Thiruvananthapuram", key: "thiruvananthapuram", x: 33.8, y: 90.5 },
-    { st: "Lakshadweep", pin: "Kavaratti", key: "kavaratti", x: 16.5, y: 84.2 },
-    { st: "Andaman & Nicobar", pin: "Port Blair", key: "port blair", x: 82.0, y: 78.5 },
-    { st: "Sikkim", pin: "Gangtok", key: "gangtok", x: 66.4, y: 33.7 },
-    { st: "Arunachal Pradesh", pin: "Itanagar", key: "itanagar", x: 82.6, y: 32.1 },
-    { st: "Assam", pin: "Guwahati", key: "guwahati", x: 74.6, y: 36.2 },
-    { st: "Meghalaya", pin: "Shillong", key: "shillong", x: 73.8, y: 39.0 },
-    { st: "Nagaland", pin: "Kohima", key: "kohima", x: 85.0, y: 38.4 },
-    { st: "Manipur", pin: "Imphal", key: "imphal", x: 84.2, y: 42.0 },
-    { st: "Mizoram", pin: "Aizawl", key: "aizawl", x: 81.0, y: 45.5, down: true },
-    { st: "Tripura", pin: "Agartala", key: "agartala", x: 78.0, y: 44.2 }
+           var CAPITALS = [
+    { st: "Jammu & Kashmir", pin: "Srinagar", key: "srinagar", sx: 112, sy: 52 },
+    { st: "Ladakh", pin: "Leh", key: "leh", sx: 170, sy: 53 },
+    { st: "Himachal Pradesh", pin: "Shimla", key: "shimla", sx: 147, sy: 89 },
+    { st: "Punjab", pin: "Jalandhar", key: "jalandhar", sx: 114, sy: 103, align: "left" },
+    { st: "Chandigarh", pin: "Chandigarh", key: "chandigarh", sx: 133, sy: 109, align: "down" },
+    { st: "Uttarakhand", pin: "Dehradun", key: "dehradun", sx: 171, sy: 116 },
+    { st: "Haryana", pin: "Rohtak", key: "rohtak", sx: 124, sy: 135, align: "left" },
+    { st: "Delhi", pin: "Delhi", key: "delhi", sx: 139, sy: 149 },
+    { st: "Rajasthan", pin: "Jaipur", key: "jaipur", sx: 96, sy: 182 },
+    { st: "Uttar Pradesh", pin: "Lucknow", key: "lucknow", sx: 196, sy: 180 },
+    { st: "Bihar", pin: "Patna", key: "patna", sx: 259, sy: 196 },
+    { st: "Jharkhand", pin: "Ranchi", key: "ranchi", sx: 257, sy: 225 },
+    { st: "West Bengal", pin: "Kolkata", key: "kolkata", sx: 300, sy: 235 },
+    { st: "Odisha", pin: "Cuttack", key: "cuttack", sx: 272, sy: 266 },
+    { st: "Chhattisgarh", pin: "Raipur", key: "raipur", sx: 221, sy: 255 },
+    { st: "Madhya Pradesh", pin: "Bhopal", key: "bhopal", sx: 155, sy: 226 },
+    { st: "Gujarat", pin: "Ahmedabad", key: "ahmedabad", sx: 54, sy: 232 },
+    { st: "Maharashtra", pin: "Mumbai", key: "mumbai", sx: 78, sy: 286 },
+    { st: "Goa", pin: "Panaji", key: "panaji", sx: 80, sy: 329 },
+    { st: "Telangana", pin: "Hyderabad", key: "hyderabad", sx: 173, sy: 305 },
+    { st: "Andhra Pradesh", pin: "Vijayawada", key: "vijayawada", sx: 188, sy: 336 },
+    { st: "Karnataka", pin: "Bengaluru", key: "bengaluru", sx: 134, sy: 372 },
+    { st: "Tamil Nadu", pin: "Chennai", key: "chennai", sx: 168, sy: 392 },
+    { st: "Kerala", pin: "Thiruvananthapuram", key: "thiruvananthapuram", sx: 125, sy: 458 },
+    { st: "Lakshadweep", pin: "Kavaratti", key: "kavaratti", sx: 49, sy: 425 },
+    { st: "Andaman & Nicobar", pin: "Port Blair", key: "port blair", sx: 378, sy: 396 },
+    { st: "Sikkim", pin: "Gangtok", key: "gangtok", sx: 300, sy: 170 },
+    { st: "Arunachal Pradesh", pin: "Itanagar", key: "itanagar", sx: 382, sy: 158 },
+    { st: "Assam", pin: "Guwahati", key: "guwahati", sx: 342, sy: 184 },
+    { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 338, sy: 198, align: "down" },
+    { st: "Nagaland", pin: "Kohima", key: "kohima", sx: 395, sy: 194 },
+    { st: "Manipur", pin: "Imphal", key: "imphal", sx: 390, sy: 213 },
+    { st: "Mizoram", pin: "Aizawl", key: "aizawl", sx: 373, sy: 230, align: "down" },
+    { st: "Tripura", pin: "Agartala", key: "agartala", sx: 359, sy: 223, align: "left" }
   ];
+
+
   var NE_SET = { "Assam": 1, "Arunachal Pradesh": 1, "Manipur": 1, "Meghalaya": 1, "Mizoram": 1, "Nagaland": 1, "Sikkim": 1, "Tripura": 1 };
   function sameState(a, b) {
+    if (!a || !b) return false;
+    var x = a.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
+    var y = b.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
+    return x === y || (x === "jammu and kashmir" && y.indexOf("jammu") !== -1) || (x === "andaman and nicobar" && y.indexOf("andaman") !== -1);
+  }
+
+    function sameState(a, b) {
     if (!a || !b) return false;
     var x = a.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
     var y = b.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
@@ -487,21 +496,22 @@
     return null;
   }
   function getStateCoords(st, idx, total) {
+    var capMatch = null;
     for (var c = 0; c < CAPITALS.length; c++) {
-      if (sameState(CAPITALS[c].st, st.state) && st.name.toLowerCase().indexOf(CAPITALS[c].key) !== -1) {
-        return { x: CAPITALS[c].x, y: CAPITALS[c].y };
+      if (sameState(CAPITALS[c].st, st.state)) {
+        if (st.name.toLowerCase().indexOf(CAPITALS[c].key) !== -1) return { sx: CAPITALS[c].sx, sy: CAPITALS[c].sy };
+        if (!capMatch) capMatch = CAPITALS[c];
       }
     }
     var box = STATE_BOXES[st.state];
-    if (!box) return null;
-    var cols = Math.max(1, Math.min(3, Math.ceil(Math.sqrt(total))));
-    var rows = Math.max(1, Math.ceil(total / cols));
-    var col = idx % cols, row = Math.floor(idx / cols);
-    var gx = box[0] + box[2] * (0.28 + (cols > 1 ? (col / (cols - 1)) * 0.44 : 0.22));
-    var gy = box[1] + box[3] * (0.28 + (rows > 1 ? (row / (rows - 1)) * 0.44 : 0.22));
-    var rawX = (gx / 440) * 100;
-    return { x: 6.4 + rawX * 0.871, y: (gy / 505) * 100 };
+    var cx = capMatch ? capMatch.sx : (box ? box[0] + box[2] * 0.5 : 220);
+    var cy = capMatch ? capMatch.sy : (box ? box[1] + box[3] * 0.5 : 250);
+    var rx = box ? box[2] * 0.24 : 10, ry = box ? box[3] * 0.24 : 10;
+    var ang = (idx / Math.max(1, total)) * Math.PI * 2;
+    return { sx: cx + Math.cos(ang) * rx, sy: cy + Math.sin(ang) * ry };
   }
+
+
   function zoomToState(stName, keep) {
     if (NE_SET[stName] && zoomedState !== "North East" && zoomedState !== stName && !keep) stName = "North East";
     var svg = $("indiaSvg"), polys = document.querySelectorAll(".st-poly");
@@ -538,15 +548,18 @@
     $("ndlL").style.webkitTransform = "rotate(" + degL + "deg)"; $("ndlL").style.transform = "rotate(" + degL + "deg)";
     $("ndlR").style.webkitTransform = "rotate(" + degR + "deg)"; $("ndlR").style.transform = "rotate(" + degR + "deg)";
   }
-  function addPinEl(layer, bx, by, bw, bh, xPct, yPct, label, isAct, down, onTap) {
-    var sx = ((xPct - 6.4) / 0.871 / 100) * 440, sy = (yPct / 100) * 505;
+
+
+    function addPinEl(layer, bx, by, bw, bh, sx, sy, label, isAct, align, onTap) {
     var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
     if (px < -4 || px > 104 || py < -4 || py > 104) return;
     var pin = document.createElement("div");
     pin.className = "map-pin" + (isAct ? " active" : "");
     pin.style.left = px.toFixed(1) + "%"; pin.style.top = py.toFixed(1) + "%";
-    var ex = (down && !zoomedState) ? " style='margin-top:15px;margin-left:-12px;'" : "";
-    pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl'" + ex + ">" + label + "</span>";
+    var st = "background:rgba(8,12,10,0.82);padding:1px 4px;border-radius:3px;";
+    if (!zoomedState && align === "down") st += "margin-top:15px;margin-left:-14px;";
+    if (!zoomedState && align === "left") st += "margin-left:-52px;margin-top:-10px;";
+    pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "'>" + label + "</span>";
     pin.onclick = function (e) { e.stopPropagation(); onTap(); };
     layer.appendChild(pin);
   }
@@ -559,19 +572,17 @@
       for (var i = 0; i < CAPITALS.length; i++) {
         (function (cap) {
           if (zoomedState === "North East" && !NE_SET[cap.st]) return;
-          var stObj = findCapStation(cap);
-          var isAct = !!(stObj && current && current.id === stObj.id);
+          var stObj = findCapStation(cap), isAct = !!(stObj && current && current.id === stObj.id);
           if (isAct) curInCap = true;
-          addPinEl(layer, bx, by, bw, bh, cap.x, cap.y, cap.pin, isAct, cap.down, function () {
-            var target = (NE_SET[cap.st] && zoomedState !== "North East") ? "North East" : cap.st;
-            zoomToState(target, false);
+          addPinEl(layer, bx, by, bw, bh, cap.sx, cap.sy, cap.pin, isAct, cap.align, function () {
+            zoomToState((NE_SET[cap.st] && zoomedState !== "North East") ? "North East" : cap.st, false);
             if (stObj) tune(stObj);
           });
         })(CAPITALS[i]);
       }
       if (!curInCap && current && current.id) {
         var ac = getStateCoords(current, 0, 1);
-        if (ac) addPinEl(layer, bx, by, bw, bh, ac.x, ac.y, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, false, function () { zoomToState(current.state, true); });
+        if (ac) addPinEl(layer, bx, by, bw, bh, ac.sx, ac.sy, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, "", function () { zoomToState(current.state, true); });
       }
     } else {
       var stList = new Array();
@@ -580,13 +591,12 @@
         (function (st, idx) {
           var pos = getStateCoords(st, idx, stList.length);
           if (!pos) return;
-          var lbl = st.pin || st.name.replace(/^(Akashvani|AIR)\s+/i, "").slice(0, 14);
-          addPinEl(layer, bx, by, bw, bh, pos.x, pos.y, lbl, !!(current && current.id === st.id), false, function () { tune(st); });
+          var lbl = st.pin || st.name.replace(/^(Akashvani|AIR)\s+/i, "").slice(0, 13);
+          addPinEl(layer, bx, by, bw, bh, pos.sx, pos.sy, lbl, !!(current && current.id === st.id), "", function () { tune(st); });
         })(stList[k], k);
       }
     }
   }
-
 
 
 
