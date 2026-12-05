@@ -120,7 +120,8 @@
     .left-col { grid-column: 1; grid-row: 1 / 3; height: 100%; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
     .map-card { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; min-height: 0; }
 
-          .map-viewport { position: relative; -webkit-flex: none; flex: none; width: calc((100vh - 165px) * 0.871); height: calc(100vh - 165px); max-width: 100%; margin: auto; }
+              .map-viewport { position: relative; aspect-ratio: 440 / 505; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 165px); margin: auto; }
+
 
 
 
@@ -495,21 +496,19 @@
     for (var j = 0; j < STATIONS.length; j++) { if (sameState(getAt(STATIONS, j).state, cap.st)) return getAt(STATIONS, j); }
     return null;
   }
+
   function getStateCoords(st, idx, total) {
-    var capMatch = null;
-    for (var c = 0; c < CAPITALS.length; c++) {
-      if (sameState(CAPITALS[c].st, st.state)) {
-        if (st.name.toLowerCase().indexOf(CAPITALS[c].key) !== -1) return { sx: CAPITALS[c].sx, sy: CAPITALS[c].sy };
-        if (!capMatch) capMatch = CAPITALS[c];
-      }
-    }
     var box = STATE_BOXES[st.state];
-    var cx = capMatch ? capMatch.sx : (box ? box[0] + box[2] * 0.5 : 220);
-    var cy = capMatch ? capMatch.sy : (box ? box[1] + box[3] * 0.5 : 250);
-    var rx = box ? box[2] * 0.24 : 10, ry = box ? box[3] * 0.24 : 10;
-    var ang = (idx / Math.max(1, total)) * Math.PI * 2;
-    return { sx: cx + Math.cos(ang) * rx, sy: cy + Math.sin(ang) * ry };
+    if (!box) return { sx: 220, sy: 250 };
+    if (total <= 1) return { sx: box[0] + box[2] * 0.38, sy: box[1] + box[3] * 0.48 };
+    var cols = total > 5 ? 2 : 1, rows = Math.ceil(total / cols);
+    var col = idx % cols, row = Math.floor(idx / cols);
+    var xFrac = cols === 1 ? (0.24 + (row % 2) * 0.14) : (0.16 + col * 0.42);
+    var yFrac = 0.16 + (rows > 1 ? (row / (rows - 1)) * 0.68 : 0.34);
+    return { sx: box[0] + box[2] * xFrac, sy: box[1] + box[3] * yFrac };
   }
+
+
 
 
   function zoomToState(stName, keep) {
