@@ -496,42 +496,48 @@
     for (var j = 0; j < STATIONS.length; j++) { if (sameState(getAt(STATIONS, j).state, cap.st)) return getAt(STATIONS, j); }
     return null;
   }
-  var STATE_CORES = {
-    "Jammu & Kashmir": new Array(98, 42, 34, 24), "Ladakh": new Array(148, 34, 42, 36),
-    "Himachal Pradesh": new Array(134, 80, 20, 18), "Punjab": new Array(110, 98, 18, 18),
-    "Chandigarh": new Array(131, 107, 4, 4), "Uttarakhand": new Array(160, 106, 20, 18),
-    "Haryana": new Array(116, 126, 16, 18), "Delhi": new Array(132, 142, 14, 14),
-    "Rajasthan": new Array(56, 166, 56, 42), "Uttar Pradesh": new Array(154, 158, 66, 36),
-    "Bihar": new Array(240, 186, 36, 18), "Jharkhand": new Array(240, 214, 32, 20),
-    "West Bengal": new Array(293, 190, 12, 48), "Odisha": new Array(248, 248, 34, 28),
-    "Chhattisgarh": new Array(210, 234, 20, 42), "Madhya Pradesh": new Array(116, 210, 74, 30),
-    "Gujarat": new Array(32, 220, 34, 36), "Maharashtra": new Array(80, 260, 82, 34),
-    "Goa": new Array(78, 326, 5, 6), "Telangana": new Array(156, 292, 32, 24),
-    "Andhra Pradesh": new Array(156, 326, 38, 38), "Karnataka": new Array(94, 326, 42, 48),
-    "Tamil Nadu": new Array(142, 384, 24, 76), "Kerala": new Array(110, 396, 16, 62),
-    "Lakshadweep": new Array(47, 422, 4, 6), "Andaman & Nicobar": new Array(376, 372, 8, 72),
-    "Sikkim": new Array(298, 168, 4, 4), "Arunachal Pradesh": new Array(358, 152, 52, 16),
-    "Assam": new Array(322, 180, 62, 12), "Meghalaya": new Array(326, 194, 22, 6),
-    "Nagaland": new Array(390, 188, 10, 10), "Manipur": new Array(384, 206, 10, 12),
-    "Mizoram": new Array(369, 222, 8, 14), "Tripura": new Array(355, 218, 7, 10)
+
+
+   var STATE_SPINES = {
+    "Jammu & Kashmir": new Array(104, 46, 128, 62, 6), "Ladakh": new Array(152, 36, 186, 62, 10),
+    "Himachal Pradesh": new Array(136, 82, 152, 96, 4), "Punjab": new Array(112, 100, 126, 114, 4),
+    "Chandigarh": new Array(133, 109, 133, 109, 0), "Uttarakhand": new Array(162, 108, 178, 122, 4),
+    "Haryana": new Array(118, 126, 130, 144, 4), "Delhi": new Array(135, 144, 143, 154, 2),
+    "Rajasthan": new Array(64, 176, 108, 204, 10), "Uttar Pradesh": new Array(160, 162, 222, 192, 6),
+    "Bihar": new Array(242, 190, 276, 202, 4), "Jharkhand": new Array(242, 216, 270, 232, 5),
+    "West Bengal": new Array(298, 192, 302, 236, 3.5), "Odisha": new Array(250, 250, 282, 272, 8),
+    "Chhattisgarh": new Array(214, 238, 226, 274, 4), "Madhya Pradesh": new Array(122, 218, 186, 238, 7),
+    "Gujarat": new Array(36, 222, 66, 254, 10), "Maharashtra": new Array(84, 264, 158, 290, 11),
+    "Goa": new Array(80, 329, 80, 329, 0), "Telangana": new Array(158, 294, 186, 314, 7),
+    "Andhra Pradesh": new Array(192, 326, 162, 362, 7), "Karnataka": new Array(98, 328, 136, 374, 10),
+    "Tamil Nadu": new Array(155, 388, 145, 464, 5), "Kerala": new Array(114, 396, 125, 462, 2.5),
+    "Lakshadweep": new Array(49, 425, 49, 425, 0), "Andaman & Nicobar": new Array(378, 378, 381, 438, 2),
+    "Sikkim": new Array(300, 170, 300, 170, 0), "Arunachal Pradesh": new Array(360, 165, 410, 152, 4),
+    "Assam": new Array(324, 188, 384, 182, 2.5), "Meghalaya": new Array(328, 197, 348, 197, 1.5),
+    "Nagaland": new Array(394, 190, 396, 198, 1.5), "Manipur": new Array(388, 208, 392, 218, 1.5),
+    "Mizoram": new Array(372, 224, 374, 236, 1.5), "Tripura": new Array(358, 219, 360, 227, 1.5)
   };
   function getStateCoords(st, idx, total) {
-    var key = st.state;
-    if (!STATE_CORES[key]) {
-      var n = normSt(key);
-      if (n === "chhattisgarh") key = "Chhattisgarh";
-      else if (n === "andaman and nicobar") key = "Andaman & Nicobar";
-      else if (n === "jammu and kashmir") key = "Jammu & Kashmir";
-      else if (n === "delhi") key = "Delhi";
+    var k = st.state;
+    if (!STATE_SPINES[k]) {
+      var n = normSt(k);
+      if (n === "chhattisgarh") k = "Chhattisgarh";
+      else if (n === "andaman and nicobar") k = "Andaman & Nicobar";
+      else if (n === "jammu and kashmir") k = "Jammu & Kashmir";
+      else if (n === "delhi") k = "Delhi";
     }
-    var c = STATE_CORES[key];
-    if (!c) return { sx: 220, sy: 250 };
-    if (total <= 1) return { sx: c[0] + c[2] * 0.5, sy: c[1] + c[3] * 0.5 };
-    var cols = c[2] >= c[3] ? Math.min(3, Math.ceil(Math.sqrt(total))) : (total > 6 ? 2 : 1);
-    var rows = Math.ceil(total / cols), col = idx % cols, row = Math.floor(idx / cols);
-    var xf = cols > 1 ? (col / (cols - 1)) : 0.5, yf = rows > 1 ? (row / (rows - 1)) : 0.5;
-    return { sx: c[0] + c[2] * xf, sy: c[1] + c[3] * yf };
+    var sp = STATE_SPINES[k];
+    if (!sp) return { sx: 220, sy: 250 };
+    var x1 = getAt(sp, 0), y1 = getAt(sp, 1), x2 = getAt(sp, 2), y2 = getAt(sp, 3), w = getAt(sp, 4);
+    if (total <= 1) return { sx: (x1 + x2) * 0.5, sy: (y1 + y2) * 0.5 };
+    var t = idx / (total - 1), cx = x1 + (x2 - x1) * t, cy = y1 + (y2 - y1) * t;
+    var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var side = (idx % 3 === 0) ? 0 : (idx % 3 === 1 ? -1 : 1);
+    return { sx: cx + (-dy / len) * w * side, sy: cy + (dx / len) * w * side };
   }
+
+
+
   function zoomToState(stName, keep) {
     if (NE_SET[stName] && zoomedState !== "North East" && zoomedState !== stName && !keep) stName = "North East";
     var svg = $("indiaSvg"), polys = document.querySelectorAll(".st-poly"), mt = $("mapTitle");
