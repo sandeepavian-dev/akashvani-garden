@@ -437,7 +437,7 @@
 
 
 
-           var CAPITALS = [
+      var CAPITALS = [
     { st: "Jammu & Kashmir", pin: "Srinagar", key: "srinagar", sx: 112, sy: 52 },
     { st: "Ladakh", pin: "Leh", key: "leh", sx: 170, sy: 53 },
     { st: "Himachal Pradesh", pin: "Shimla", key: "shimla", sx: 147, sy: 89 },
@@ -461,36 +461,32 @@
     { st: "Andhra Pradesh", pin: "Vijayawada", key: "vijayawada", sx: 188, sy: 336 },
     { st: "Karnataka", pin: "Bengaluru", key: "bengaluru", sx: 134, sy: 372 },
     { st: "Tamil Nadu", pin: "Chennai", key: "chennai", sx: 168, sy: 392 },
-
-        { st: "Kerala", pin: "Thiruvananthapuram", key: "thiruvananthapuram", sx: 130, sy: 458 },
+    { st: "Kerala", pin: "Thiruvananthapuram", key: "thiruvananthapuram", sx: 125, sy: 458 },
     { st: "Lakshadweep", pin: "Kavaratti", key: "kavaratti", sx: 49, sy: 425 },
-    { st: "Andaman & Nicobar", pin: "Port Blair", key: "port blair", sx: 379, sy: 396 },
-
+    { st: "Andaman & Nicobar", pin: "Port Blair", key: "port blair", sx: 378, sy: 396 },
     { st: "Sikkim", pin: "Gangtok", key: "gangtok", sx: 300, sy: 170 },
     { st: "Arunachal Pradesh", pin: "Itanagar", key: "itanagar", sx: 382, sy: 158 },
     { st: "Assam", pin: "Guwahati", key: "guwahati", sx: 342, sy: 184 },
-    { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 338, sy: 198, align: "down" },
+    { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 336, sy: 196, align: "left" },
     { st: "Nagaland", pin: "Kohima", key: "kohima", sx: 395, sy: 194 },
     { st: "Manipur", pin: "Imphal", key: "imphal", sx: 390, sy: 213 },
     { st: "Mizoram", pin: "Aizawl", key: "aizawl", sx: 373, sy: 230, align: "down" },
-    { st: "Tripura", pin: "Agartala", key: "agartala", sx: 359, sy: 223, align: "left" }
+    { st: "Tripura", pin: "Agartala", key: "agartala", sx: 358, sy: 223, align: "down" }
   ];
-
-
   var NE_SET = { "Assam": 1, "Arunachal Pradesh": 1, "Manipur": 1, "Meghalaya": 1, "Mizoram": 1, "Nagaland": 1, "Sikkim": 1, "Tripura": 1 };
-  function sameState(a, b) {
-    if (!a || !b) return false;
-    var x = a.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
-    var y = b.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
-    return x === y || (x === "jammu and kashmir" && y.indexOf("jammu") !== -1) || (x === "andaman and nicobar" && y.indexOf("andaman") !== -1);
+  function normSt(s) {
+    if (!s) return "";
+    var x = s.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
+    if (x.indexOf("chhat") !== -1) return "chhattisgarh";
+    if (x.indexOf("andaman") !== -1) return "andaman and nicobar";
+    if (x.indexOf("jammu") !== -1) return "jammu and kashmir";
+    if (x === "orissa") return "odisha";
+    if (x === "uttaranchal") return "uttarakhand";
+    if (x.indexOf("dadra") !== -1 || x.indexOf("daman") !== -1) return "gujarat";
+    if (x.indexOf("puducherry") !== -1 || x.indexOf("pondicherry") !== -1) return "tamil nadu";
+    return x;
   }
-
-    function sameState(a, b) {
-    if (!a || !b) return false;
-    var x = a.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
-    var y = b.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
-    return x === y || (x === "jammu and kashmir" && y.indexOf("jammu") !== -1) || (x === "andaman and nicobar" && y.indexOf("andaman") !== -1);
-  }
+  function sameState(a, b) { return normSt(a) !== "" && normSt(a) === normSt(b); }
   function findCapStation(cap) {
     for (var i = 0; i < STATIONS.length; i++) {
       var s = getAt(STATIONS, i), nm = s.name.toLowerCase();
@@ -499,27 +495,37 @@
     for (var j = 0; j < STATIONS.length; j++) { if (sameState(getAt(STATIONS, j).state, cap.st)) return getAt(STATIONS, j); }
     return null;
   }
-
-  
   var STATE_SPINES = {
-    "Jammu & Kashmir": new Array(102, 46, 128, 64, 10), "Ladakh": new Array(152, 36, 186, 62, 14),
-    "Himachal Pradesh": new Array(136, 82, 152, 96, 6), "Punjab": new Array(112, 100, 126, 114, 6),
-    "Chandigarh": new Array(133, 109, 133, 109, 0), "Uttarakhand": new Array(162, 108, 178, 122, 6),
-    "Haryana": new Array(118, 126, 130, 144, 5), "Delhi": new Array(139, 149, 139, 149, 0),
-    "Rajasthan": new Array(64, 172, 108, 204, 18), "Uttar Pradesh": new Array(156, 158, 224, 194, 12),
-    "Bihar": new Array(242, 188, 276, 204, 7), "Jharkhand": new Array(242, 216, 270, 232, 7),
-    "West Bengal": new Array(298, 190, 302, 236, 6), "Odisha": new Array(250, 250, 282, 272, 11),
-    "Chhattisgarh": new Array(212, 236, 228, 274, 7), "Madhya Pradesh": new Array(120, 214, 188, 238, 12),
-    "Gujarat": new Array(36, 222, 66, 254, 12), "Maharashtra": new Array(84, 264, 158, 290, 13),
-    "Goa": new Array(80, 329, 80, 329, 0), "Telangana": new Array(158, 294, 186, 314, 9),
-    "Andhra Pradesh": new Array(194, 326, 160, 364, 11), "Karnataka": new Array(98, 328, 136, 374, 13),
-    "Tamil Nadu": new Array(154, 388, 144, 462, 10), "Kerala": new Array(114, 396, 125, 462, 4),
+    "Jammu & Kashmir": new Array(102, 46, 128, 64, 7), "Ladakh": new Array(152, 36, 186, 62, 11),
+    "Himachal Pradesh": new Array(136, 82, 152, 96, 4), "Punjab": new Array(112, 100, 126, 114, 4),
+    "Chandigarh": new Array(133, 109, 133, 109, 0), "Uttarakhand": new Array(162, 108, 178, 122, 4),
+    "Haryana": new Array(118, 126, 130, 144, 4), "Delhi": new Array(139, 149, 139, 149, 0),
+    "Rajasthan": new Array(64, 172, 108, 204, 13), "Uttar Pradesh": new Array(158, 162, 222, 192, 6),
+    "Bihar": new Array(242, 188, 276, 204, 5), "Jharkhand": new Array(242, 216, 270, 232, 5),
+    "West Bengal": new Array(298, 190, 302, 236, 4), "Odisha": new Array(250, 250, 282, 272, 8),
+    "Chhattisgarh": new Array(212, 236, 228, 274, 5), "Madhya Pradesh": new Array(120, 214, 188, 238, 9),
+    "Gujarat": new Array(36, 222, 66, 254, 10), "Maharashtra": new Array(84, 264, 158, 290, 11),
+    "Goa": new Array(80, 329, 80, 329, 0), "Telangana": new Array(158, 294, 186, 314, 7),
+    "Andhra Pradesh": new Array(194, 326, 160, 364, 8), "Karnataka": new Array(98, 328, 136, 374, 10),
+    "Tamil Nadu": new Array(154, 388, 144, 462, 7), "Kerala": new Array(114, 396, 125, 462, 3),
     "Lakshadweep": new Array(49, 425, 49, 425, 0), "Andaman & Nicobar": new Array(378, 376, 381, 440, 2),
-    "Sikkim": new Array(300, 170, 300, 170, 0), "Arunachal Pradesh": new Array(360, 165, 410, 152, 5),
-    "Assam": new Array(324, 188, 386, 182, 4), "Meghalaya": new Array(328, 197, 348, 197, 2),
-    "Nagaland": new Array(394, 190, 396, 198, 2), "Manipur": new Array(388, 208, 392, 218, 2),
-    "Mizoram": new Array(372, 224, 374, 236, 2), "Tripura": new Array(358, 219, 360, 227, 2)
+    "Sikkim": new Array(300, 170, 300, 170, 0), "Arunachal Pradesh": new Array(360, 165, 410, 152, 4),
+    "Assam": new Array(324, 188, 386, 182, 3), "Meghalaya": new Array(326, 197, 349, 197, 1.5),
+    "Nagaland": new Array(394, 190, 396, 198, 1.5), "Manipur": new Array(388, 208, 392, 218, 1.5),
+    "Mizoram": new Array(372, 224, 374, 236, 1.5), "Tripura": new Array(358, 219, 360, 227, 1.5)
   };
+  function getStateCoords(st, idx, total) {
+    var sp = STATE_SPINES[st.state] || STATE_SPINES[normSt(st.state) === "chhattisgarh" ? "Chhattisgarh" : (normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : "")];
+    if (!sp) return { sx: 220, sy: 250 };
+    var x1 = getAt(sp, 0), y1 = getAt(sp, 1), x2 = getAt(sp, 2), y2 = getAt(sp, 3), w = getAt(sp, 4);
+    if (total <= 1) return { sx: (x1 + x2) * 0.5, sy: (y1 + y2) * 0.5 };
+    var t = idx / (total - 1), cx = x1 + (x2 - x1) * t, cy = y1 + (y2 - y1) * t;
+    var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var side = (idx % 3 === 0) ? 0 : (idx % 3 === 1 ? -1 : 1);
+    return { sx: cx + (-dy / len) * w * side, sy: cy + (dx / len) * w * side };
+  }
+
+
   function getStateCoords(st, idx, total) {
     var sp = STATE_SPINES[st.state];
     if (!sp) return { sx: 220, sy: 250 };
