@@ -437,11 +437,11 @@
 
 
 
-        var CAPITALS = [
+          var CAPITALS = [
     { st: "Jammu & Kashmir", pin: "Srinagar", key: "srinagar", sx: 112, sy: 52 },
     { st: "Ladakh", pin: "Leh", key: "leh", sx: 170, sy: 53 },
     { st: "Himachal Pradesh", pin: "Shimla", key: "shimla", sx: 147, sy: 89 },
-    { st: "Punjab", pin: "Jalandhar", key: "jalandhar", sx: 114, sy: 103, align: "left" },
+    { st: "Punjab", pin: "Jalandhar", key: "jalandhar", sx: 115, sy: 103, align: "left" },
     { st: "Chandigarh", pin: "Chandigarh", key: "chandigarh", sx: 133, sy: 109, align: "down" },
     { st: "Uttarakhand", pin: "Dehradun", key: "dehradun", sx: 171, sy: 116 },
     { st: "Haryana", pin: "Rohtak", key: "rohtak", sx: 124, sy: 135, align: "left" },
@@ -470,15 +470,15 @@
     { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 336, sy: 196, align: "left" },
     { st: "Nagaland", pin: "Kohima", key: "kohima", sx: 395, sy: 194 },
     { st: "Manipur", pin: "Imphal", key: "imphal", sx: 390, sy: 213 },
-    { st: "Mizoram", pin: "Aizawl", key: "aizawl", sx: 373, sy: 230, align: "down" },
-    { st: "Tripura", pin: "Agartala", key: "agartala", sx: 358, sy: 223, align: "left" }
+    { st: "Mizoram", pin: "Aizawl", key: "aizawl", sx: 373, sy: 229, align: "down" },
+    { st: "Tripura", pin: "Agartala", key: "agartala", sx: 358, sy: 222, align: "left" }
   ];
   var NE_SET = { "Assam": 1, "Arunachal Pradesh": 1, "Manipur": 1, "Meghalaya": 1, "Mizoram": 1, "Nagaland": 1, "Sikkim": 1, "Tripura": 1 };
   function normSt(s) {
     if (!s) return "";
     var x = s.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
-    if (x.indexOf("chat") !== -1) return "chhattisgarh";
-    if (x.indexOf("andaman") !== -1) return "andaman and nicobar";
+    if (x.indexOf("chhat") !== -1 || x.indexOf("chat") !== -1) return "chhattisgarh";
+    if (x.indexOf("andaman") !== -1 || x.indexOf("nicobar") !== -1 || x === "a and n islands") return "andaman and nicobar";
     if (x.indexOf("jammu") !== -1) return "jammu and kashmir";
     if (x.indexOf("delhi") !== -1) return "delhi";
     if (x === "orissa") return "odisha";
@@ -496,57 +496,57 @@
     for (var j = 0; j < STATIONS.length; j++) { if (sameState(getAt(STATIONS, j).state, cap.st)) return getAt(STATIONS, j); }
     return null;
   }
-  var STATE_SPINES = {
-    "Jammu & Kashmir": new Array(102, 46, 128, 64, 7), "Ladakh": new Array(152, 36, 186, 62, 11),
-    "Himachal Pradesh": new Array(136, 82, 152, 96, 4), "Punjab": new Array(112, 100, 126, 114, 4),
-    "Chandigarh": new Array(133, 109, 133, 109, 0), "Uttarakhand": new Array(162, 108, 178, 122, 4),
-    "Haryana": new Array(118, 126, 130, 144, 4), "Delhi": new Array(135, 145, 143, 153, 2),
-    "Rajasthan": new Array(64, 172, 108, 204, 13), "Uttar Pradesh": new Array(160, 164, 220, 190, 5),
-    "Bihar": new Array(242, 188, 276, 204, 5), "Jharkhand": new Array(242, 216, 270, 232, 5),
-    "West Bengal": new Array(298, 190, 302, 236, 4), "Odisha": new Array(250, 250, 282, 272, 8),
-    "Chhattisgarh": new Array(212, 236, 228, 274, 5), "Madhya Pradesh": new Array(120, 214, 188, 238, 9),
-    "Gujarat": new Array(36, 222, 66, 254, 10), "Maharashtra": new Array(84, 264, 158, 290, 11),
-    "Goa": new Array(80, 329, 80, 329, 0), "Telangana": new Array(158, 294, 186, 314, 7),
-    "Andhra Pradesh": new Array(194, 326, 160, 364, 8), "Karnataka": new Array(98, 328, 136, 374, 10),
-    "Tamil Nadu": new Array(154, 388, 144, 462, 7), "Kerala": new Array(114, 396, 125, 462, 3),
-    "Lakshadweep": new Array(49, 425, 49, 425, 0), "Andaman & Nicobar": new Array(378, 376, 381, 440, 2),
-    "Sikkim": new Array(300, 170, 300, 170, 0), "Arunachal Pradesh": new Array(360, 165, 410, 152, 4),
-    "Assam": new Array(326, 186, 384, 182, 2), "Meghalaya": new Array(327, 197, 349, 197, 1),
-    "Nagaland": new Array(394, 190, 396, 198, 1.5), "Manipur": new Array(388, 208, 392, 218, 1.5),
-    "Mizoram": new Array(372, 224, 374, 236, 1.5), "Tripura": new Array(358, 219, 360, 227, 1.5)
+  var STATE_CORES = {
+    "Jammu & Kashmir": new Array(98, 42, 34, 24), "Ladakh": new Array(148, 34, 42, 36),
+    "Himachal Pradesh": new Array(134, 80, 20, 18), "Punjab": new Array(110, 98, 18, 18),
+    "Chandigarh": new Array(131, 107, 4, 4), "Uttarakhand": new Array(160, 106, 20, 18),
+    "Haryana": new Array(116, 126, 16, 18), "Delhi": new Array(132, 142, 14, 14),
+    "Rajasthan": new Array(56, 166, 56, 42), "Uttar Pradesh": new Array(154, 158, 66, 36),
+    "Bihar": new Array(240, 186, 36, 18), "Jharkhand": new Array(240, 214, 32, 20),
+    "West Bengal": new Array(293, 190, 12, 48), "Odisha": new Array(248, 248, 34, 28),
+    "Chhattisgarh": new Array(210, 234, 20, 42), "Madhya Pradesh": new Array(116, 210, 74, 30),
+    "Gujarat": new Array(32, 220, 34, 36), "Maharashtra": new Array(80, 260, 82, 34),
+    "Goa": new Array(78, 326, 5, 6), "Telangana": new Array(156, 292, 32, 24),
+    "Andhra Pradesh": new Array(156, 326, 38, 38), "Karnataka": new Array(94, 326, 42, 48),
+    "Tamil Nadu": new Array(142, 384, 24, 76), "Kerala": new Array(110, 396, 16, 62),
+    "Lakshadweep": new Array(47, 422, 4, 6), "Andaman & Nicobar": new Array(376, 372, 8, 72),
+    "Sikkim": new Array(298, 168, 4, 4), "Arunachal Pradesh": new Array(358, 152, 52, 16),
+    "Assam": new Array(322, 180, 62, 12), "Meghalaya": new Array(326, 194, 22, 6),
+    "Nagaland": new Array(390, 188, 10, 10), "Manipur": new Array(384, 206, 10, 12),
+    "Mizoram": new Array(369, 222, 8, 14), "Tripura": new Array(355, 218, 7, 10)
   };
-
-
-
   function getStateCoords(st, idx, total) {
-    var sp = STATE_SPINES[st.state];
-    if (!sp) return { sx: 220, sy: 250 };
-    var x1 = getAt(sp, 0), y1 = getAt(sp, 1), x2 = getAt(sp, 2), y2 = getAt(sp, 3), w = getAt(sp, 4);
-    if (total <= 1) return { sx: (x1 + x2) * 0.5, sy: (y1 + y2) * 0.5 };
-    var t = idx / (total - 1), cx = x1 + (x2 - x1) * t, cy = y1 + (y2 - y1) * t;
-    var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var side = (idx % 3 === 0) ? 0 : (idx % 3 === 1 ? -1 : 1);
-    return { sx: cx + (-dy / len) * w * side, sy: cy + (dx / len) * w * side };
+    var key = st.state;
+    if (!STATE_CORES[key]) {
+      var n = normSt(key);
+      if (n === "chhattisgarh") key = "Chhattisgarh";
+      else if (n === "andaman and nicobar") key = "Andaman & Nicobar";
+      else if (n === "jammu and kashmir") key = "Jammu & Kashmir";
+      else if (n === "delhi") key = "Delhi";
+    }
+    var c = STATE_CORES[key];
+    if (!c) return { sx: 220, sy: 250 };
+    if (total <= 1) return { sx: c[0] + c[2] * 0.5, sy: c[1] + c[3] * 0.5 };
+    var cols = c[2] >= c[3] ? Math.min(3, Math.ceil(Math.sqrt(total))) : (total > 6 ? 2 : 1);
+    var rows = Math.ceil(total / cols), col = idx % cols, row = Math.floor(idx / cols);
+    var xf = cols > 1 ? (col / (cols - 1)) : 0.5, yf = rows > 1 ? (row / (rows - 1)) : 0.5;
+    return { sx: c[0] + c[2] * xf, sy: c[1] + c[3] * yf };
   }
-
-
-
-
-
   function zoomToState(stName, keep) {
     if (NE_SET[stName] && zoomedState !== "North East" && zoomedState !== stName && !keep) stName = "North East";
-    var svg = $("indiaSvg"), polys = document.querySelectorAll(".st-poly");
+    var svg = $("indiaSvg"), polys = document.querySelectorAll(".st-poly"), mt = $("mapTitle");
+    mt.style.whiteSpace = "nowrap"; mt.style.overflow = "hidden"; mt.style.textOverflow = "ellipsis";
     for (var i = 0; i < polys.length; i++) {
       var p = polys.item(i);
       p.setAttribute("class", p.getAttribute("data-st") === stName ? "st-poly active-st" : "st-poly");
     }
     if (!stName || !STATE_BOXES[stName] || (!keep && zoomedState === stName)) {
       zoomedState = ""; activeBox = new Array(0, 0, 440, 505); svg.setAttribute("viewBox", "0 0 440 505");
-      $("mapTitle").textContent = "India Transmitter Map (Tap State / Capital to Zoom)";
+      mt.textContent = "India Transmitter Map (Tap State / Capital to Zoom)";
       $("resetZoomBtn").style.display = "none"; renderPins(); return;
     }
     zoomedState = stName; activeBox = STATE_BOXES[stName]; svg.setAttribute("viewBox", activeBox.join(" "));
-    $("mapTitle").textContent = (stName === "North East" ? "North Eastern States (Tap State to Zoom)" : stName) + " (Zoomed)";
+    mt.textContent = (stName === "North East" ? "North East" : stName) + " (Zoomed)";
     $("resetZoomBtn").style.display = "inline-block";
     if (!keep) { $("srchIn").value = stName; renderList(); }
     renderPins();
@@ -569,21 +569,27 @@
     $("ndlL").style.webkitTransform = "rotate(" + degL + "deg)"; $("ndlL").style.transform = "rotate(" + degL + "deg)";
     $("ndlR").style.webkitTransform = "rotate(" + degR + "deg)"; $("ndlR").style.transform = "rotate(" + degR + "deg)";
   }
-
-
-    function addPinEl(layer, bx, by, bw, bh, sx, sy, label, isAct, align, onTap) {
+  function addPinEl(layer, bx, by, bw, bh, sx, sy, label, isAct, align, onTap) {
     var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
     if (px < -4 || px > 104 || py < -4 || py > 104) return;
     var pin = document.createElement("div");
     pin.className = "map-pin" + (isAct ? " active" : "");
     pin.style.left = px.toFixed(1) + "%"; pin.style.top = py.toFixed(1) + "%";
-    var st = "background:rgba(8,12,10,0.82);padding:1px 4px;border-radius:3px;";
-    if (!zoomedState && align === "down") st += "margin-top:15px;margin-left:-14px;";
-    if (!zoomedState && align === "left") st += "margin-left:-52px;margin-top:-10px;";
-    pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "'>" + label + "</span>";
+    var st = "background:rgba(8,12,10,0.84);padding:1px 3px;border-radius:3px;" + (zoomedState && zoomedState !== "North East" ? "font-size:8.5px;" : "");
+    if (!zoomedState && align === "down") {
+      pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "position:absolute;top:11px;left:-12px;'>" + label + "</span>";
+    } else if (!zoomedState && align === "left") {
+      pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "position:absolute;right:12px;top:-2px;'>" + label + "</span>";
+    } else {
+      pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "'>" + label + "</span>";
+    }
     pin.onclick = function (e) { e.stopPropagation(); onTap(); };
     layer.appendChild(pin);
   }
+
+
+
+
   function renderPins() {
     var oldSvgPins = $("svgPins"); if (oldSvgPins) oldSvgPins.parentNode.removeChild(oldSvgPins);
     var layer = $("pinsLayer"); layer.innerHTML = "";
