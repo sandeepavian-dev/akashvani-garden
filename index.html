@@ -130,7 +130,8 @@
 
 
 
-        #stName, #stLoc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            #stName, #stSub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     .console { grid-column: 2; grid-row: 1; min-width: 0; margin-bottom: 0; padding: 10px 12px; }
     .dir-card { grid-column: 2; grid-row: 2; min-width: 0; min-height: 150px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
     .st-list { -webkit-flex: 1; flex: 1; overflow-y: auto; padding-right: 4px; min-height: 90px; }
@@ -909,7 +910,8 @@ var EXTRA_FREQS = {
 
   function tune(st) {
 
-    current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); if (st.state && STATE_BOXES[st.state]) { zoomToState(st.state, true); } else { renderPins(); }
+       var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
+    current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
 
 
     var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
