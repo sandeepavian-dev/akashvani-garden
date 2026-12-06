@@ -550,7 +550,7 @@
 
 
 
-  function zoomToState(stName, keep) {
+    function zoomToState(stName, keep) {
     if (NE_SET[stName] && zoomedState !== "North East" && zoomedState !== stName && !keep) stName = "North East";
     var svg = $("indiaSvg"), polys = document.querySelectorAll(".st-poly"), mt = $("mapTitle");
     mt.style.whiteSpace = "nowrap"; mt.style.overflow = "hidden"; mt.style.textOverflow = "ellipsis";
@@ -560,16 +560,17 @@
     }
     if (!stName || !STATE_BOXES[stName] || (!keep && zoomedState === stName)) {
       zoomedState = ""; activeBox = new Array(0, 0, 440, 505); svg.setAttribute("viewBox", "0 0 440 505");
-          mt.textContent = (stName === "North East" ? "North East" : (stName === "Andaman & Nicobar" ? "A & N Islands" : stName)) + " (Zoomed)";
-
+      mt.textContent = "India Transmitter Map (Tap State / Capital to Zoom)";
+      $("resetZoomBtn").style.display = "none"; renderPins(); return;
     }
-
     zoomedState = stName; activeBox = STATE_BOXES[stName]; svg.setAttribute("viewBox", activeBox.join(" "));
-    mt.textContent = (stName === "North East" ? "North East" : stName) + " (Zoomed)";
+    mt.textContent = (stName === "North East" ? "North East" : (stName === "Andaman & Nicobar" ? "A & N Islands" : stName)) + " (Zoomed)";
     $("resetZoomBtn").style.display = "inline-block";
-    if (!keep) { $("srchIn").value = stName; renderList(); }
+    if (!keep) { $("srchIn").value = stName === "Andaman & Nicobar" ? "Andaman" : stName; renderList(); }
     renderPins();
   }
+
+
   function initVU() {
     $("vuL").innerHTML = ""; $("vuR").innerHTML = "";
     for (var i = 0; i < 22; i++) {
