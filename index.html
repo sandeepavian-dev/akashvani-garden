@@ -923,17 +923,17 @@ var EXTRA_FREQS = {
     if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) hosts = ["d1tmej9eu7kw5c", "d1cvqgmbcpg5yn", "d3hrxqn1tritdh"];
     var idx = 0, viaBridge = false;
 
-        var dspActive = !!(acx || boostMode > 0 || alcMode > 0 || getAt(eqGains, 0) !== 0 || getAt(eqGains, 1) !== 0 || getAt(eqGains, 2) !== 0 || getAt(eqGains, 3) !== 0 || getAt(eqGains, 4) !== 0);
+            var dspActive = !!(acx || boostMode > 0 || alcMode > 0);
     var isApple = !dspActive && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-
-
-
+    if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
     function tryNext() {
       if (!playing) return;
       if (!id && idx > 0 || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
       var u = !id ? st.url : ("https://" + hosts[idx] + ".cloudfront.net/" + id + "/" + id + ".m3u8");
       if (isApple) {
         audio.src = u;
+
+
         audio.onerror = function () { if (audio.src === u) { idx++; tryNext(); } };
         audio.play().catch(function () { updateUI("TAP PLAY"); });
       } else if (window.Hls && window.Hls.isSupported()) {
@@ -1035,8 +1035,11 @@ var EXTRA_FREQS = {
 
   audio.addEventListener("playing", function () { playing = true; setGain(); updateUI("LIVE"); });
   audio.addEventListener("waiting", function () { if (playing) { updateUI("BUFFERING"); } });
-  $("alcBtn").onclick = function () {
-    alcMode = (alcMode + 1) % 3; var b = $("alcBtn"), t = $("alcTxt");
+
+    $("alcBtn").onclick = function () {
+    initDSP(); alcMode = (alcMode + 1) % 3; var b = $("alcBtn"), t = $("alcTxt");
+
+
     b.className = alcMode === 0 ? "alc-btn" : (alcMode === 1 ? "alc-btn blue" : "alc-btn orange");
     b.textContent = alcMode === 0 ? "ALC: OFF (Click to Engage)" : (alcMode === 1 ? "ALC: ON (Auto Level)" : "ALC + DUAL-MONO: ON");
     t.textContent = alcMode === 0 ? "BYPASS" : (alcMode === 1 ? "ACTIVE" : "DUAL-MONO");
@@ -1049,10 +1052,12 @@ var EXTRA_FREQS = {
     setPresetUI(name); if (!PRESETS[name]) { return; } var vals = PRESETS[name];
     for (var i = 0; i < 5; i++) { var v = getAt(vals, i); setAt(eqGains, i, v); eqS.item(i).value = v; $("ev" + i).textContent = (v > 0 ? "+" : "") + v + "dB"; } setGain();
   }
-  for (var p = 0; p < preB.length; p++) { (function (b) { b.onclick = function () { applyPreset(b.getAttribute("data-p")); }; })(preB.item(p)); }
+
+    for (var p = 0; p < preB.length; p++) { (function (b) { b.onclick = function () { initDSP(); applyPreset(b.getAttribute("data-p")); }; })(preB.item(p)); }
   for (var k = 0; k < eqS.length; k++) {
-    (function (s) { s.oninput = function () { var b = parseInt(s.getAttribute("data-b"), 10), val = parseInt(s.value, 10); setAt(eqGains, b, val); $("ev" + b).textContent = (val > 0 ? "+" : "") + val + "dB"; setPresetUI("custom"); setGain(); }; })(eqS.item(k));
+    (function (s) { s.oninput = function () { initDSP(); var b = parseInt(s.getAttribute("data-b"), 10), val = parseInt(s.value, 10); setAt(eqGains, b, val); $("ev" + b).textContent = (val > 0 ? "+" : "") + val + "dB"; setPresetUI("custom"); setGain(); }; })(eqS.item(k));
   }
+
   $("indiaSvg").onclick = function (e) { var t = e.target, st = t && t.getAttribute ? t.getAttribute("data-st") : ""; if (st) { zoomToState(st, false); } };
   $("resetZoomBtn").onclick = function () { zoomToState("", false); $("srchIn").value = ""; renderList(); };
   var slpB = document.querySelectorAll(".slp-btn");
