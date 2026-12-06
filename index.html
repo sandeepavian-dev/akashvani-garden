@@ -473,8 +473,8 @@
     { st: "Sikkim", pin: "Gangtok", key: "gangtok", sx: 300, sy: 170 },
     { st: "Arunachal Pradesh", pin: "Itanagar", key: "itanagar", sx: 382, sy: 158 },
 
-       { st: "Assam", pin: "Guwahati", key: "guwahati", sx: 342, sy: 184 },
-    { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 336, sy: 192, align: "left" },
+           { st: "Assam", pin: "Guwahati", key: "guwahati", sx: 342, sy: 184 },
+    { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 336, sy: 188, align: "left" },
     { st: "Nagaland", pin: "Kohima", key: "kohima", sx: 388, sy: 194 },
 
     { st: "Manipur", pin: "Imphal", key: "imphal", sx: 390, sy: 213 },
@@ -606,9 +606,12 @@
     var st = "background:rgba(8,12,10,0.84);padding:1px 3px;border-radius:3px;" + (zoomedState && zoomedState !== "North East" ? "font-size:8.5px;" : "");
     if (!zoomedState && align === "down") {
       pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "position:absolute;top:11px;left:-12px;'>" + label + "</span>";
-    } else if (!zoomedState && align === "left") {
-      pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "position:absolute;right:12px;top:-2px;'>" + label + "</span>";
+
+       } else if (!zoomedState && align === "left") {
+      pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "position:absolute;right:14px;top:-2px;white-space:nowrap;'>" + label + "</span>";
     } else {
+
+
       pin.innerHTML = "<span class='pin-dot'></span><span class='pin-lbl' style='" + st + "'>" + label + "</span>";
     }
     pin.onclick = function (e) { e.stopPropagation(); onTap(); };
@@ -636,10 +639,11 @@
         })(CAPITALS[i]);
       }
 
-                       if (!curInCap && current && current.id) {
+                            if (!curInCap && current && current.id) {
         var ac = getStateCoords(current, 0, 1);
-        if (ac) addPinEl(layer, bx, by, bw, bh, ac.sx, ac.sy, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, ac.sx > 350 ? "left" : "", function () { zoomToState(current.state, true); });
+        if (ac) addPinEl(layer, bx, by, bw, bh, ac.sx, ac.sy, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, ac.sx > 330 ? "left" : "", function () { zoomToState(normSt(current.state) === "andaman and nicobar" ? "Andaman & Nicobar" : current.state, true); });
       }
+
 
 
 
