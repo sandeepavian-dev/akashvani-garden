@@ -649,10 +649,13 @@
 <!-- === BATCH 7 OF 8: STATION DIRECTORY & SMART ALIAS SEARCH === -->
   var CITY_ALIASES = { "calcutta": "kolkata", "bombay": "mumbai", "madras": "chennai", "bangalore": "bengaluru", "gauhati": "guwahati", "poona": "pune", "trivandrum": "thiruvananthapuram", "baroda": "vadodara", "benares": "varanasi", "kashi": "varanasi", "cawnpore": "kanpur" };
   function renderList() {
-    var rawQ = $("srchIn").value.toLowerCase().replace(/^\s+|\s+$/g, "");
+
+        var rawQ = $("srchIn").value.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    if (rawQ === "andaman and nicobar") rawQ = "andaman";
     var q = CITY_ALIASES[rawQ] || rawQ;
     var list = $("stList"), out = new Array(), seen = {}, states = {}, i, st;
-    if (!q) {
+
+
       for (i = 0; i < STATIONS.length; i++) { out.push({ st: getAt(STATIONS, i), tag: "" }); }
     } else {
       for (i = 0; i < STATIONS.length; i++) {
