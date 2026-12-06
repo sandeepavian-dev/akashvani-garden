@@ -880,11 +880,9 @@ var EXTRA_FREQS = {
 
 
 
-
 <!-- === BATCH 8A OF 8: PLAYBACK ENGINE & PRESETS === -->
   var frameOn = false;
-    var plainAudio = $("plainAudio");
-  audio.onvolumechange = function () { plainAudio.volume = audio.volume; };
+
 
 
   var PRESETS = {
@@ -994,6 +992,7 @@ var EXTRA_FREQS = {
 
 
   }
+
   function setGain() {
     var v = (parseInt($("volSldr").value, 10) || 0) / 100;
     if (acx && preGain) {
