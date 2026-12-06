@@ -93,8 +93,9 @@
    #pinsLayer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; } .map-pin { position: absolute; -webkit-transform: translate(-4.5px, -4.5px); transform: translate(-4.5px, -4.5px); cursor: pointer; z-index: 5; pointer-events: auto; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
 
 
-  .pin-dot { width: 9px; height: 9px; border-radius: 50%; background: #39ff14; border: 1.5px solid #052e16; box-shadow: 0 0 7px #39ff14, 0 0 12px rgba(57,255,20,0.8); } .map-pin.active .pin-dot { background: #ffffff; border-color: #39ff14; box-shadow: 0 0 10px #ffffff, 0 0 16px #39ff14; }
-  .pin-lbl { margin-left: 3px; font-size: 9.5px; font-weight: 700; color: #d1fae5; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+    .pin-dot { width: 9px; height: 9px; border-radius: 50%; background: #39ff14; border: 1.5px solid #052e16; box-shadow: 0 0 7px #39ff14, 0 0 12px rgba(57,255,20,0.8); } .map-pin.active .pin-dot { background: #fbbf24; border-color: #fef08a; box-shadow: 0 0 10px #fbbf24, 0 0 18px #f59e0b; }
+  .pin-lbl { margin-left: 3px; font-size: 9.5px; font-weight: 700; color: #d1fae5; text-shadow: 0 1px 3px #000; white-space: nowrap; } .map-pin.active .pin-lbl { color: #fde047; }
+
   .s-row { display: -webkit-flex; display: flex; gap: 7px; margin-bottom: 8px; } .s-in { -webkit-flex: 1; flex: 1; background: #0c0e12; border: 1px solid #374151; border-radius: 7px; padding: 8px 10px; color: #fff; font-size: 13px; } .fav-tog.active { background: #3b1219; border-color: #ef4444; color: #fca5a5; }
   .st-list { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; gap: 7px; } .st-item { background: #1c2029; border: 1px solid #2d3340; border-radius: 8px; padding: 9px 11px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; cursor: pointer; }
 
