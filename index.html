@@ -652,11 +652,12 @@
 
         var rawQ = $("srchIn").value.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
     if (rawQ === "andaman and nicobar") rawQ = "andaman";
-    var q = CITY_ALIASES[rawQ] || rawQ;
+
+        var q = CITY_ALIASES[rawQ] || rawQ;
     var list = $("stList"), out = new Array(), seen = {}, states = {}, i, st;
-
-
+    if (!q) {
       for (i = 0; i < STATIONS.length; i++) { out.push({ st: getAt(STATIONS, i), tag: "" }); }
+
     } else {
       for (i = 0; i < STATIONS.length; i++) {
         st = getAt(STATIONS, i);
@@ -671,6 +672,8 @@
         }
       }
     }
+
+
     if (onlyFavs) {
       var fOut = new Array();
       for (i = 0; i < out.length; i++) { if (favs[getAt(out, i).st.id]) { fOut.push(getAt(out, i)); } }
