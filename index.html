@@ -31,7 +31,10 @@
   .vfd { -webkit-flex: 1 1 310px; flex: 1 1 310px; background: #080c0a; border: 2px solid #2b303a; border-radius: 8px; padding: 10px; }
   .vfd-top { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; font-size: 11px; font-family: monospace; color: #22c55e; margin-bottom: 4px; }
   .vfd-title { font-size: 15px; font-weight: 700; color: #39ff14; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .vfd-sub { font-size: 11px; color: #86efac; font-family: monospace; margin-top: 2px; }
+
+    .vfd { min-width: 0; overflow: hidden; }
+  .vfd-sub { font-size: 11px; color: #86efac; font-family: monospace; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   .vu-box { margin-top: 8px; padding-top: 6px; border-top: 1px solid #16261c; }
   .vu-row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: 3px; }
   .vu-lbl { width: 14px; font-size: 10px; font-family: monospace; color: #9ca3af; }
@@ -46,6 +49,7 @@
 
 
 <!-- === BATCH 2 OF 8: MACHINED CHROME FADERS & AMBER ANALOG VU CSS === -->
+
   .vu-toggle { background: linear-gradient(180deg, #1f2d26 0%, #111915 100%); color: #86efac; border: 1px solid #2b4c3b; border-radius: 5px; padding: 3px 8px; font-size: 10px; font-weight: 700; font-family: monospace; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12); }
   .vu-toggle.amber { background: linear-gradient(180deg, #452707 0%, #241303 100%); color: #fbbf24; border-color: #d97706; box-shadow: 0 0 10px rgba(245,158,11,0.55), inset 0 1px 0 rgba(254,243,199,0.28); }
   .analog-wrap { display: none; gap: 8px; margin-top: 2px; } .analog-wrap.show { display: -webkit-flex; display: flex; }
@@ -53,6 +57,7 @@
   .vu-scale { position: absolute; top: 6px; left: 10%; width: 80%; height: 34px; border-top: 2px solid #451a03; border-radius: 50% 50% 0 0; opacity: 0.7; }
   .vu-tag { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-size: 9px; font-weight: 800; font-family: monospace; color: #451a03; }
   .vu-needle { position: absolute; bottom: -2px; left: 50%; width: 2px; height: 42px; background: #1c1917; -webkit-transform-origin: bottom center; transform-origin: bottom center; -webkit-transform: rotate(-42deg); transform: rotate(-42deg); -webkit-transition: transform 0.08s ease-out; transition: transform 0.08s ease-out; }
+
   .vu-cap { position: absolute; bottom: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #292524; }
   .hw-box { -webkit-flex: 1 1 250px; flex: 1 1 250px; background: linear-gradient(180deg, #1a1e27 0%, #10131a 100%); border: 1px solid #2e3442; border-radius: 8px; padding: 10px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; gap: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); }
   .hw-hdr { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; font-size: 11px; color: #9ca3af; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
