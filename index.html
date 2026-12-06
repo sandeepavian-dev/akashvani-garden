@@ -474,7 +474,7 @@
     { st: "Arunachal Pradesh", pin: "Itanagar", key: "itanagar", sx: 382, sy: 158 },
     { st: "Assam", pin: "Guwahati", key: "guwahati", sx: 342, sy: 184 },
 
-        { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 336, sy: 196, align: "left" },
+            { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 336, sy: 196, align: "left" },
     { st: "Nagaland", pin: "Kohima", key: "kohima", sx: 388, sy: 194 },
     { st: "Manipur", pin: "Imphal", key: "imphal", sx: 390, sy: 213 },
 
@@ -635,10 +635,11 @@
         })(CAPITALS[i]);
       }
 
-           if (!curInCap && current && current.id) {
+                 if (!curInCap && current && current.id) {
         var ac = getStateCoords(current, 0, 1);
-        if (ac) addPinEl(layer, bx, by, bw, bh, ac.sx, ac.sy, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, ac.sx > 350 ? "left" : "", function () { zoomToState(current.state, true); });
+        if (ac) addPinEl(layer, bx, by, bw, bh, ac.sx, ac.sy, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, "", function () { zoomToState(current.state, true); });
       }
+
 
 
         } else {
