@@ -114,6 +114,7 @@
   .fav-tog { border-color: #ef4444; color: #fca5a5; box-shadow: 0 0 10px rgba(239,68,68,0.38); }
   .fav-tog.active { background: #450a0a; border-color: #f87171; color: #ffffff; box-shadow: 0 0 14px rgba(239,68,68,0.65); }
 
+
     @media (min-width: 901px) {
     html, body { height: 100%; overflow: hidden; padding-bottom: 0; }
     .topbar { height: 52px; padding: 6px 16px; }
@@ -129,10 +130,12 @@
 
 
 
-    .console { grid-column: 2; grid-row: 1; margin-bottom: 0; padding: 10px 12px; }
-    .dir-card { grid-column: 2; grid-row: 2; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
-    .st-list { -webkit-flex: 1; flex: 1; overflow-y: auto; padding-right: 4px; min-height: 0; }
-  }
+        #stName, #stLoc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .console { grid-column: 2; grid-row: 1; min-width: 0; margin-bottom: 0; padding: 10px 12px; }
+    .dir-card { grid-column: 2; grid-row: 2; min-width: 0; min-height: 150px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+    .st-list { -webkit-flex: 1; flex: 1; overflow-y: auto; padding-right: 4px; min-height: 90px; }
+
+
   @media (max-width: 640px) { .vol-wrap { border-left: none; border-top: 1px solid #2a2f3a; padding-left: 0; padding-top: 9px; } .b-now { display: none; } }
 </style>
 </head>
