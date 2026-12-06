@@ -585,6 +585,7 @@
     $("ndlL").style.webkitTransform = "rotate(" + degL + "deg)"; $("ndlL").style.transform = "rotate(" + degL + "deg)";
     $("ndlR").style.webkitTransform = "rotate(" + degR + "deg)"; $("ndlR").style.transform = "rotate(" + degR + "deg)";
   }
+
   function addPinEl(layer, bx, by, bw, bh, sx, sy, label, isAct, align, onTap) {
     var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
     if (px < -4 || px > 104 || py < -4 || py > 104) return;
@@ -648,15 +649,14 @@
 
 <!-- === BATCH 7 OF 8: STATION DIRECTORY & SMART ALIAS SEARCH === -->
   var CITY_ALIASES = { "calcutta": "kolkata", "bombay": "mumbai", "madras": "chennai", "bangalore": "bengaluru", "gauhati": "guwahati", "poona": "pune", "trivandrum": "thiruvananthapuram", "baroda": "vadodara", "benares": "varanasi", "kashi": "varanasi", "cawnpore": "kanpur" };
+  
   function renderList() {
-
-        var rawQ = $("srchIn").value.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-    if (rawQ === "andaman and nicobar") rawQ = "andaman";
-
-        var q = CITY_ALIASES[rawQ] || rawQ;
+    var rawQ = $("srchIn").value.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (rawQ === 'andaman and nicobar') rawQ = 'andaman';
+    var q = CITY_ALIASES[rawQ] || rawQ;
     var list = $("stList"), out = new Array(), seen = {}, states = {}, i, st;
     if (!q) {
-      for (i = 0; i < STATIONS.length; i++) { out.push({ st: getAt(STATIONS, i), tag: "" }); }
+      for (i = 0; i < STATIONS.length; i++) { out.push({ st: getAt(STATIONS, i), tag: '' }); }
 
     } else {
       for (i = 0; i < STATIONS.length; i++) {
