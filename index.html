@@ -477,6 +477,7 @@
     { st: "Tripura", pin: "Agartala", key: "agartala", sx: 358, sy: 222, align: "left" }
   ];
   var NE_SET = { "Assam": 1, "Arunachal Pradesh": 1, "Manipur": 1, "Meghalaya": 1, "Mizoram": 1, "Nagaland": 1, "Sikkim": 1, "Tripura": 1 };
+
   function normSt(s) {
     if (!s) return "";
     var x = s.toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
@@ -490,6 +491,7 @@
     if (x.indexOf("puducherry") !== -1 || x.indexOf("pondicherry") !== -1) return "tamil nadu";
     return x;
   }
+
   function sameState(a, b) { return normSt(a) !== "" && normSt(a) === normSt(b); }
   function findCapStation(cap) {
     for (var i = 0; i < STATIONS.length; i++) {
@@ -558,9 +560,10 @@
     }
     if (!stName || !STATE_BOXES[stName] || (!keep && zoomedState === stName)) {
       zoomedState = ""; activeBox = new Array(0, 0, 440, 505); svg.setAttribute("viewBox", "0 0 440 505");
-      mt.textContent = "India Transmitter Map (Tap State / Capital to Zoom)";
-      $("resetZoomBtn").style.display = "none"; renderPins(); return;
+          mt.textContent = (stName === "North East" ? "North East" : (stName === "Andaman & Nicobar" ? "A & N Islands" : stName)) + " (Zoomed)";
+
     }
+
     zoomedState = stName; activeBox = STATE_BOXES[stName]; svg.setAttribute("viewBox", activeBox.join(" "));
     mt.textContent = (stName === "North East" ? "North East" : stName) + " (Zoomed)";
     $("resetZoomBtn").style.display = "inline-block";
