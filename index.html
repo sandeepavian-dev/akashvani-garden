@@ -421,7 +421,10 @@
     "Tamil Nadu": new Array(124, 370, 62, 114),
     "Kerala": new Array(96, 380, 46, 104),
     "Lakshadweep": new Array(32, 405, 36, 40),
-    "Andaman & Nicobar": new Array(358, 354, 44, 116),
+
+       "Andaman & Nicobar": new Array(332, 354, 96, 116),
+
+
     "North East": new Array(286, 130, 150, 120),
     "Sikkim": new Array(286, 156, 28, 28),
     "Arunachal Pradesh": new Array(342, 130, 92, 52),
@@ -632,9 +635,16 @@
         var ac = getStateCoords(current, 0, 1);
         if (ac) addPinEl(layer, bx, by, bw, bh, ac.sx, ac.sy, current.pin || current.name.replace(/^Akashvani\s+/i, ""), true, "", function () { zoomToState(current.state, true); });
       }
-    } else {
+
+        } else {
       var stList = new Array();
-      for (var j = 0; j < STATIONS.length; j++) { if (sameState(getAt(STATIONS, j).state, zoomedState)) stList.push(getAt(STATIONS, j)); }
+      for (var j = 0; j < STATIONS.length; j++) {
+        var cand = getAt(STATIONS, j), hay = (cand.state + " " + cand.city + " " + cand.name).toLowerCase();
+        var isAN = zoomedState === "Andaman & Nicobar" && (hay.indexOf("andaman") !== -1 || hay.indexOf("nicobar") !== -1 || hay.indexOf("port blair") !== -1);
+        if (sameState(cand.state, zoomedState) || isAN) stList.push(cand);
+      }
+
+
       for (var k = 0; k < stList.length; k++) {
         (function (st, idx) {
           var pos = getStateCoords(st, idx, stList.length);
