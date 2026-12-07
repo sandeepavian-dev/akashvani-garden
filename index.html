@@ -909,7 +909,11 @@ var EXTRA_FREQS = {
     if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) hosts = ["d1cvqgmbcpg5yn", "d3hrxqn1tritdh", "d1tmej9eu7kw5c"];
     if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) hosts = ["d1tmej9eu7kw5c", "d1cvqgmbcpg5yn", "d3hrxqn1tritdh"];
     var idx = 0, viaBridge = false;
-    var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
+
+        var isApple = !acx && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
+    if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
+
+
     function tryNext() {
       if (!playing) return;
       if (!id && idx > 0 || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
@@ -936,12 +940,14 @@ var EXTRA_FREQS = {
 
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
   var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
-  function initDSP() {
-    if (!!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"))) return;
+
+    function initDSP() {
     if (acx) { if (acx.state === "suspended") acx.resume(); return; }
+    var wasNative = !!(playing && !hls && audio.src);
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     try {
+      audio.crossOrigin = "anonymous";
       acx = new Ctx();
       var src = acx.createMediaElementSource(audio), freqs = new Array(60, 230, 910, 3600, 14000), prev = src;
       for (var i = 0; i < freqs.length; i++) {
@@ -951,8 +957,11 @@ var EXTRA_FREQS = {
       }
       compNode = acx.createDynamicsCompressor(); compNode.threshold.value = -24; compNode.ratio.value = 1;
       preGain = acx.createGain(); prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
+      if (wasNative && current) { setTimeout(function () { tune(current); }, 40); }
     } catch (e) { acx = null; }
   }
+
+
   function setGain() {
     var v = (parseInt($("volSldr").value, 10) || 0) / 100;
     if (acx && preGain) {
