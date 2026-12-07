@@ -1075,10 +1075,19 @@ var EXTRA_FREQS = {
   $("closeAbout").onclick = function () { $("abtModal").className = "modal"; };
 
   (function buildStudioRack() {
-    var topCtrl = document.querySelector(".vfd-top div");
-    var abt = $("openAbout");
-    if (topCtrl && abt) topCtrl.appendChild(abt);
-    var vfd = document.querySelector(".vfd"), rw = document.querySelector(".row-wrap");
+
+
+        var topCtrl = document.querySelector(".vfd-top div"), abt = $("openAbout"), vBtn = $("vuModeBtn");
+    if (vBtn) { vBtn.style.whiteSpace = "nowrap"; }
+    if (topCtrl && abt) {
+      abt.style.cssText = "padding:3px 10px;font-size:10.5px;font-weight:700;border-radius:5px;border:1px solid #38bdf8;color:#bae6fd;background:rgba(14,116,144,0.22);box-shadow:0 0 8px rgba(56,189,248,0.45);white-space:nowrap;cursor:pointer;";
+      topCtrl.appendChild(abt);
+    }
+    var vfd = document.querySelector(".vfd"), rw = document.querySelector(".row-wrap"), hwb = document.querySelector(".hw-box");
+    if (hwb && hwb.parentNode) hwb.parentNode.removeChild(hwb);
+
+
+
     if (vfd && rw) {
       var split = document.createElement("div"); split.className = "vfd-split";
       var left = document.createElement("div"); left.className = "vfd-left";
@@ -1109,12 +1118,9 @@ var EXTRA_FREQS = {
     var hBtn = document.createElement("button"); hBtn.type = "button"; hBtn.id = "hlthBtn"; hBtn.className = "hlth-btn"; hBtn.textContent = "STATION HEALTH";
     rack.appendChild(hBtn);
     if (cont) cont.appendChild(rack);
-    var lCol = document.querySelector(".left-col"), bWrap = document.querySelector(".brand-wrap");
-    if (lCol && bWrap) {
-      var bc = document.createElement("div"); bc.className = "brand-card";
-      while (bWrap.firstChild) bc.appendChild(bWrap.firstChild);
-      lCol.insertBefore(bc, lCol.firstChild);
-    }
+
+        var tb = document.querySelector(".topbar");
+    if (tb && window.innerWidth > 900) tb.style.display = "none";
   })();
 
 
