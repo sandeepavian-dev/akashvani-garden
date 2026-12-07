@@ -552,8 +552,16 @@
       else if (n === "jammu and kashmir") k = "Jammu & Kashmir";
       else if (n === "delhi") k = "Delhi";
     }
+
+        if (k === "Bihar" && total > 1) {
+      var bPts = [[237, 185], [263, 185], [237, 192], [263, 192], [237, 199], [263, 199], [248, 206]];
+      var bp = bPts[idx % bPts.length];
+      return { sx: bp[0], sy: bp[1] };
+    }
     var sp = STATE_SPINES[k];
     if (!sp) return { sx: 220, sy: 250 };
+
+
     var x1 = getAt(sp, 0), y1 = getAt(sp, 1), x2 = getAt(sp, 2), y2 = getAt(sp, 3), w = getAt(sp, 4);
     if (total <= 1) return { sx: (x1 + x2) * 0.5, sy: (y1 + y2) * 0.5 };
     var t = idx / (total - 1), cx = x1 + (x2 - x1) * t, cy = y1 + (y2 - y1) * t;
