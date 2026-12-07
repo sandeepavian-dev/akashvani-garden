@@ -942,12 +942,8 @@ var EXTRA_FREQS = {
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
   var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
 
-      function initDSP() {
-    var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-    if (isSafari) return;
+        function initDSP() {
     if (acx) { if (acx.state === "suspended") acx.resume(); return; }
-
-
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     try {
@@ -961,9 +957,9 @@ var EXTRA_FREQS = {
       }
       compNode = acx.createDynamicsCompressor(); compNode.threshold.value = -24; compNode.ratio.value = 1;
       preGain = acx.createGain(); prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
-      if (wasNative && current) { setTimeout(function () { tune(current); }, 40); }
     } catch (e) { acx = null; }
   }
+
 
 
   function setGain() {
