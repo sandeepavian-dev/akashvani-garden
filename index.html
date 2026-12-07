@@ -1145,7 +1145,10 @@ var EXTRA_FREQS = {
       while (bWrap.firstChild) bc.appendChild(bWrap.firstChild);
       lCol.insertBefore(bc, lCol.firstChild);
     }
+
     if (tb && window.innerWidth > 900) tb.style.display = "none";
+var bSub = document.querySelector(".bbar > div > div");
+    if (bSub && window.innerWidth > 900) bSub.style.display = "none";
   })();
 
 
