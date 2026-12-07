@@ -882,9 +882,6 @@ var EXTRA_FREQS = {
 
 <!-- === BATCH 8A OF 8: PLAYBACK ENGINE & PRESETS === -->
   var frameOn = false;
-
-
-
   var PRESETS = {
     warm: new Array(3, 1, -2, -5, -7), flat: new Array(0, 0, 0, 0, 0),
     rock: new Array(5, 2, -2, 3, 5), jazz: new Array(3, 2, -1, 2, 4),
@@ -897,41 +894,28 @@ var EXTRA_FREQS = {
     $("bNow").textContent = (playing ? "ON AIR: " : "READY: ") + current.name;
     var pb = $("playBtn"); pb.innerHTML = playing ? "■ STOP" : "▶ PLAY"; pb.className = playing ? "pbtn stop" : "pbtn";
   }
-
-
-
-    function stopStream() {
-    playing = false; frameOn = false;
-    audio.onerror = null;
+  function stopStream() {
+    playing = false; frameOn = false; audio.onerror = null;
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     audio.pause(); audio.removeAttribute("src");
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
-
-
   function tune(st) {
-
-       var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
-    current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList(); if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
-
-
+    var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
+    current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
+    if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
     var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
     var hosts = ["d3hrxqn1tritdh", "d1cvqgmbcpg5yn", "d1tmej9eu7kw5c"];
     if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) hosts = ["d1cvqgmbcpg5yn", "d3hrxqn1tritdh", "d1tmej9eu7kw5c"];
     if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) hosts = ["d1tmej9eu7kw5c", "d1cvqgmbcpg5yn", "d3hrxqn1tritdh"];
     var idx = 0, viaBridge = false;
-
-            var dspActive = !!(acx || boostMode > 0 || alcMode > 0);
-    var isApple = !dspActive && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
-    if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
+    var isApple = !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     function tryNext() {
       if (!playing) return;
       if (!id && idx > 0 || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
       var u = !id ? st.url : ("https://" + hosts[idx] + ".cloudfront.net/" + id + "/" + id + ".m3u8");
       if (isApple) {
         audio.src = u;
-
-
         audio.onerror = function () { if (audio.src === u) { idx++; tryNext(); } };
         audio.play().catch(function () { updateUI("TAP PLAY"); });
       } else if (window.Hls && window.Hls.isSupported()) {
@@ -950,95 +934,54 @@ var EXTRA_FREQS = {
 
 
 
-
-
-
-
-
-
-
-
-
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
-
-    var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
-
-    function initDSP() {
+  var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
+  function initDSP() {
+    if (!!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"))) return;
     if (acx) { if (acx.state === "suspended") acx.resume(); return; }
-    var wasNative = !!(playing && !hls && audio.src);
     var Ctx = window.AudioContext || window.webkitAudioContext;
-
-
-
     if (!Ctx) return;
     try {
       acx = new Ctx();
-      var src = acx.createMediaElementSource(audio);
-      var freqs = new Array(60, 230, 910, 3600, 14000), prev = src;
+      var src = acx.createMediaElementSource(audio), freqs = new Array(60, 230, 910, 3600, 14000), prev = src;
       for (var i = 0; i < freqs.length; i++) {
-        var f = acx.createBiquadFilter();
-        f.type = i === 0 ? "lowshelf" : (i === 4 ? "highshelf" : "peaking");
+        var f = acx.createBiquadFilter(); f.type = i === 0 ? "lowshelf" : (i === 4 ? "highshelf" : "peaking");
         f.frequency.value = getAt(freqs, i); f.Q.value = 1.1; f.gain.value = getAt(eqGains, i);
         prev.connect(f); prev = f; eqFilters.push(f);
       }
-      compNode = acx.createDynamicsCompressor();
-      compNode.threshold.value = -24; compNode.ratio.value = 1;
-      preGain = acx.createGain();
-
-            prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
-      if (wasNative && current) { setTimeout(function () { tune(current); }, 30); }
+      compNode = acx.createDynamicsCompressor(); compNode.threshold.value = -24; compNode.ratio.value = 1;
+      preGain = acx.createGain(); prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
     } catch (e) { acx = null; }
   }
-
-
-  }
-
   function setGain() {
     var v = (parseInt($("volSldr").value, 10) || 0) / 100;
     if (acx && preGain) {
       if (acx.state === "suspended") acx.resume();
       for (var i = 0; i < eqFilters.length; i++) getAt(eqFilters, i).gain.value = getAt(eqGains, i);
       if (compNode) compNode.ratio.value = alcMode > 0 ? 6 : 1;
-      var bMult = boostMode === 1 ? 2.5 : (boostMode === 2 ? 4.0 : 1.0);
-      preGain.gain.value = v * bMult * (alcMode > 0 ? 1.25 : 1.0);
+      preGain.gain.value = v * (boostMode === 1 ? 2.5 : (boostMode === 2 ? 4.0 : 1.0)) * (alcMode > 0 ? 1.25 : 1.0);
       audio.volume = 1;
     } else {
       var sum = getAt(eqGains, 0) + getAt(eqGains, 1) + getAt(eqGains, 2) + getAt(eqGains, 3) + getAt(eqGains, 4);
-      var b = (1 + (sum / 5) * 0.02) * (boostMode === 1 ? 1.35 : (boostMode === 2 ? 1.6 : 1)) * (alcMode > 0 ? 1.15 : 1);
-      audio.volume = Math.min(1, Math.max(0, v * b));
+      audio.volume = Math.min(1, Math.max(0, v * (1 + (sum / 5) * 0.02) * (boostMode === 1 ? 1.35 : (boostMode === 2 ? 1.6 : 1)) * (alcMode > 0 ? 1.15 : 1)));
     }
     $("volTxt").textContent = $("volSldr").value + "%";
   }
   $("boostBtn").onclick = function () {
-    initDSP(); boostMode = (boostMode + 1) % 3;
-    this.className = boostMode === 0 ? "alc-btn" : "alc-btn orange";
+    initDSP(); boostMode = (boostMode + 1) % 3; this.className = boostMode === 0 ? "alc-btn" : "alc-btn orange";
     this.style.background = boostMode === 2 ? "linear-gradient(180deg, #9a3412 0%, #431407 100%)" : "";
-    this.style.borderColor = boostMode === 2 ? "#f97316" : "";
-    this.style.color = boostMode === 2 ? "#ffedd5" : "";
-    this.textContent = boostMode === 0 ? "🔊 AUDIO BOOST: OFF" : (boostMode === 1 ? "🔊 AUDIO BOOST: +8dB" : "🔊 AUDIO BOOST: +12dB MAX");
-    setGain();
+    this.style.borderColor = boostMode === 2 ? "#f97316" : ""; this.style.color = boostMode === 2 ? "#ffedd5" : "";
+    this.textContent = boostMode === 0 ? "🔊 AUDIO BOOST: OFF" : (boostMode === 1 ? "🔊 AUDIO BOOST: +8dB" : "🔊 AUDIO BOOST: +12dB MAX"); setGain();
   };
-
-
-
-
   $("vuModeBtn").onclick = function () {
-    analogVU = !analogVU; this.textContent = analogVU ? "VU: NEEDLE" : "VU: LED";
-    this.className = analogVU ? "vu-toggle amber" : "vu-toggle";
-    $("ledBox").style.display = analogVU ? "none" : "block";
-    $("analogBox").className = analogVU ? "vu-box analog-wrap show" : "vu-box analog-wrap";
+    analogVU = !analogVU; this.textContent = analogVU ? "VU: NEEDLE" : "VU: LED"; this.className = analogVU ? "vu-toggle amber" : "vu-toggle";
+    $("ledBox").style.display = analogVU ? "none" : "block"; $("analogBox").className = analogVU ? "vu-box analog-wrap show" : "vu-box analog-wrap";
   };
-
   $("playBtn").onclick = function () { initDSP(); if (playing) { stopStream(); updateUI("STOPPED"); } else { tune(current); } };
-
-
   audio.addEventListener("playing", function () { playing = true; setGain(); updateUI("LIVE"); });
   audio.addEventListener("waiting", function () { if (playing) { updateUI("BUFFERING"); } });
-
-    $("alcBtn").onclick = function () {
+  $("alcBtn").onclick = function () {
     initDSP(); alcMode = (alcMode + 1) % 3; var b = $("alcBtn"), t = $("alcTxt");
-
-
     b.className = alcMode === 0 ? "alc-btn" : (alcMode === 1 ? "alc-btn blue" : "alc-btn orange");
     b.textContent = alcMode === 0 ? "ALC: OFF (Click to Engage)" : (alcMode === 1 ? "ALC: ON (Auto Level)" : "ALC + DUAL-MONO: ON");
     t.textContent = alcMode === 0 ? "BYPASS" : (alcMode === 1 ? "ACTIVE" : "DUAL-MONO");
@@ -1048,16 +991,14 @@ var EXTRA_FREQS = {
   var eqS = document.querySelectorAll(".eq-s"), preB = document.querySelectorAll(".pre-btn");
   function setPresetUI(name) { for (var i = 0; i < preB.length; i++) { preB.item(i).className = preB.item(i).getAttribute("data-p") === name ? "pre-btn active" : "pre-btn"; } }
   function applyPreset(name) {
-    setPresetUI(name); if (!PRESETS[name]) { return; } var vals = PRESETS[name];
+    setPresetUI(name); if (!PRESETS[name]) return; var vals = PRESETS[name];
     for (var i = 0; i < 5; i++) { var v = getAt(vals, i); setAt(eqGains, i, v); eqS.item(i).value = v; $("ev" + i).textContent = (v > 0 ? "+" : "") + v + "dB"; } setGain();
   }
-
-    for (var p = 0; p < preB.length; p++) { (function (b) { b.onclick = function () { initDSP(); applyPreset(b.getAttribute("data-p")); }; })(preB.item(p)); }
+  for (var p = 0; p < preB.length; p++) { (function (b) { b.onclick = function () { initDSP(); applyPreset(b.getAttribute("data-p")); }; })(preB.item(p)); }
   for (var k = 0; k < eqS.length; k++) {
     (function (s) { s.oninput = function () { initDSP(); var b = parseInt(s.getAttribute("data-b"), 10), val = parseInt(s.value, 10); setAt(eqGains, b, val); $("ev" + b).textContent = (val > 0 ? "+" : "") + val + "dB"; setPresetUI("custom"); setGain(); }; })(eqS.item(k));
   }
-
-  $("indiaSvg").onclick = function (e) { var t = e.target, st = t && t.getAttribute ? t.getAttribute("data-st") : ""; if (st) { zoomToState(st, false); } };
+  $("indiaSvg").onclick = function (e) { var t = e.target, st = t && t.getAttribute ? t.getAttribute("data-st") : ""; if (st) zoomToState(st, false); };
   $("resetZoomBtn").onclick = function () { zoomToState("", false); $("srchIn").value = ""; renderList(); };
   var slpB = document.querySelectorAll(".slp-btn");
   for (var j = 0; j < slpB.length; j++) {
@@ -1068,7 +1009,7 @@ var EXTRA_FREQS = {
         if (m === 0) { slpSec = 0; $("slpTxt").textContent = "OFF"; return; }
         slpSec = m * 60;
         slpTimer = setInterval(function () {
-          slpSec--; if (slpSec <= 0) { clearInterval(slpTimer); $("slpTxt").textContent = "OFF"; if (playing) { $("playBtn").click(); } return; }
+          slpSec--; if (slpSec <= 0) { clearInterval(slpTimer); $("slpTxt").textContent = "OFF"; if (playing) $("playBtn").click(); return; }
           var mm = Math.floor(slpSec / 60), ss = slpSec % 60; $("slpTxt").textContent = mm + ":" + (ss < 10 ? "0" : "") + ss;
         }, 1000);
       };
@@ -1082,10 +1023,10 @@ var EXTRA_FREQS = {
   var ph = 0, lastT = -1, stallTicks = 0;
   setInterval(function () {
     if (!playing || navigator.onLine === false) { drawVU(0, 0); return; }
-    if (!frameOn && (audio.paused || audio.readyState < 3 || audio.currentTime === lastT)) { stallTicks++; if (stallTicks > 1) { drawVU(0, 0); } return; }
+    if (!frameOn && (audio.paused || audio.readyState < 3 || audio.currentTime === lastT)) { stallTicks++; if (stallTicks > 1) drawVU(0, 0); return; }
     lastT = audio.currentTime; stallTicks = 0; ph += 0.42;
     var base = (12 + Math.sin(ph) * 4 + Math.random() * 5) * ((parseInt($("volSldr").value, 10) || 85) / 100);
-    if (alcMode > 0) { base = Math.min(18, Math.max(11, base * 1.1)); }
+    if (alcMode > 0) base = Math.min(18, Math.max(11, base * 1.1));
     var l = Math.min(22, Math.max(1, Math.round(base)));
     drawVU(l, alcMode === 2 ? l : Math.min(22, Math.max(1, Math.round(base + (Math.random() * 3 - 1.5)))));
   }, 100);
