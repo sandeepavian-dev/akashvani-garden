@@ -969,9 +969,14 @@ var EXTRA_FREQS = {
     if (acx && preGain) {
       if (acx.state === "suspended") acx.resume();
       for (var i = 0; i < eqFilters.length; i++) getAt(eqFilters, i).gain.value = getAt(eqGains, i);
-      if (compNode) compNode.ratio.value = alcMode > 0 ? 6 : 1;
-      preGain.gain.value = v * (boostMode === 1 ? 2.5 : (boostMode === 2 ? 4.0 : 1.0)) * (alcMode > 0 ? 1.25 : 1.0);
+
+            if (compNode) compNode.ratio.value = alcMode > 0 ? 6 : 1;
+      preGain.channelCount = alcMode === 2 ? 1 : 2;
+      preGain.channelCountMode = alcMode === 2 ? "explicit" : "max";
+      preGain.gain.value = v * (boostMode === 1 ? 2.5 : (boostMode === 2 ? 4.0 : 1.0)) * (alcMode === 2 ? 1.6 : (alcMode === 1 ? 1.25 : 1.0));
       audio.volume = 1;
+
+
     } else {
       var sum = getAt(eqGains, 0) + getAt(eqGains, 1) + getAt(eqGains, 2) + getAt(eqGains, 3) + getAt(eqGains, 4);
       audio.volume = Math.min(1, Math.max(0, v * (1 + (sum / 5) * 0.02) * (boostMode === 1 ? 1.35 : (boostMode === 2 ? 1.6 : 1)) * (alcMode > 0 ? 1.15 : 1)));
