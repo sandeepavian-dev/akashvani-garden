@@ -1074,20 +1074,15 @@ var EXTRA_FREQS = {
   $("openAbout").onclick = function () { $("abtModal").className = "modal open"; };
   $("closeAbout").onclick = function () { $("abtModal").className = "modal"; };
 
-  (function buildStudioRack() {
 
-
-        var topCtrl = document.querySelector(".vfd-top div"), abt = $("openAbout"), vBtn = $("vuModeBtn");
-    if (vBtn) { vBtn.style.whiteSpace = "nowrap"; }
+    (function buildStudioRack() {
+    var topCtrl = document.querySelector(".vfd-top div"), abt = $("openAbout"), vBtn = $("vuModeBtn");
+    if (vBtn) vBtn.style.whiteSpace = "nowrap";
     if (topCtrl && abt) {
       abt.style.cssText = "padding:3px 10px;font-size:10.5px;font-weight:700;border-radius:5px;border:1px solid #38bdf8;color:#bae6fd;background:rgba(14,116,144,0.22);box-shadow:0 0 8px rgba(56,189,248,0.45);white-space:nowrap;cursor:pointer;";
       topCtrl.appendChild(abt);
     }
-    var vfd = document.querySelector(".vfd"), rw = document.querySelector(".row-wrap"), hwb = document.querySelector(".hw-box");
-    if (hwb && hwb.parentNode) hwb.parentNode.removeChild(hwb);
-
-
-
+    var vfd = document.querySelector(".vfd"), rw = document.querySelector(".row-wrap");
     if (vfd && rw) {
       var split = document.createElement("div"); split.className = "vfd-split";
       var left = document.createElement("div"); left.className = "vfd-left";
@@ -1095,14 +1090,25 @@ var EXTRA_FREQS = {
       left.appendChild(document.querySelector(".vfd-top"));
       left.appendChild($("stName")); left.appendChild($("stSub"));
       right.appendChild($("ledBox")); right.appendChild($("analogBox"));
-
-            split.appendChild(left); split.appendChild(right); vfd.appendChild(split);
+      split.appendChild(left); split.appendChild(right); vfd.appendChild(split);
     }
     var cont = document.querySelector(".container"), rack = document.createElement("aside");
     rack.className = "rack-col";
     var hw = document.querySelectorAll(".hw-box > div"), eq = document.querySelector(".eq-wrap"), vol = document.querySelector(".vol-wrap");
-    if (hw.length >= 2) { rack.appendChild(hw[1]); }
+    if (hw.length >= 2) {
+      hw[1].className = "rack-sec";
+      var sRow = $("slpBtns");
+      if (sRow) {
+        var b120 = document.createElement("button"); b120.type = "button"; b120.className = "slp-btn"; b120.setAttribute("data-m", "120"); b120.textContent = "120m";
+        sRow.appendChild(b120);
+      }
+      rack.appendChild(hw[1]);
+    }
     if (eq) {
+      eq.className = "eq-wrap rack-sec";
+      var eqHdr = eq.querySelector(".hw-hdr"), pRow = $("eqPresets");
+      if (eqHdr) eqHdr.style.cssText = "display:block;margin-bottom:4px;";
+      if (pRow) pRow.style.cssText = "display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:4px;margin-top:5px;";
       var cols = eq.querySelectorAll(".eq-col");
       for (var i = 0; i < cols.length; i++) {
         cols[i].className = "heq-row";
@@ -1113,14 +1119,18 @@ var EXTRA_FREQS = {
       var g = eq.querySelector(".eq-grid"); if (g) g.className = "heq-list";
       rack.appendChild(eq);
     }
-    if (vol) { rack.appendChild(vol); }
-    if (hw.length >= 1) { rack.appendChild(hw[0]); }
+    if (vol) { vol.className = "vol-wrap rack-sec"; vol.style.borderLeft = "none"; vol.style.paddingLeft = "0"; rack.appendChild(vol); }
+    if (hw.length >= 1) { hw[0].className = "rack-sec"; rack.appendChild(hw[0]); }
     var hBtn = document.createElement("button"); hBtn.type = "button"; hBtn.id = "hlthBtn"; hBtn.className = "hlth-btn"; hBtn.textContent = "STATION HEALTH";
     rack.appendChild(hBtn);
+    var hwb = document.querySelector(".hw-box"); if (hwb && hwb.parentNode) hwb.parentNode.removeChild(hwb);
     if (cont) cont.appendChild(rack);
-
-        var tb = document.querySelector(".topbar");
-    if (tb && window.innerWidth > 900) tb.style.display = "none";
+    var lCol = document.querySelector(".left-col"), bWrap = document.querySelector(".brand-wrap");
+    if (lCol && bWrap) {
+      var bc = document.createElement("div"); bc.className = "brand-card";
+      while (bWrap.firstChild) bc.appendChild(bWrap.firstChild);
+      lCol.insertBefore(bc, lCol.firstChild);
+    }
   })();
 
 
