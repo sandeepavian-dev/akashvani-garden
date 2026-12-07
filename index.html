@@ -910,7 +910,8 @@ var EXTRA_FREQS = {
     if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) hosts = ["d1tmej9eu7kw5c", "d1cvqgmbcpg5yn", "d3hrxqn1tritdh"];
     var idx = 0, viaBridge = false;
 
-        var isApple = !acx && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
+            var useHlsJs = !!(window.Hls && window.Hls.isSupported());
+    var isApple = !useHlsJs && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
 
 
