@@ -148,10 +148,35 @@
     .st-list { -webkit-flex: 1; flex: 1; overflow-y: auto; padding-right: 4px; min-height: 0; }
 
 
-  @media (max-width: 640px) { .vol-wrap { border-left: none; border-top: 1px solid #2a2f3a; padding-left: 0; padding-top: 9px; } .b-now { display: none; } }
+    .vu-track { height: 9px; gap: 3px; padding: 1.5px; border-radius: 3px; }
+  .vu-seg { border-radius: 1.5px; }
+  .brand-card { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; gap: 10px; background: #13161c; border: 1px solid #262b36; border-radius: 10px; padding: 8px 12px; }
+  .vfd-split { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; gap: 14px; }
+  .vfd-left { -webkit-flex: 1; flex: 1; min-width: 0; }
+  .vfd-right { width: 250px; -webkit-flex-shrink: 0; flex-shrink: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; gap: 5px; }
+  .vfd-ctrl { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: flex-end; justify-content: flex-end; gap: 6px; }
+  .rack-col { background: #13161c; border: 1px solid #262b36; border-radius: 10px; padding: 10px 12px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; gap: 8px; }
+  .rack-sec { border-bottom: 1px solid #222733; padding-bottom: 8px; }
+  .rack-sec:last-child { border-bottom: none; padding-bottom: 0; }
+  .heq-list { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; gap: 7px; margin-top: 6px; }
+  .heq-row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; gap: 8px; }
+  .heq-f { width: 38px; font-size: 10.5px; font-family: monospace; color: #9ca3af; text-align: right; }
+  .heq-v { width: 38px; font-size: 10.5px; font-family: monospace; color: #4ade80; text-align: left; }
+  .heq-row .sldr.eq-s { -webkit-flex: 1; flex: 1; width: 100% !important; height: 6px !important; margin: 0 !important; -webkit-transform: none !important; transform: none !important; -webkit-appearance: none !important; appearance: none !important; background: #1f2937; border-radius: 4px; }
+  .hlth-btn { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid #2b4c3b; background: linear-gradient(180deg, #16261e 0%, #0d1712 100%); color: #86efac; font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; cursor: pointer; }
+  @media (min-width: 901px) {
+    .topbar { display: none; }
+    .container { max-width: 1520px; width: 100%; height: calc(100vh - 46px); margin: 0 auto; padding: 10px 14px; display: grid; grid-template-columns: 37% minmax(0, 1fr) 305px; grid-template-rows: minmax(0, auto) minmax(0, 1fr); gap: 10px 12px; }
+    .left-col { grid-column: 1; grid-row: 1 / 3; height: 100%; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; gap: 10px; }
+    .india-svg { display: block; height: calc(100vh - 215px); width: auto; max-width: 100%; }
+    .console { grid-column: 2 / 4; grid-row: 1; min-width: 0; margin-bottom: 0; padding: 9px 14px; }
+    .dir-card { grid-column: 2; grid-row: 2; min-width: 0; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+    .rack-col { grid-column: 3; grid-row: 2; min-width: 0; min-height: 0; overflow-y: auto; }
+  }
+  @media (max-width: 900px) { .brand-card { display: none; } .vfd-split { -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: stretch; align-items: stretch; } .vfd-right { width: 100%; } }
+  @media (max-width: 640px) { .b-now { display: none; } }
 </style>
 </head>
-
 
 
 
@@ -260,11 +285,16 @@
 
 
 
-<!-- === BATCH 4 OF 8: GOVT OF INDIA POLITICAL MAP & DIRECTORY === -->
+
+    <!-- === BATCH 4 OF 8: GOVT OF INDIA POLITICAL MAP & DIRECTORY === -->
     <div class="left-col">
-
-
+      <div class="brand-card">
+        <div class="brand-title" style="font-size:17px;">Akashvani Garden</div>
+        <div class="brand-sub"><span class="sig-brush">ShandyBrandy</span> <span class="c-grey">(Sandeep Acharya)</span> <span class="callsign-glow">VU3TQT</span></div>
+      </div>
       <div class="card map-card">
+
+
         <div class="c-hdr">
 
 
@@ -1043,7 +1073,53 @@ var EXTRA_FREQS = {
   $("favTog").onclick = function () { onlyFavs = !onlyFavs; this.className = onlyFavs ? "btn fav-tog active" : "btn fav-tog"; renderList(); };
   $("openAbout").onclick = function () { $("abtModal").className = "modal open"; };
   $("closeAbout").onclick = function () { $("abtModal").className = "modal"; };
+
+  (function buildStudioRack() {
+    var topCtrl = document.querySelector(".vfd-top div");
+    var abt = $("openAbout");
+    if (topCtrl && abt) topCtrl.appendChild(abt);
+    var vfd = document.querySelector(".vfd"), rw = document.querySelector(".row-wrap");
+    if (vfd && rw) {
+      var split = document.createElement("div"); split.className = "vfd-split";
+      var left = document.createElement("div"); left.className = "vfd-left";
+      var right = document.createElement("div"); right.className = "vfd-right";
+      left.appendChild(document.querySelector(".vfd-top"));
+      left.appendChild($("stName")); left.appendChild($("stSub"));
+      right.appendChild($("ledBox")); right.appendChild($("analogBox"));
+
+            split.appendChild(left); split.appendChild(right); vfd.appendChild(split);
+    }
+    var cont = document.querySelector(".container"), rack = document.createElement("aside");
+    rack.className = "rack-col";
+    var hw = document.querySelectorAll(".hw-box > div"), eq = document.querySelector(".eq-wrap"), vol = document.querySelector(".vol-wrap");
+    if (hw.length >= 2) { rack.appendChild(hw[1]); }
+    if (eq) {
+      var cols = eq.querySelectorAll(".eq-col");
+      for (var i = 0; i < cols.length; i++) {
+        cols[i].className = "heq-row";
+        var f = cols[i].querySelector(".eq-f"), v = cols[i].querySelector(".eq-v");
+        if (f) { f.className = "heq-f"; cols[i].insertBefore(f, cols[i].firstChild); }
+        if (v) { v.className = "heq-v"; cols[i].appendChild(v); }
+      }
+      var g = eq.querySelector(".eq-grid"); if (g) g.className = "heq-list";
+      rack.appendChild(eq);
+    }
+    if (vol) { rack.appendChild(vol); }
+    if (hw.length >= 1) { rack.appendChild(hw[0]); }
+    var hBtn = document.createElement("button"); hBtn.type = "button"; hBtn.id = "hlthBtn"; hBtn.className = "hlth-btn"; hBtn.textContent = "STATION HEALTH";
+    rack.appendChild(hBtn);
+    if (cont) cont.appendChild(rack);
+    var lCol = document.querySelector(".left-col"), bWrap = document.querySelector(".brand-wrap");
+    if (lCol && bWrap) {
+      var bc = document.createElement("div"); bc.className = "brand-card";
+      while (bWrap.firstChild) bc.appendChild(bWrap.firstChild);
+      lCol.insertBefore(bc, lCol.firstChild);
+    }
+  })();
+
+
   initVU(); applyPreset("warm"); renderPins(); renderList(); updateUI("READY");
+
   var ph = 0, lastT = -1, stallTicks = 0;
   setInterval(function () {
     if (!playing || navigator.onLine === false) { drawVU(0, 0); return; }
