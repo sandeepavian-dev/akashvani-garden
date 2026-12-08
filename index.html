@@ -1251,29 +1251,45 @@ var EXTRA_FREQS = {
       mic.style.cssText = "position:absolute;right:6px;width:24px;height:24px;border-radius:50%;border:1px solid #374151;background:#1a1f29;color:#93c5fd;font-size:12px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;cursor:pointer;padding:0;";
       sWrap.appendChild(mic);
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+     
+
+
+      function resetMic() {
+        mic.style.borderColor = "#374151"; mic.style.boxShadow = "none"; mic.style.background = "#1a1f29";
+        sIn.placeholder = "Search station, city (e.g. Calcutta), or state...";
+      }
       mic.onclick = function () {
         if (!SR) { sIn.placeholder = "Voice search not supported in this browser"; return; }
         var rec = new SR(); rec.lang = "en-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
         mic.style.borderColor = "#ef4444"; mic.style.boxShadow = "0 0 10px rgba(239,68,68,0.85)"; mic.style.background = "#450a0a";
         sIn.placeholder = "Listening... say station or city";
+        var guard = setTimeout(function () { try { rec.stop(); } catch (e) {} resetMic(); }, 7000);
         rec.onresult = function (e) {
+          clearTimeout(guard);
           var txt = (e.results[0][0].transcript || "").replace(/\.$/, "").trim();
           var autoPlay = /^play\s+/i.test(txt);
           txt = txt.replace(/^play\s+/i, "");
-          sIn.value = txt; renderList();
-          if (autoPlay && filtered && filtered.length > 0) { if (typeof initDSP === "function") initDSP(); tune(filtered[0]); }
+          sIn.value = txt;
+          sIn.dispatchEvent(new Event("input", { bubbles: true }));
+          resetMic();
+          if (autoPlay) {
+            setTimeout(function () {
+              var first = document.querySelector(".dir-card .st-item");
+              if (first) first.click();
+            }, 80);
+          }
         };
-        rec.onerror = function () { sIn.placeholder = "Could not hear — tap mic to try again"; };
-        rec.onend = function () {
-          mic.style.borderColor = "#374151"; mic.style.boxShadow = "none"; mic.style.background = "#1a1f29";
-          sIn.placeholder = "Search station, city (e.g. Calcutta), or state...";
-        };
-        try { rec.start(); } catch (err) {}
+        rec.onerror = function () { clearTimeout(guard); resetMic(); sIn.placeholder = "Could not hear — tap mic to try again"; };
+        rec.onend = function () { clearTimeout(guard); resetMic(); };
+        try { rec.start(); } catch (err) { clearTimeout(guard); resetMic(); }
+      };
+
+
+
+
       };
     }
-
-
-
 
 
   })();
