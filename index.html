@@ -1236,7 +1236,10 @@ var EXTRA_FREQS = {
 
 
 
-    var sIn = $("searchInput");
+        var sIn = document.querySelector(".dir-card input");
+
+
+
     if (sIn && sIn.parentNode) {
       var sWrap = document.createElement("div");
       sWrap.style.cssText = "position:relative;flex:1;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;";
