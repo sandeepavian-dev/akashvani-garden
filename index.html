@@ -588,6 +588,16 @@
       var bp = bPts[idx % bPts.length];
       return { sx: bp[0], sy: bp[1] };
     }
+
+
+if (k === "Delhi" && total > 1) {
+      var col = idx % 2, row = Math.floor(idx / 2), rows = Math.ceil(total / 2);
+      var dx = col === 0 ? 133.2 : 138.8;
+      var dy = 141.5 + (rows > 1 ? (row / (rows - 1)) * 10.5 : 5);
+      return { sx: dx, sy: dy };
+    }
+
+
     var sp = STATE_SPINES[k];
     if (!sp) return { sx: 220, sy: 250 };
 
