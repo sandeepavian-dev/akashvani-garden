@@ -1125,10 +1125,12 @@ var EXTRA_FREQS = {
       left.appendChild(clk); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
       split.appendChild(left); split.appendChild(right); vfd.appendChild(split);
     }
+
     var cont = document.querySelector(".container"), rack = document.createElement("aside");
-    rack.className = "rack-col"; rack.style.cssText = "padding:8px 11px;gap:5px;overflow-y:hidden;";
+    rack.className = "rack-col"; rack.style.cssText = "padding:5px 10px;gap:3px;overflow-y:hidden;";
     var hw = document.querySelectorAll(".hw-box > div"), eq = document.querySelector(".eq-wrap"), vol = document.querySelector(".vol-wrap");
     if (hw.length >= 2) {
+
       hw[1].className = "rack-sec"; hw[1].style.paddingBottom = "5px";
       var sRow = $("slpBtns");
       if (sRow) {
@@ -1215,6 +1217,13 @@ var EXTRA_FREQS = {
     for (var t = 0; t < trks.length; t++) { trks[t].style.height = "11px"; trks[t].style.gap = "4px"; trks[t].style.padding = "2px"; }
     var pb = $("playBtn");
     if (pb) { pb.style.border = "1.5px solid #4ade80"; pb.style.boxShadow = "0 0 12px rgba(74,222,128,0.45)"; }
+
+
+    var secs = document.querySelectorAll(".rack-sec");
+    for (var s = 0; s < secs.length; s++) { secs[s].style.paddingBottom = "3px"; }
+    var pBtns = document.querySelectorAll(".pre-btn");
+    for (var b = 0; b < pBtns.length; b++) { pBtns[b].style.padding = "1.5px 6px"; pBtns[b].style.fontSize = "10px"; }
+    var hL = document.querySelector(".heq-list"); if (hL) hL.style.gap = "2px";
 
     
   })();
