@@ -1283,7 +1283,7 @@ var EXTRA_FREQS = {
         rec.onerror = function () { clearTimeout(guard); resetMic(); sIn.placeholder = "Could not hear — tap mic to try again"; };
         rec.onend = function () { clearTimeout(guard); resetMic(); };
         try { rec.start(); } catch (err) { clearTimeout(guard); resetMic(); }
-      };
+      
 
 
 
