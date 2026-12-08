@@ -1226,7 +1226,18 @@ var EXTRA_FREQS = {
     var hL = document.querySelector(".heq-list"); if (hL) hL.style.gap = "2px";
 
     
+
+    if (vBtn) vBtn.style.fontSize = "10.5px";
+    var hb2 = $("hlthBtn");
+    if (hb2) { hb2.style.cssText = "-webkit-appearance:none;appearance:none;width:100%;padding:6px 10px;border-radius:7px;border:1px solid #22c55e;background:linear-gradient(180deg,#16261e 0%,#0d1712 100%);color:#86efac;font-size:10.5px;font-weight:700;letter-spacing:0.5px;box-shadow:0 0 12px rgba(34,197,94,0.32);cursor:pointer;"; }
+    var svgEl = $("indiaSvg"), contEl = document.querySelector(".container");
+    if (svgEl) { svgEl.style.overflow = "visible"; svgEl.style.maxWidth = "96%"; }
+    if (contEl && window.innerWidth > 900) { contEl.style.gridTemplateColumns = "38.5% minmax(0, 1fr) 305px"; }
+
+
+
   })();
+
 
 
 
