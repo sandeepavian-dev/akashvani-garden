@@ -1150,14 +1150,6 @@ var EXTRA_FREQS = {
     if (cont) cont.appendChild(rack);
 
 
-    var lCol = document.querySelector(".left-col"), bWrap = document.querySelector(".brand-wrap"), tb = document.querySelector(".topbar");
-    if (lCol && bWrap) {
-      var bc = document.createElement("div"); bc.className = "brand-card";
-      while (bWrap.firstChild) bc.appendChild(bWrap.firstChild);
-      lCol.insertBefore(bc, lCol.firstChild);
-    }
-
-
 
           var lCol = document.querySelector(".left-col"), bWrap = document.querySelector(".brand-wrap");
     if (lCol && bWrap && !document.querySelector(".brand-card")) {
