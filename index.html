@@ -1157,11 +1157,20 @@ var EXTRA_FREQS = {
       lCol.insertBefore(bc, lCol.firstChild);
     }
 
-    var oldTb = document.querySelector("header.topbar");
-    if (oldTb) oldTb.style.display = "none";
 
-var bSub = document.querySelector(".bbar > div > div");
+    var oldTb = document.querySelector("header.topbar"), bc = document.querySelector(".brand-card");
+    if (oldTb) {
+      var logo = oldTb.querySelector("svg, .logo, .brand-icon");
+      if (logo && bc) bc.insertBefore(logo, bc.firstChild);
+      oldTb.style.display = "none";
+    }
+    var bSub = document.querySelector(".bbar > div > div");
     if (bSub && window.innerWidth > 900) bSub.style.display = "none";
+    var trks = document.querySelectorAll(".vu-track");
+    for (var t = 0; t < trks.length; t++) { trks[t].style.height = "11px"; trks[t].style.gap = "4px"; trks[t].style.padding = "2px"; }
+    var hb = $("hlthBtn"), pb = $("playBtn");
+    if (hb) { hb.textContent = "RADIO STATION HEALTH"; hb.style.boxShadow = "0 0 12px rgba(34,197,94,0.32)"; hb.style.borderColor = "#22c55e"; }
+    if (pb) { pb.style.border = "1.5px solid #4ade80"; pb.style.boxShadow = "0 0 12px rgba(74,222,128,0.45)"; }
   })();
 
 
