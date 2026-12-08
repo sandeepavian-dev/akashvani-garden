@@ -1162,7 +1162,9 @@ var EXTRA_FREQS = {
     if (oldTb) {
       var logo = oldTb.querySelector(".logo-box, svg, .logo, .brand-icon");
       if (logo && bc) bc.insertBefore(logo, bc.firstChild);
-      oldTb.style.display = "none";
+
+       oldTb.style.setProperty("display", "none", "important");
+
     }
 
 
@@ -1185,7 +1187,8 @@ var EXTRA_FREQS = {
     lastT = audio.currentTime; stallTicks = 0; ph += 0.42;
 
 
-  var base = (6.8 + Math.sin(ph) * 2.2 + Math.random() * 2.6) * ((parseInt($("volSldr").value, 10) || 85) / 100);
+ var base = (6.8 + Math.sin(ph) * 2.2 + Math.random() * 2.6) * ((parseInt($("volSldr").value, 10) || 85) / 100);
+
     if (alcMode > 0) base = Math.min(10, Math.max(6, base * 1.1));
     var l = Math.min(12, Math.max(1, Math.round(base)));
     drawVU(l, alcMode === 2 ? l : Math.min(12, Math.max(1, Math.round(base + (Math.random() * 1.8 - 0.9)))));
