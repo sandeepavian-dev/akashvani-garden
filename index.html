@@ -1159,12 +1159,14 @@ var EXTRA_FREQS = {
 
 
 
-      var lCol = document.querySelector(".left-col"), bWrap = document.querySelector(".brand-wrap");
+          var lCol = document.querySelector(".left-col"), bWrap = document.querySelector(".brand-wrap");
     if (lCol && bWrap && !document.querySelector(".brand-card")) {
       var bc = document.createElement("div"); bc.className = "brand-card";
       while (bWrap.firstChild) bc.appendChild(bWrap.firstChild);
       lCol.insertBefore(bc, lCol.firstChild);
     }
+    var allBc = document.querySelectorAll(".brand-card");
+    for (var i = 1; i < allBc.length; i++) { if (allBc[i].parentNode) allBc[i].parentNode.removeChild(allBc[i]); }
     var oldTb = document.querySelector(".topbar"), bcMain = document.querySelector(".brand-card");
     if (oldTb && bcMain) {
       var logo = oldTb.querySelector(".logo-box, svg, .logo, .brand-icon");
@@ -1176,16 +1178,28 @@ var EXTRA_FREQS = {
     var trks = document.querySelectorAll(".vu-track");
     for (var t = 0; t < trks.length; t++) { trks[t].style.height = "11px"; trks[t].style.gap = "4px"; trks[t].style.padding = "2px"; }
     var hb = $("hlthBtn"), pb = $("playBtn");
-    if (hb) { hb.textContent = "RADIO STATION HEALTH"; hb.style.boxShadow = "0 0 12px rgba(34,197,94,0.32)"; hb.style.borderColor = "#22c55e"; }
+    if (hb) { hb.textContent = "RADIO STATION HEALTH"; hb.style.padding = "6px 10px"; hb.style.boxShadow = "0 0 12px rgba(34,197,94,0.32)"; hb.style.borderColor = "#22c55e"; }
     if (pb) { pb.style.border = "1.5px solid #4ade80"; pb.style.boxShadow = "0 0 12px rgba(74,222,128,0.45)"; }
+    var rk = document.querySelector(".rack-col");
+    if (rk) { rk.style.padding = "8px 11px"; rk.style.gap = "5px"; rk.style.overflowY = "hidden"; }
+    var secs = document.querySelectorAll(".rack-sec");
+    for (var s = 0; s < secs.length; s++) { secs[s].style.paddingBottom = "5px"; }
+    var hList = document.querySelector(".heq-list");
+    if (hList) { hList.style.gap = "4px"; hList.style.marginTop = "4px"; }
+    var sRow = $("slpBtns");
+    if (sRow) { sRow.addEventListener("click", function (e) { var btn = e.target.closest(".slp-btn"); if (!btn) return; var all = sRow.querySelectorAll(".slp-btn"); for (var k = 0; k < all.length; k++) all[k].className = all[k] === btn ? "slp-btn active" : "slp-btn"; }); }
+    var fLnk = document.createElement("link"); fLnk.rel = "stylesheet"; fLnk.href = "https://jsdelivr.net"; document.head.appendChild(fLnk);
     var vfdL = document.querySelector(".vfd-left");
     if (vfdL) {
       vfdL.style.position = "relative";
       var clk = document.createElement("div"); clk.id = "vfdClock";
-      clk.style.cssText = "position:absolute;right:6px;bottom:0;font-family:'Courier New',monospace;font-size:21px;font-weight:700;letter-spacing:2px;color:#ffffff;text-shadow:0 0 8px rgba(255,255,255,0.65);line-height:1;";
+      clk.style.cssText = "position:absolute;right:28px;bottom:2px;font-family:'DSEG7-Classic','Courier New',monospace;font-style:italic;font-size:19px;font-weight:700;letter-spacing:1.5px;color:#ffffff;text-shadow:0 0 8px rgba(255,255,255,0.65);line-height:1;";
       vfdL.appendChild(clk);
     }
   })();
+
+
+
 
   initVU(); applyPreset("warm"); renderPins(); renderList(); updateUI("READY");
 
