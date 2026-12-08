@@ -635,7 +635,7 @@ if (k === "Delhi" && total > 1) {
 
   function initVU() {
     $("vuL").innerHTML = ""; $("vuR").innerHTML = "";
-    for (var i = 0; i < 22; i++) {
+    for (var i = 0; i < 12; i++) {
       var a = document.createElement("div"); a.className = "vu-seg"; $("vuL").appendChild(a);
       var b = document.createElement("div"); b.className = "vu-seg"; $("vuR").appendChild(b);
     }
@@ -643,14 +643,15 @@ if (k === "Delhi" && total > 1) {
   function drawVU(l, r) {
     var ln = $("vuL").children, rn = $("vuR").children;
     for (var i = 0; i < ln.length; i++) {
-      var c = i < 15 ? "g" : (i < 19 ? "a" : "r");
+      var c = i < 8 ? "g" : (i < 10 ? "a" : "r");
       ln.item(i).className = i < l ? ("vu-seg " + c) : "vu-seg";
       rn.item(i).className = i < r ? ("vu-seg " + c) : "vu-seg";
     }
-    var degL = -42 + Math.round((l / 22) * 84), degR = -42 + Math.round((r / 22) * 84);
+    var degL = -42 + Math.round((l / 12) * 84), degR = -42 + Math.round((r / 12) * 84);
     $("ndlL").style.webkitTransform = "rotate(" + degL + "deg)"; $("ndlL").style.transform = "rotate(" + degL + "deg)";
     $("ndlR").style.webkitTransform = "rotate(" + degR + "deg)"; $("ndlR").style.transform = "rotate(" + degR + "deg)";
   }
+
 
   function addPinEl(layer, bx, by, bw, bh, sx, sy, label, isAct, align, onTap) {
     var px = ((sx - bx) / bw) * 100, py = ((sy - by) / bh) * 100;
@@ -1171,10 +1172,15 @@ var bSub = document.querySelector(".bbar > div > div");
     if (!playing || navigator.onLine === false) { drawVU(0, 0); return; }
     if (!frameOn && (audio.paused || audio.readyState < 3 || audio.currentTime === lastT)) { stallTicks++; if (stallTicks > 1) drawVU(0, 0); return; }
     lastT = audio.currentTime; stallTicks = 0; ph += 0.42;
-    var base = (12 + Math.sin(ph) * 4 + Math.random() * 5) * ((parseInt($("volSldr").value, 10) || 85) / 100);
-    if (alcMode > 0) base = Math.min(18, Math.max(11, base * 1.1));
-    var l = Math.min(22, Math.max(1, Math.round(base)));
-    drawVU(l, alcMode === 2 ? l : Math.min(22, Math.max(1, Math.round(base + (Math.random() * 3 - 1.5)))));
+
+
+  var base = (6.8 + Math.sin(ph) * 2.2 + Math.random() * 2.6) * ((parseInt($("volSldr").value, 10) || 85) / 100);
+    if (alcMode > 0) base = Math.min(10, Math.max(6, base * 1.1));
+    var l = Math.min(12, Math.max(1, Math.round(base)));
+    drawVU(l, alcMode === 2 ? l : Math.min(12, Math.max(1, Math.round(base + (Math.random() * 1.8 - 0.9)))));
+
+
+
   }, 100);
 })();
 </script>
