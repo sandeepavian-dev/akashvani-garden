@@ -1144,17 +1144,22 @@ var EXTRA_FREQS = {
         sRow.appendChild(b120);
         sRow.addEventListener("click", function (e) { var btn = e.target.closest(".slp-btn"); if (!btn) return; var all = sRow.querySelectorAll(".slp-btn"); for (var k = 0; k < all.length; k++) all[k].className = all[k] === btn ? "slp-btn active" : "slp-btn"; });
 
-
             }
-      var almBox = document.createElement("div");
+
+
+            var almBox = document.createElement("div");
       almBox.style.cssText = "margin-top:6px;padding-top:6px;border-top:1px solid #222733;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;gap:6px;";
-      almBox.innerHTML = "<span style='font-size:10px;font-weight:700;letter-spacing:0.6px;color:#93c5fd;'>WAKE-UP</span>" +
-        "<input type='time' id='almTime' value='06:30' style='background:#0d1017;color:#e5e7eb;border:1px solid #2e3545;border-radius:5px;padding:2px 5px;font-family:monospace;font-size:11.5px;color-scheme:dark;'>" +
-        "<button type='button' id='almBtn' style='padding:3px 9px;border-radius:5px;border:1px solid #374151;background:#1a1f29;color:#9ca3af;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;'>ALARM: OFF</button>";
+      var almLbl = document.createElement("span"); almLbl.textContent = "WAKE-UP";
+      almLbl.style.cssText = "font-size:10px;font-weight:700;letter-spacing:0.6px;color:#93c5fd;";
+      var almIn = document.createElement("input"); almIn.type = "time"; almIn.id = "almTime"; almIn.value = "06:30";
+      almIn.style.cssText = "background:#0d1017;color:#e5e7eb;border:1px solid #2e3545;border-radius:5px;padding:2px 5px;font-family:monospace;font-size:11.5px;color-scheme:dark;";
+      var almB = document.createElement("button"); almB.type = "button"; almB.id = "almBtn"; almB.textContent = "ALARM: OFF";
+      almB.style.cssText = "padding:3px 9px;border-radius:5px;border:1px solid #374151;background:#1a1f29;color:#9ca3af;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;";
+      almBox.appendChild(almLbl); almBox.appendChild(almIn); almBox.appendChild(almB);
       hw[1].appendChild(almBox);
       rack.appendChild(hw[1]);
       var almOn = false, almFired = "";
-      $("almBtn").onclick = function () {
+      almB.onclick = function () {
         almOn = !almOn; almFired = "";
         this.textContent = almOn ? "ALARM: ON" : "ALARM: OFF";
         this.style.borderColor = almOn ? "#22c55e" : "#374151";
@@ -1165,15 +1170,13 @@ var EXTRA_FREQS = {
       setInterval(function () {
         if (!almOn) return;
         var now = new Date(), cur = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
-        var tgt = $("almTime") ? $("almTime").value : "";
+        var tgt = almIn ? almIn.value : "";
         if (tgt && cur === tgt && almFired !== cur) {
           almFired = cur;
           if (typeof initDSP === "function") initDSP();
           if (!playing && current) tune(current);
         }
       }, 2000);
-    }
-
 
 
 
