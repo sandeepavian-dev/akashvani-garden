@@ -598,6 +598,13 @@ if (k === "Delhi" && total > 1) {
     }
 
 
+    if (k === "Jammu & Kashmir" && total > 1) {
+      var jkPts = [[116, 70], [131, 67], [116, 80], [126, 86], [137, 78]];
+      var jp = jkPts[idx % jkPts.length];
+      return { sx: jp[0], sy: jp[1] };
+    }
+
+
     var sp = STATE_SPINES[k];
     if (!sp) return { sx: 220, sy: 250 };
 
