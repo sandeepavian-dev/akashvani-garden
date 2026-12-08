@@ -592,7 +592,7 @@
 
 if (k === "Delhi" && total > 1) {
       var col = idx % 2, row = Math.floor(idx / 2), rows = Math.ceil(total / 2);
-      var dx = col === 0 ? 132.8 : 139.8;
+      var dx = col === 0 ? 131.4 : 140.5;
       var dy = 143.0 + (rows > 1 ? (row / (rows - 1)) * 8.5 : 4);
       return { sx: dx, sy: dy };
     }
@@ -1158,12 +1158,14 @@ var EXTRA_FREQS = {
     }
 
 
-    var oldTb = document.querySelector("header.topbar"), bc = document.querySelector(".brand-card");
+  var oldTb = document.querySelector(".topbar"), bc = document.querySelector(".brand-card");
     if (oldTb) {
-      var logo = oldTb.querySelector("svg, .logo, .brand-icon");
+      var logo = oldTb.querySelector(".logo-box, svg, .logo, .brand-icon");
       if (logo && bc) bc.insertBefore(logo, bc.firstChild);
       oldTb.style.display = "none";
     }
+
+
     var bSub = document.querySelector(".bbar > div > div");
     if (bSub && window.innerWidth > 900) bSub.style.display = "none";
     var trks = document.querySelectorAll(".vu-track");
