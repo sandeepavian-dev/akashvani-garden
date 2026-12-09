@@ -1140,35 +1140,51 @@ var EXTRA_FREQS = {
       left.appendChild(clkBox); left.appendChild(wxEl); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
       var wxC = null, wxF = false, lastWxCity = "";
       wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
-      setInterval(function () {
+
+
+
+
+
+         setInterval(function () {
         var city = (current && (current.city || current.name)) ? (current.city || current.name).replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,]/)[0].trim() : "Delhi";
         if (!city || city === lastWxCity) return;
         lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
 
 
-                fetch("https://geocoding-api." + "https://open-meteo.com" + encodeURIComponent(city + " India"))
+                var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India");
+        fetch(gUrl)
           .then(function (r) { return r.json(); })
           .then(function (g) {
             if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
-            return fetch("https://api." + "https://open-meteo.com" + g.results[0].latitude + "&longitude=" + g.results[0].longitude);
+
+
+                       var wUrl = "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude;
+            return fetch(wUrl);
           })
 
 
 
           .then(function (r) { return r ? r.json() : null; })
           .then(function (w) {
-            if (w && w.current_weather && typeof w.current_weather.temperature === "number") {
-              wxC = w.current_weather.temperature;
+            var temp = w && w.current ? w.current.temperature_2m : null;
+            if (typeof temp === "number") {
+              wxC = temp;
               wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C";
-            }
-          }).catch(function () {});
+            } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
+          }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
       }, 1500);
+
+
+
+
 
 
 
 
       split.appendChild(left); split.appendChild(right); vfd.appendChild(split);
     }
+
+
 
     var cont = document.querySelector(".container"), rack = document.createElement("aside");
     rack.className = "rack-col"; rack.style.cssText = "padding:5px 10px;gap:3px;overflow-y:hidden;";
@@ -1239,6 +1255,8 @@ var EXTRA_FREQS = {
         if (f) { f.className = "heq-f"; cols[i].insertBefore(f, cols[i].firstChild); }
         if (v) { v.className = "heq-v"; cols[i].appendChild(v); }
       }
+
+
       var g = eq.querySelector(".eq-grid"); if (g) { g.className = "heq-list"; g.style.gap = "4px"; g.style.marginTop = "4px"; }
       rack.appendChild(eq);
     }
