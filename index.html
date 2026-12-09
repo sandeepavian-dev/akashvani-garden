@@ -1310,14 +1310,12 @@ var EXTRA_FREQS = {
 
 
 
-  initVU(); applyPreset("warm"); renderPins(); renderList(); updateUI("READY");
+    initVU(); applyPreset("warm"); renderPins(); renderList(); updateUI("READY");
 
   var ph = 0, lastT = -1, stallTicks = 0;
   setInterval(function () {
-
     var cEl = $("vfdClock");
-
-    if (cEl) { var d = new Date(), hh = ("0" + d.getHours()).slice(-2), mm = ("0" + 
+    if (cEl) { var d = new Date(), hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2), col = (d.getSeconds() % 2 === 0) ? ":" : "<span style='opacity:0.15'>:</span>"; cEl.innerHTML = hh + col + mm; }
     var dEl = $("vfdDate");
     if (dEl) { var nowD = new Date(), days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; dEl.textContent = days[nowD.getDay()] + " " + nowD.getDate() + " " + mons[nowD.getMonth()] + " " + nowD.getFullYear(); }
     var sInd = $("stereoInd");
@@ -1328,28 +1326,13 @@ var EXTRA_FREQS = {
       else if (playing && alcMode !== 2 && !acx && current && /fm|rainbow|gold/i.test(current.name)) { trueStereo = true; }
       sInd.style.display = trueStereo ? "inline-block" : "none";
     }
-
-
-
-d.getMinutes()).slice(-2), col = (d.getSeconds() % 2 === 0) ? ":" : "<span style='opacity:0.15'>:</span>"; cEl.innerHTML = hh + col + mm; }
-
-
-
-
-
     if (!playing || navigator.onLine === false) { drawVU(0, 0); return; }
     if (!frameOn && (audio.paused || audio.readyState < 3 || audio.currentTime === lastT)) { stallTicks++; if (stallTicks > 1) drawVU(0, 0); return; }
     lastT = audio.currentTime; stallTicks = 0; ph += 0.42;
-
-
- var base = (6.8 + Math.sin(ph) * 2.2 + Math.random() * 2.6) * ((parseInt($("volSldr").value, 10) || 85) / 100);
-
+    var base = 6.8 + Math.sin(ph) * 2.2 + Math.random() * 2.6;
     if (alcMode > 0) base = Math.min(10, Math.max(6, base * 1.1));
     var l = Math.min(12, Math.max(1, Math.round(base)));
     drawVU(l, alcMode === 2 ? l : Math.min(12, Math.max(1, Math.round(base + (Math.random() * 1.8 - 0.9)))));
-
-
-
   }, 100);
 })();
 </script>
