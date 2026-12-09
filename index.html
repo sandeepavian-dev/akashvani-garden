@@ -1117,12 +1117,22 @@ var EXTRA_FREQS = {
 
 
 
-      left.appendChild(document.querySelector(".vfd-top")); left.appendChild($("stName")); left.appendChild($("stSub"));
+           left.appendChild(document.querySelector(".vfd-top")); left.appendChild($("stName")); left.appendChild($("stSub"));
+      var stBadge = document.createElement("span"); stBadge.id = "stereoInd"; stBadge.textContent = "STEREO";
+      stBadge.style.cssText = "display:none;padding:1.5px 5px;border-radius:3px;border:1px solid #ef4444;background:rgba(127,29,29,0.45);color:#fca5a5;font-size:9px;font-weight:800;letter-spacing:0.8px;box-shadow:0 0 8px rgba(239,68,68,0.75);";
+      if (topCtrl) topCtrl.insertBefore(stBadge, topCtrl.firstChild);
+      var clkBox = document.createElement("div");
+      clkBox.style.cssText = "position:absolute;right:54px;bottom:0;text-align:right;line-height:1.1;";
       var clk = document.createElement("div"); clk.id = "vfdClock";
-      clk.style.cssText = "position:absolute;right:54px;bottom:2px;font-family:'DSEG7-Classic','Courier New',monospace;font-style:italic;font-size:19px;font-weight:700;letter-spacing:1.5px;color:#ffffff;text-shadow:0 0 8px rgba(255,255,255,0.65);line-height:1;";
+      clk.style.cssText = "font-family:'DSEG7-Classic','Courier New',monospace;font-style:italic;font-size:19px;font-weight:700;letter-spacing:1.5px;color:#ffffff;text-shadow:0 0 8px rgba(255,255,255,0.65);";
+      var dtEl = document.createElement("div"); dtEl.id = "vfdDate";
+      dtEl.style.cssText = "font-family:monospace;font-size:9.5px;color:#93c5fd;letter-spacing:0.5px;margin-top:1px;";
+      if (window.innerWidth <= 900) dtEl.style.display = "none";
+      clkBox.appendChild(clk); clkBox.appendChild(dtEl);
+      left.appendChild(clkBox); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
 
 
-      left.appendChild(clk); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
+
       split.appendChild(left); split.appendChild(right); vfd.appendChild(split);
     }
 
@@ -1284,7 +1294,6 @@ var EXTRA_FREQS = {
         rec.onend = function () { clearTimeout(guard); resetMic(); };
         try { rec.start(); } catch (err) { clearTimeout(guard); resetMic(); }
       
-
 
 
 
