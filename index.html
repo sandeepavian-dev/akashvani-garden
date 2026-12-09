@@ -1105,6 +1105,8 @@ var EXTRA_FREQS = {
 
 
 
+
+
       (function buildStudioRack() {
     var topCtrl = document.querySelector(".vfd-top div"), abt = $("openAbout"), vBtn = $("vuModeBtn");
     if (vBtn) vBtn.style.whiteSpace = "nowrap";
@@ -1121,15 +1123,42 @@ var EXTRA_FREQS = {
       var stBadge = document.createElement("span"); stBadge.id = "stereoInd"; stBadge.textContent = "STEREO";
       stBadge.style.cssText = "display:none;padding:1.5px 5px;border-radius:3px;border:1px solid #ef4444;background:rgba(127,29,29,0.45);color:#fca5a5;font-size:9px;font-weight:800;letter-spacing:0.8px;box-shadow:0 0 8px rgba(239,68,68,0.75);";
       if (topCtrl) topCtrl.insertBefore(stBadge, topCtrl.firstChild);
+
       var clkBox = document.createElement("div");
-      clkBox.style.cssText = "position:absolute;right:54px;bottom:0;text-align:right;line-height:1.1;";
+      clkBox.style.cssText = "position:absolute;right:68px;bottom:0;text-align:right;line-height:1.1;";
+
       var clk = document.createElement("div"); clk.id = "vfdClock";
       clk.style.cssText = "font-family:'DSEG7-Classic','Courier New',monospace;font-style:italic;font-size:19px;font-weight:700;letter-spacing:1.5px;color:#ffffff;text-shadow:0 0 8px rgba(255,255,255,0.65);";
+
       var dtEl = document.createElement("div"); dtEl.id = "vfdDate";
       dtEl.style.cssText = "font-family:monospace;font-size:9.5px;color:#93c5fd;letter-spacing:0.5px;margin-top:1px;";
       if (window.innerWidth <= 900) dtEl.style.display = "none";
-      clkBox.appendChild(clk); clkBox.appendChild(dtEl);
-      left.appendChild(clkBox); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
+
+           clkBox.appendChild(clk); clkBox.appendChild(dtEl);
+      var wxEl = document.createElement("button"); wxEl.type = "button"; wxEl.id = "vfdWx"; wxEl.textContent = "--°C"; wxEl.title = "Tap to toggle °C / °F";
+      wxEl.style.cssText = "position:absolute;right:0;bottom:0;padding:1px 6px;border-radius:4px;border:1px solid #2b3545;background:#10151f;color:#67e8f9;font-family:monospace;font-size:11px;font-weight:700;cursor:pointer;line-height:1.2;";
+      left.appendChild(clkBox); left.appendChild(wxEl); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
+      var wxC = null, wxF = false, lastWxCity = "";
+      wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
+      setInterval(function () {
+        var city = (current && (current.city || current.name)) ? (current.city || current.name).replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,]/)[0].trim() : "Delhi";
+        if (!city || city === lastWxCity) return;
+        lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
+        fetch("https://open-meteo.com" + encodeURIComponent(city + " India"))
+          .then(function (r) { return r.json(); })
+          .then(function (g) {
+            if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
+            return fetch("https://open-meteo.com" + g.results[0].latitude + "&longitude=" + g.results[0].longitude);
+          })
+          .then(function (r) { return r ? r.json() : null; })
+          .then(function (w) {
+            if (w && w.current_weather && typeof w.current_weather.temperature === "number") {
+              wxC = w.current_weather.temperature;
+              wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C";
+            }
+          }).catch(function () {});
+      }, 1500);
+
 
 
 
