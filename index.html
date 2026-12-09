@@ -1179,6 +1179,8 @@ var EXTRA_FREQS = {
         this.style.background = almOn ? "rgba(20,83,45,0.35)" : "#1a1f29";
         this.style.boxShadow = almOn ? "0 0 8px rgba(34,197,94,0.35)" : "none";
       };
+
+
       setInterval(function () {
         if (!almOn) return;
         var now = new Date(), cur = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
@@ -1312,8 +1314,24 @@ var EXTRA_FREQS = {
 
   var ph = 0, lastT = -1, stallTicks = 0;
   setInterval(function () {
+
     var cEl = $("vfdClock");
-    if (cEl) { var d = new Date(), hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2), col = (d.getSeconds() % 2 === 0) ? ":" : "<span style='opacity:0.15'>:</span>"; cEl.innerHTML = hh + col + mm; }
+
+    if (cEl) { var d = new Date(), hh = ("0" + d.getHours()).slice(-2), mm = ("0" + 
+    var dEl = $("vfdDate");
+    if (dEl) { var nowD = new Date(), days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; dEl.textContent = days[nowD.getDay()] + " " + nowD.getDate() + " " + mons[nowD.getMonth()] + " " + nowD.getFullYear(); }
+    var sInd = $("stereoInd");
+    if (sInd) {
+      if (acx && compNode && !window._stSplit) { try { window._stSplit = acx.createChannelSplitter(2); window._anL = acx.createAnalyser(); window._anR = acx.createAnalyser(); window._anL.fftSize = 64; window._anR.fftSize = 64; compNode.connect(window._stSplit); window._stSplit.connect(window._anL, 0); window._stSplit.connect(window._anR, 1); } catch (e) {} }
+      var trueStereo = false;
+      if (playing && alcMode !== 2 && window._anL && window._anR) { var bL = new Uint8Array(32), bR = new Uint8Array(32); window._anL.getByteTimeDomainData(bL); window._anR.getByteTimeDomainData(bR); var diff = 0, actR = 0; for (var j = 0; j < 32; j++) { diff += Math.abs(bL[j] - bR[j]); actR += Math.abs(bR[j] - 128); } trueStereo = (actR > 12 && diff > 8); }
+      else if (playing && alcMode !== 2 && !acx && current && /fm|rainbow|gold/i.test(current.name)) { trueStereo = true; }
+      sInd.style.display = trueStereo ? "inline-block" : "none";
+    }
+
+
+
+d.getMinutes()).slice(-2), col = (d.getSeconds() % 2 === 0) ? ":" : "<span style='opacity:0.15'>:</span>"; cEl.innerHTML = hh + col + mm; }
 
 
 
