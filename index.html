@@ -1153,6 +1153,7 @@ var EXTRA_FREQS = {
 
                 var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India");
         fetch(gUrl)
+
           .then(function (r) { return r.json(); })
           .then(function (g) {
             if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
@@ -1164,7 +1165,7 @@ var EXTRA_FREQS = {
 
 
 
-          .then(function (r) { return r ? r.json() : null; })
+                    .then(function (r) { return r ? r.json() : null; })
           .then(function (w) {
             var temp = w && w.current ? w.current.temperature_2m : null;
             if (typeof temp === "number") {
@@ -1173,6 +1174,7 @@ var EXTRA_FREQS = {
             } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
           }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
       }, 1500);
+
 
 
 
