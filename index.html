@@ -967,7 +967,9 @@ var EXTRA_FREQS = {
     audio.pause(); audio.removeAttribute("src");
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
-  function tune(st) {
+
+
+    function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
     if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
@@ -975,29 +977,32 @@ var EXTRA_FREQS = {
     var hosts = ["d3hrxqn1tritdh", "d1cvqgmbcpg5yn", "d1tmej9eu7kw5c"];
     if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) hosts = ["d1cvqgmbcpg5yn", "d3hrxqn1tritdh", "d1tmej9eu7kw5c"];
     if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) hosts = ["d1tmej9eu7kw5c", "d1cvqgmbcpg5yn", "d3hrxqn1tritdh"];
-    var idx = 0, viaBridge = false;
-
-            var useHlsJs = !!(window.Hls && window.Hls.isSupported());
+    var idx = 0, step = 0;
+    var useHlsJs = !!(window.Hls && window.Hls.isSupported());
     var isApple = !useHlsJs && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
-
-
     function tryNext() {
       if (!playing) return;
-      if (!id && idx > 0 || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
+      if ((!id && idx > 0) || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
       var u = !id ? st.url : ("https://" + hosts[idx] + ".cloudfront.net/" + id + "/" + id + ".m3u8");
-      if (isApple) {
+      if (isApple || step === 2) {
+        if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
+        audio.removeAttribute("crossorigin");
         audio.src = u;
-        audio.onerror = function () { if (audio.src === u) { idx++; tryNext(); } };
+        audio.onerror = function () { if (audio.src === u) { step = 0; idx++; tryNext(); } };
         audio.play().catch(function () { updateUI("TAP PLAY"); });
-      } else if (window.Hls && window.Hls.isSupported()) {
+      } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); } catch (e) {} }
-        var src = viaBridge ? ("https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
+        var src = step === 1 ? ("https://workers.dev" + encodeURIComponent(u)) : u;
+        hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20, manifestLoadingTimeOut: 6000, fragLoadingTimeOut: 6000 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
         hls.on(window.Hls.Events.ERROR, function (e, d) {
-          if (d && d.fatal) { if (!viaBridge) { viaBridge = true; tryNext(); } else { viaBridge = false; idx++; tryNext(); } }
+          if (d && d.fatal) {
+            if (step === 0) { step = 1; tryNext(); }
+            else if (step === 1) { step = 2; tryNext(); }
+            else { step = 0; idx++; tryNext(); }
+          }
         });
       } else { updateUI("UNSUPPORTED"); }
     }
@@ -1009,11 +1014,11 @@ var EXTRA_FREQS = {
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
   var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
 
-          function initDSP() {
+            function initDSP() {
     if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) return;
+    if (current && /\.m3u8/i.test(current.u || current.url || "")) return;
     if (acx) { if (acx.state === "suspended") acx.resume(); return; }
     var Ctx = window.AudioContext || window.webkitAudioContext;
-
     if (!Ctx) return;
     try {
       audio.crossOrigin = "anonymous";
@@ -1138,42 +1143,37 @@ var EXTRA_FREQS = {
       var wxEl = document.createElement("button"); wxEl.type = "button"; wxEl.id = "vfdWx"; wxEl.textContent = "--°C"; wxEl.title = "Tap to toggle °C / °F";
       wxEl.style.cssText = "position:absolute;right:0;bottom:0;padding:1px 6px;border-radius:4px;border:1px solid #2b3545;background:#10151f;color:#67e8f9;font-family:monospace;font-size:11px;font-weight:700;cursor:pointer;line-height:1.2;";
       left.appendChild(clkBox); left.appendChild(wxEl); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
-      var wxC = null, wxF = false, lastWxCity = "";
+
+
+
+            var wxC = null, wxF = false, lastWxCity = "Delhi";
       wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
+      function fetchWx(city) {
 
-
-
-
-
-         setInterval(function () {
-        var city = (current && (current.city || current.name)) ? (current.city || current.name).replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,]/)[0].trim() : "Delhi";
-        if (!city || city === lastWxCity) return;
-        lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
-
-
-                var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India");
-        fetch(gUrl)
+             var wxC = null, wxF = false, lastWxCity = "";
+      wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
+      function fetchWx(city) {
+        wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
+        var h1 = ["geocoding-api", "open-meteo", "com"].join(String.fromCharCode(46));
+        var h2 = ["api", "open-meteo", "com"].join(String.fromCharCode(46));
+        fetch("https://" + h1 + "/v1/search?count=1&name=" + encodeURIComponent(city + " India"))
           .then(function (r) { return r.json(); })
           .then(function (g) {
-            if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
-
-
-                       var wUrl = "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude;
-            return fetch(wUrl);
+            if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return null; }
+            return fetch("https://" + h2 + "/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude);
           })
-
-
-
           .then(function (r) { return r ? r.json() : null; })
           .then(function (w) {
-            var temp = w && w.current ? w.current.temperature_2m : null;
-            if (typeof temp === "number") {
-              wxC = temp;
-              wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C";
-            } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
+            var t = w && w.current ? w.current.temperature_2m : null;
+            if (typeof t === "number") { wxC = t; wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"; }
+            else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
           }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
+      }
+      setInterval(function () {
+        var raw = (current && (current.n || current.name)) ? (current.n || current.name) : "Delhi";
+        var city = raw.replace(/^(akashvani|all india radio|air|vividh\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,:]/)[0].trim() || "Delhi";
+        if (city !== lastWxCity) { lastWxCity = city; fetchWx(city); }
       }, 1500);
-
 
 
 
