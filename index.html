@@ -1156,27 +1156,20 @@ var EXTRA_FREQS = {
         lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
 
 
-              var wxC = null, wxF = false, lastWxCity = "";
+                   var wxC = null, wxF = false, lastWxCity = "Delhi";
       wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
       function fetchWx(city) {
         wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
-
-                var dot = String.fromCharCode(46), x1 = new XMLHttpRequest();
-        x1.open("GET", "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India"), true);
+        var d = String.fromCharCode(46), x1 = new XMLHttpRequest();
+        x1.open("GET", "https://geocoding-api" + d + "open-meteo" + d + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India"), true);
         x1.onload = function () {
           try {
-
-
             var g = JSON.parse(x1.responseText);
             if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
-                        var x2 = new XMLHttpRequest();
-            x2.open("GET", "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude, true);
+            var x2 = new XMLHttpRequest();
+            x2.open("GET", "https://api" + d + "open-meteo" + d + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude, true);
             x2.onload = function () {
-
-
-
               try {
-
                 var w = JSON.parse(x2.responseText), t = w && w.current ? w.current.temperature_2m : null;
                 if (typeof t === "number") { wxC = t; wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"; }
                 else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
@@ -1195,9 +1188,6 @@ var EXTRA_FREQS = {
         var city = raw.replace(/^(akashvani|all india radio|air|vividh\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,:]/)[0].trim() || "Delhi";
         if (city !== lastWxCity) { lastWxCity = city; fetchWx(city); }
       }, 1500);
-
-
-
 
 
 
