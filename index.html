@@ -1009,11 +1009,11 @@ var EXTRA_FREQS = {
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
   var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
 
-            function initDSP() {
+          function initDSP() {
     if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) return;
-    if (current && /\.m3u8/i.test(current.u || current.url || "")) return;
     if (acx) { if (acx.state === "suspended") acx.resume(); return; }
     var Ctx = window.AudioContext || window.webkitAudioContext;
+
     if (!Ctx) return;
     try {
       audio.crossOrigin = "anonymous";
@@ -1138,37 +1138,42 @@ var EXTRA_FREQS = {
       var wxEl = document.createElement("button"); wxEl.type = "button"; wxEl.id = "vfdWx"; wxEl.textContent = "--°C"; wxEl.title = "Tap to toggle °C / °F";
       wxEl.style.cssText = "position:absolute;right:0;bottom:0;padding:1px 6px;border-radius:4px;border:1px solid #2b3545;background:#10151f;color:#67e8f9;font-family:monospace;font-size:11px;font-weight:700;cursor:pointer;line-height:1.2;";
       left.appendChild(clkBox); left.appendChild(wxEl); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
-
-
-
-            var wxC = null, wxF = false, lastWxCity = "Delhi";
+      var wxC = null, wxF = false, lastWxCity = "";
       wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
-      function fetchWx(city) {
 
-             var wxC = null, wxF = false, lastWxCity = "";
-      wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
-      function fetchWx(city) {
-        wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
-        var h1 = ["geocoding-api", "open-meteo", "com"].join(String.fromCharCode(46));
-        var h2 = ["api", "open-meteo", "com"].join(String.fromCharCode(46));
-        fetch("https://" + h1 + "/v1/search?count=1&name=" + encodeURIComponent(city + " India"))
+
+
+
+
+         setInterval(function () {
+        var city = (current && (current.city || current.name)) ? (current.city || current.name).replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,]/)[0].trim() : "Delhi";
+        if (!city || city === lastWxCity) return;
+        lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
+
+
+                var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India");
+        fetch(gUrl)
           .then(function (r) { return r.json(); })
           .then(function (g) {
-            if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return null; }
-            return fetch("https://" + h2 + "/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude);
+            if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
+
+
+                       var wUrl = "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude;
+            return fetch(wUrl);
           })
+
+
+
           .then(function (r) { return r ? r.json() : null; })
           .then(function (w) {
-            var t = w && w.current ? w.current.temperature_2m : null;
-            if (typeof t === "number") { wxC = t; wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"; }
-            else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
+            var temp = w && w.current ? w.current.temperature_2m : null;
+            if (typeof temp === "number") {
+              wxC = temp;
+              wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C";
+            } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
           }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
-      }
-      setInterval(function () {
-        var raw = (current && (current.n || current.name)) ? (current.n || current.name) : "Delhi";
-        var city = raw.replace(/^(akashvani|all india radio|air|vividh\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,:]/)[0].trim() || "Delhi";
-        if (city !== lastWxCity) { lastWxCity = city; fetchWx(city); }
       }, 1500);
+
 
 
 
