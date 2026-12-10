@@ -1145,33 +1145,24 @@ var EXTRA_FREQS = {
 
 
 
-         setInterval(function () {
-        var city = (current && (current.city || current.name)) ? (current.city || current.name).replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,]/)[0].trim() : "Delhi";
-        if (!city || city === lastWxCity) return;
+         
+      setInterval(function () {
+        var raw = (current && (current.n || current.name || current.city)) ? (current.n || current.name || current.city) : "Delhi";
+        var city = raw.replace(/^(akashvani|all india radio|air|vividh\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,:]/)[0].trim() || "Delhi";
+        if (city === lastWxCity) return;
         lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
-
-
-                var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India");
-        fetch(gUrl)
-
+        var d = String.fromCharCode(46), h = "https://";
+        fetch(h + "geocoding-api" + d + "open-meteo" + d + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India"))
           .then(function (r) { return r.json(); })
           .then(function (g) {
             if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
-
-
-                       var wUrl = "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude;
-            return fetch(wUrl);
+            return fetch(h + "api" + d + "open-meteo" + d + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude);
           })
-
-
-
-                    .then(function (r) { return r ? r.json() : null; })
+          .then(function (r) { return r ? r.json() : null; })
           .then(function (w) {
-            var temp = w && w.current ? w.current.temperature_2m : null;
-            if (typeof temp === "number") {
-              wxC = temp;
-              wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C";
-            } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
+            var t = w && w.current ? w.current.temperature_2m : null;
+            if (typeof t === "number") { wxC = t; wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"; }
+            else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
           }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
       }, 1500);
 
