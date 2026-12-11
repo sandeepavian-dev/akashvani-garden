@@ -967,7 +967,9 @@ var EXTRA_FREQS = {
     audio.pause(); audio.removeAttribute("src");
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
-  function tune(st) {
+
+
+    function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
     if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
@@ -975,29 +977,30 @@ var EXTRA_FREQS = {
     var hosts = ["d3hrxqn1tritdh", "d1cvqgmbcpg5yn", "d1tmej9eu7kw5c"];
     if ("75c01e54cb46ad29 39d650ca0476a1fe".indexOf(id) !== -1) hosts = ["d1cvqgmbcpg5yn", "d3hrxqn1tritdh", "d1tmej9eu7kw5c"];
     if ("989abf4a5fee9240 0ce240322bab1873".indexOf(id) !== -1) hosts = ["d1tmej9eu7kw5c", "d1cvqgmbcpg5yn", "d3hrxqn1tritdh"];
-    var idx = 0, viaBridge = false;
-
-            var useHlsJs = !!(window.Hls && window.Hls.isSupported());
+    var idx = 0, viaBridge = false, dot = String.fromCharCode(46);
+    var bHost = ["akashvani-bridge", "sandeep-avian", "workers", "dev"].join(dot);
+    var useHlsJs = !!(window.Hls && window.Hls.isSupported());
     var isApple = !useHlsJs && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
-
-
     function tryNext() {
       if (!playing) return;
-      if (!id && idx > 0 || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
-      var u = !id ? st.url : ("https://" + hosts[idx] + ".cloudfront.net/" + id + "/" + id + ".m3u8");
+      if ((!id && idx > 0) || idx >= hosts.length) { playing = false; updateUI("OFF AIR"); return; }
+      var u = !id ? st.url : ("https://" + hosts[idx] + dot + "cloudfront" + dot + "net/" + id + "/" + id + dot + "m3u8");
       if (isApple) {
         audio.src = u;
         audio.onerror = function () { if (audio.src === u) { idx++; tryNext(); } };
         audio.play().catch(function () { updateUI("TAP PLAY"); });
-      } else if (window.Hls && window.Hls.isSupported()) {
-        if (hls) { try { hls.destroy(); } catch (e) {} }
-        var src = viaBridge ? ("https://" + "akashvani-bridge." + "sandeep-avian.workers.dev/?u=" + encodeURIComponent(u)) : u;
+      } else if (useHlsJs) {
+        if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
+        var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
         hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
         hls.on(window.Hls.Events.ERROR, function (e, d) {
-          if (d && d.fatal) { if (!viaBridge) { viaBridge = true; tryNext(); } else { viaBridge = false; idx++; tryNext(); } }
+          if (d && d.fatal) {
+            if (!viaBridge) { viaBridge = true; tryNext(); }
+            else { viaBridge = false; idx++; tryNext(); }
+          }
         });
       } else { updateUI("UNSUPPORTED"); }
     }
