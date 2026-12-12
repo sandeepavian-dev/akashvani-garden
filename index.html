@@ -973,7 +973,7 @@ var EXTRA_FREQS = {
 
 
 
-                var PB_FIX = {
+                  var PB_FIX = {
     "pbaudio086": "d212d057ad2d0fcb",
     "pbaudio292": "a8c78a8fe3ebebb9",
     "pbaudio160": "8e074285599ed45d",
@@ -997,12 +997,12 @@ var EXTRA_FREQS = {
       for (var k in PB_FIX) { if (nLow.indexOf(k) !== -1) { fid = PB_FIX[k]; break; } }
     }
     if (fid) {
-      rawUrl = "https://d3hrxqn1tritdh" + dot + "cloudfront" + dot + "net/" + fid + "/" + fid + dot + "m3u8";
+      rawUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + fid + "/" + fid + dot + "m3u8";
     }
     var m = rawUrl.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
     var urls = [];
     if (id) {
-      var hosts = ["d3hrxqn1tritdh", "d1cvqgmbcpg5yn", "d1tmej9eu7kw5c"];
+      var hosts = ["d1tmej9eu7kw5c", "d3hrxqn1tritdh", "d1cvqgmbcpg5yn"];
       for (var h = 0; h < hosts.length; h++) {
         urls.push("https://" + hosts[h] + dot + "cloudfront" + dot + "net/" + id + "/" + id + dot + "m3u8");
       }
@@ -1025,7 +1025,7 @@ var EXTRA_FREQS = {
       } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
         var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: true, maxBufferLength: 12, maxMaxBufferLength: 24, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
+        hls = new window.Hls({ enableWorker: true, initialLiveManifestSize: 1, liveSyncDurationCount: 1, maxBufferLength: 8, maxMaxBufferLength: 16, manifestLoadingTimeOut: 12000, fragLoadingTimeOut: 12000 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function (ev, data) {
           if (data && data.levels && data.levels.length > 1) { hls.currentLevel = data.levels.length - 1; }
@@ -1041,6 +1041,7 @@ var EXTRA_FREQS = {
     }
     tryNext();
   }
+
 
 
 
