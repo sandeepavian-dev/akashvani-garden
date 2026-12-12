@@ -971,7 +971,7 @@ var EXTRA_FREQS = {
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
 
-         var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
+          var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
   function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
@@ -992,7 +992,7 @@ var EXTRA_FREQS = {
     } else {
       urls.push(rawUrl);
     }
-    var idx = 0, viaBridge = false;
+    var idx = 0, viaBridge = /bitgravity/i.test(rawUrl);
     var useHlsJs = !!(window.Hls && window.Hls.isSupported());
     var isApple = !useHlsJs && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
@@ -1007,10 +1007,13 @@ var EXTRA_FREQS = {
       } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
         try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) {}
-        var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: true, maxBufferLength: 10, maxMaxBufferLength: 20, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
+        var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u) + "&name=" + encodeURIComponent(st.name || "")) : u;
+        hls = new window.Hls({ enableWorker: true, maxBufferLength: 12, maxMaxBufferLength: 24, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
         hls.loadSource(src); hls.attachMedia(audio);
-        hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
+        hls.on(window.Hls.Events.MANIFEST_PARSED, function (ev, data) {
+          if (data && data.levels && data.levels.length > 1) { hls.currentLevel = data.levels.length - 1; }
+          audio.play().catch(function () { updateUI("TAP PLAY"); });
+        });
         hls.on(window.Hls.Events.ERROR, function (e, d) {
           if (d && d.fatal) {
             if (!viaBridge) { viaBridge = true; tryNext(); }
@@ -1029,26 +1032,7 @@ var EXTRA_FREQS = {
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
   var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
 
-            function initDSP() {
-    if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) return;
-    if (current && /wavespb|bitgravity/i.test(current.url || "")) return;
-    if (acx) { if (acx.state === "suspended") acx.resume(); return; }
-    var Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    try {
-      audio.crossOrigin = "anonymous";
-      acx = new Ctx();
-      var src = acx.createMediaElementSource(audio), freqs = new Array(60, 230, 910, 3600, 14000), prev = src;
-      for (var i = 0; i < freqs.length; i++) {
-        var f = acx.createBiquadFilter(); f.type = i === 0 ? "lowshelf" : (i === 4 ? "highshelf" : "peaking");
-        f.frequency.value = getAt(freqs, i); f.Q.value = 1.1; f.gain.value = getAt(eqGains, i);
-        prev.connect(f); prev = f; eqFilters.push(f);
-      }
-      compNode = acx.createDynamicsCompressor(); compNode.threshold.value = -24; compNode.ratio.value = 1;
-      preGain = acx.createGain(); prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
-    } catch (e) { acx = null; }
-  }
-
+          
 
 
 
@@ -1072,6 +1056,7 @@ var EXTRA_FREQS = {
     $("volTxt").textContent = $("volSldr").value + "%";
   }
   $("boostBtn").onclick = function () {
+
     initDSP(); boostMode = (boostMode + 1) % 3; this.className = boostMode === 0 ? "alc-btn" : "alc-btn orange";
     this.style.background = boostMode === 2 ? "linear-gradient(180deg, #9a3412 0%, #431407 100%)" : "";
     this.style.borderColor = boostMode === 2 ? "#f97316" : ""; this.style.color = boostMode === 2 ? "#ffedd5" : "";
