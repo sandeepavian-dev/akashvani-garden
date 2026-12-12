@@ -971,7 +971,7 @@ var EXTRA_FREQS = {
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
 
-          var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
+            var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
   function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
@@ -992,13 +992,13 @@ var EXTRA_FREQS = {
     } else {
       urls.push(rawUrl);
     }
-    var idx = 0, viaBridge = /bitgravity/i.test(rawUrl);
+    var idx = 0, viaBridge = /d3r9rhourdc02u|wavespb/i.test(urls[0]);
     var useHlsJs = !!(window.Hls && window.Hls.isSupported());
     var isApple = !useHlsJs && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
     function tryNext() {
       if (!playing) return;
-      if (idx >= urls.length) { playing = false; updateUI(/bitgravity/i.test(rawUrl) ? "OFF AIR (PB 404)" : "OFF AIR"); return; }
+      if (idx >= urls.length) { playing = false; updateUI(/bitgravity/i.test(rawUrl) ? "PB STREAM RETIRED" : "OFF AIR"); return; }
       var u = urls[idx];
       if (isApple) {
         audio.src = u;
@@ -1007,7 +1007,7 @@ var EXTRA_FREQS = {
       } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
         try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) {}
-        var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u) + "&name=" + encodeURIComponent(st.name || "")) : u;
+        var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
         hls = new window.Hls({ enableWorker: true, maxBufferLength: 12, maxMaxBufferLength: 24, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function (ev, data) {
@@ -1024,6 +1024,7 @@ var EXTRA_FREQS = {
     }
     tryNext();
   }
+
 
 
 
