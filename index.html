@@ -964,6 +964,28 @@ var EXTRA_FREQS = {
   }
 
 
+  function initDSP() {
+    if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) return;
+    if (current && /wavespb|bitgravity/i.test(current.url || "")) return;
+    if (acx) { if (acx.state === "suspended") acx.resume(); return; }
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      audio.crossOrigin = "anonymous";
+      acx = new Ctx();
+      var src = acx.createMediaElementSource(audio), freqs = new Array(60, 230, 910, 3600, 14000), prev = src;
+      for (var i = 0; i < freqs.length; i++) {
+        var f = acx.createBiquadFilter(); f.type = i === 0 ? "lowshelf" : (i === 4 ? "highshelf" : "peaking");
+        f.frequency.value = getAt(freqs, i); f.Q.value = 1.1; f.gain.value = getAt(eqGains, i);
+        prev.connect(f); prev = f; eqFilters.push(f);
+      }
+      compNode = acx.createDynamicsCompressor(); compNode.threshold.value = -24; compNode.ratio.value = 1;
+      preGain = acx.createGain(); prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
+    } catch (e) { acx = null; }
+  }
+
+
+
     function stopStream() {
     playing = false; frameOn = false; audio.onerror = null;
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
