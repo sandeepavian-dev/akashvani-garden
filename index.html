@@ -995,7 +995,7 @@ var EXTRA_FREQS = {
 
 
 
-                  var PB_FIX = {
+                    var PB_FIX = {
     "pbaudio086": "d212d057ad2d0fcb",
     "pbaudio292": "a8c78a8fe3ebebb9",
     "pbaudio160": "8e074285599ed45d",
@@ -1005,6 +1005,8 @@ var EXTRA_FREQS = {
     "panaji": "029a89eb18474dbd",
     "mhadei": "029a89eb18474dbd"
   };
+
+
   function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
@@ -1025,10 +1027,16 @@ var EXTRA_FREQS = {
     var urls = [];
     if (id) {
       var hosts = ["d1tmej9eu7kw5c", "d3hrxqn1tritdh", "d1cvqgmbcpg5yn"];
-      for (var h = 0; h < hosts.length; h++) {
-        urls.push("https://" + hosts[h] + dot + "cloudfront" + dot + "net/" + id + "/" + id + dot + "m3u8");
+      if ("e82b2584f0277bda 029a89eb18474dbd".indexOf(id) !== -1) hosts = ["d3hrxqn1tritdh", "d1tmej9eu7kw5c", "d1cvqgmbcpg5yn"];
+      if ("cd626d48acead509 2d4feb204790b6e3".indexOf(id) !== -1) {
+        urls.push("https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8");
       }
-      urls.push("https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8");
+      for (var h = 0; h < hosts.length; h++) {
+        var cUrl = "https://" + hosts[h] + dot + "cloudfront" + dot + "net/" + id + "/" + id + dot + "m3u8";
+        if (urls.indexOf(cUrl) === -1) urls.push(cUrl);
+      }
+      var wUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8";
+      if (urls.indexOf(wUrl) === -1) urls.push(wUrl);
     } else {
       urls.push(rawUrl);
     }
@@ -1047,7 +1055,7 @@ var EXTRA_FREQS = {
       } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
         var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: true, initialLiveManifestSize: 1, liveSyncDurationCount: 1, maxBufferLength: 8, maxMaxBufferLength: 16, manifestLoadingTimeOut: 12000, fragLoadingTimeOut: 12000 });
+        hls = new window.Hls({ enableWorker: true, initialLiveManifestSize: 1, liveSyncDurationCount: 1, maxBufferLength: 8, maxMaxBufferLength: 16, manifestLoadingTimeOut: 3500, fragLoadingTimeOut: 15000 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function (ev, data) {
           if (data && data.levels && data.levels.length > 1) { hls.currentLevel = data.levels.length - 1; }
