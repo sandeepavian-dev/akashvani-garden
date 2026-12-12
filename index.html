@@ -971,7 +971,7 @@ var EXTRA_FREQS = {
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
 
-    var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
+      var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
   function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
@@ -985,15 +985,17 @@ var EXTRA_FREQS = {
       rawUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + fid + "/" + fid + dot + "m3u8";
     }
     var m = rawUrl.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
-    var urls = [rawUrl];
+    var urls = [];
     if (id) {
-      var wUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8";
-      if (urls.indexOf(wUrl) === -1) urls.push(wUrl);
+      urls.push("https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8");
+      if (urls.indexOf(rawUrl) === -1) urls.push(rawUrl);
       var hosts = ["d3hrxqn1tritdh", "d1cvqgmbcpg5yn", "d1tmej9eu7kw5c"];
       for (var h = 0; h < hosts.length; h++) {
         var cUrl = "https://" + hosts[h] + dot + "cloudfront" + dot + "net/" + id + "/" + id + dot + "m3u8";
         if (urls.indexOf(cUrl) === -1) urls.push(cUrl);
       }
+    } else {
+      urls.push(rawUrl);
     }
     var idx = 0, viaBridge = false;
     var useHlsJs = !!(window.Hls && window.Hls.isSupported());
@@ -1011,7 +1013,7 @@ var EXTRA_FREQS = {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
         try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) {}
         var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: true, maxBufferLength: 10, maxMaxBufferLength: 20, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
+        hls = new window.Hls({ enableWorker: false, progressive: false, maxBufferLength: 10, maxMaxBufferLength: 20, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
         hls.on(window.Hls.Events.ERROR, function (e, d) {
@@ -1082,6 +1084,7 @@ var EXTRA_FREQS = {
     analogVU = !analogVU; this.textContent = analogVU ? "VU: NEEDLE" : "VU: LED"; this.className = analogVU ? "vu-toggle amber" : "vu-toggle";
     $("ledBox").style.display = analogVU ? "none" : "block"; $("analogBox").className = analogVU ? "vu-box analog-wrap show" : "vu-box analog-wrap";
   };
+
   $("playBtn").onclick = function () { initDSP(); if (playing) { stopStream(); updateUI("STOPPED"); } else { tune(current); } };
   audio.addEventListener("playing", function () { playing = true; setGain(); updateUI("LIVE"); });
   audio.addEventListener("waiting", function () { if (playing) { updateUI("BUFFERING"); } });
@@ -1096,6 +1099,8 @@ var EXTRA_FREQS = {
   var eqS = document.querySelectorAll(".eq-s"), preB = document.querySelectorAll(".pre-btn");
   function setPresetUI(name) { for (var i = 0; i < preB.length; i++) { preB.item(i).className = preB.item(i).getAttribute("data-p") === name ? "pre-btn active" : "pre-btn"; } }
   function applyPreset(name) {
+
+
     setPresetUI(name); if (!PRESETS[name]) return; var vals = PRESETS[name];
     for (var i = 0; i < 5; i++) { var v = getAt(vals, i); setAt(eqGains, i, v); eqS.item(i).value = v; $("ev" + i).textContent = (v > 0 ? "+" : "") + v + "dB"; } setGain();
   }
