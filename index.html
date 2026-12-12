@@ -1029,11 +1029,11 @@ var EXTRA_FREQS = {
 <!-- === BATCH 8B OF 8: VU SWITCH, SLIDERS, INIT & CLOSING TAGS === -->
   var boostMode = 0, acx = null, eqFilters = new Array(), preGain = null, compNode = null;
 
-          function initDSP() {
+            function initDSP() {
     if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) return;
+    if (current && /wavespb|bitgravity/i.test(current.url || "")) return;
     if (acx) { if (acx.state === "suspended") acx.resume(); return; }
     var Ctx = window.AudioContext || window.webkitAudioContext;
-
     if (!Ctx) return;
     try {
       audio.crossOrigin = "anonymous";
@@ -1048,6 +1048,7 @@ var EXTRA_FREQS = {
       preGain = acx.createGain(); prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
     } catch (e) { acx = null; }
   }
+
 
 
 
