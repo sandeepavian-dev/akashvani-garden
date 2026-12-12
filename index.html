@@ -971,7 +971,16 @@ var EXTRA_FREQS = {
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
 
-            var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
+              var PB_FIX = {
+    "pbaudio086": "d212d057ad2d0fcb",
+    "pbaudio292": "a8c78a8fe3ebebb9",
+    "pbaudio160": "8e074285599ed45d",
+    "pbaudio251": "e82b2584f0277bda",
+    "pbaudio252": "e82b2584f0277bda",
+    "pbaudio147": "2d4feb204790b6e3",
+    "panaji": "029a89eb18474dbd",
+    "mhadei": "029a89eb18474dbd"
+  };
   function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
@@ -980,8 +989,12 @@ var EXTRA_FREQS = {
     var bHost = ["akashvani-bridge", "sandeep-avian", "workers", "dev"].join(dot);
     var rawUrl = st.url || "";
     var pbM = rawUrl.match(/(pbaudio\d+)/i);
-    if (pbM && PB_FIX[pbM[1].toLowerCase()]) {
-      var fid = PB_FIX[pbM[1].toLowerCase()];
+    var fid = pbM ? PB_FIX[pbM[1].toLowerCase()] : "";
+    if (!fid && st.name) {
+      var nLow = st.name.toLowerCase();
+      for (var k in PB_FIX) { if (nLow.indexOf(k) !== -1) { fid = PB_FIX[k]; break; } }
+    }
+    if (fid) {
       rawUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + fid + "/" + fid + dot + "m3u8";
     }
     var m = rawUrl.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
