@@ -933,6 +933,7 @@ var EXTRA_FREQS = {
         if (xhr.status >= 200 && xhr.status < 300) {
           try { if (parseAny(xhr.responseText) > 0) return; } catch (e) {}
         }
+
         idx++; tryNextSource();
       };
       xhr.onerror = xhr.ontimeout = function () { idx++; tryNextSource(); };
@@ -970,14 +971,21 @@ var EXTRA_FREQS = {
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
 
+    var PB_FIX = { "pbaudio086": "d212d057ad2d0fcb" };
   function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
     if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
     var dot = String.fromCharCode(46);
     var bHost = ["akashvani-bridge", "sandeep-avian", "workers", "dev"].join(dot);
-    var m = st.url.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
-    var urls = [st.url];
+    var rawUrl = st.url || "";
+    var pbM = rawUrl.match(/(pbaudio\d+)/i);
+    if (pbM && PB_FIX[pbM[1].toLowerCase()]) {
+      var fid = PB_FIX[pbM[1].toLowerCase()];
+      rawUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + fid + "/" + fid + dot + "m3u8";
+    }
+    var m = rawUrl.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
+    var urls = [rawUrl];
     if (id) {
       var wUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8";
       if (urls.indexOf(wUrl) === -1) urls.push(wUrl);
@@ -1003,7 +1011,7 @@ var EXTRA_FREQS = {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
         try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) {}
         var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
+        hls = new window.Hls({ enableWorker: true, maxBufferLength: 10, maxMaxBufferLength: 20, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () { updateUI("TAP PLAY"); }); });
         hls.on(window.Hls.Events.ERROR, function (e, d) {
