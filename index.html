@@ -995,8 +995,10 @@ var EXTRA_FREQS = {
 
 
 
-                    var PB_FIX = {
+                      var PB_FIX = {
     "pbaudio086": "d212d057ad2d0fcb",
+    "pbaudio087": "c398958b3874b441",
+    "pbaudio279": "47a45f818dd9203b",
     "pbaudio292": "a8c78a8fe3ebebb9",
     "pbaudio160": "8e074285599ed45d",
     "pbaudio251": "e82b2584f0277bda",
@@ -1005,8 +1007,6 @@ var EXTRA_FREQS = {
     "panaji": "029a89eb18474dbd",
     "mhadei": "029a89eb18474dbd"
   };
-
-
   function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
@@ -1028,7 +1028,7 @@ var EXTRA_FREQS = {
     if (id) {
       var hosts = ["d1tmej9eu7kw5c", "d3hrxqn1tritdh", "d1cvqgmbcpg5yn"];
       if ("e82b2584f0277bda 029a89eb18474dbd".indexOf(id) !== -1) hosts = ["d3hrxqn1tritdh", "d1tmej9eu7kw5c", "d1cvqgmbcpg5yn"];
-      if ("cd626d48acead509 2d4feb204790b6e3".indexOf(id) !== -1) {
+      if ("cd626d48acead509 2d4feb204790b6e3 c398958b3874b441".indexOf(id) !== -1) {
         urls.push("https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8");
       }
       for (var h = 0; h < hosts.length; h++) {
