@@ -961,15 +961,16 @@ var EXTRA_FREQS = {
     $("bNow").textContent = (playing ? "ON AIR: " : "READY: ") + current.name;
     var pb = $("playBtn"); pb.innerHTML = playing ? "■ STOP" : "▶ PLAY"; pb.className = playing ? "pbtn stop" : "pbtn";
   }
-  function stopStream() {
+
+
+    function stopStream() {
     playing = false; frameOn = false; audio.onerror = null;
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
-    audio.pause(); audio.removeAttribute("src");
+    try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) {}
     $("streamFrame").src = "about:blank"; $("streamFrame").style.display = "none";
   }
 
-
-        function tune(st) {
+  function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
     if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
@@ -1000,6 +1001,7 @@ var EXTRA_FREQS = {
         audio.play().catch(function () { updateUI("TAP PLAY"); });
       } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
+        try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) {}
         var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
         hls = new window.Hls({ enableWorker: false, maxBufferLength: 10, maxMaxBufferLength: 20, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 15000 });
         hls.loadSource(src); hls.attachMedia(audio);
