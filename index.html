@@ -1470,6 +1470,8 @@ var EXTRA_FREQS = {
     var cls=statusTxt==="LIVE"?"ag-ok":(isLegacy?"ag-bad":"ag-warn");
     sumEl.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>"+st.name+"</b><span class='ag-h-pill "+cls+"'>"+statusTxt+"</span></div><div style='font-size:11px;color:#94a3b8;word-break:break-all'>Stream: "+(st.url||"N/A")+"</div>"+(isLegacy?"<div style='margin-top:6px;font-size:11px;color:#fca5a5'>Note: Prasar Bharati retired legacy BitGravity URLs (HTTP 404).</div>":"");
   }
+
+
   function updateMailto(){
     var items=offlineLog.length?offlineLog:((typeof current!=="undefined"&&current)?[current]:[]);
     var body="Dear Prasar Bharati / Akashvani Technical Team,%0D%0A%0D%0AThe following Akashvani live audio streams are currently returning HTTP 404 / offline status on the public directory:%0D%0A%0D%0A";
@@ -1478,12 +1480,13 @@ var EXTRA_FREQS = {
     var dom=["newsonair","com"].join(String.fromCharCode(46));
     mailEl.href="mailto:techsupport@prasarbharati.gov.in,feedback@"+dom+String.fromCharCode(63)+"subject="+encodeURIComponent("Akashvani Live Stream Outage Report")+"&body="+body;
   }
-  document.addEventListener("click",function(e){
-    var t=e.target;
-    if(t&&(t.id==="hlthBtn"||(t.closest&&t.closest("#hlthBtn")))){
-      e.preventDefault();renderCurrent();updateMailto();modal.className="open";
-    }
-  });
+
+    setInterval(function(){
+    var hb=document.getElementById("hlthBtn");
+    if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();renderCurrent();updateMailto();modal.className="open";},true);}
+  },500);
+
+
   closeBtn.onclick=function(){modal.className="";};
   modal.onclick=function(e){if(e.target===modal)modal.className="";};
   scanBtn.onclick=function(){
