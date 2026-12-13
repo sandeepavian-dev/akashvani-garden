@@ -1473,7 +1473,9 @@ var EXTRA_FREQS = {
     var body="Dear Prasar Bharati / Akashvani Technical Team,%0D%0A%0D%0AThe following Akashvani live audio streams are currently returning HTTP 404 / offline status on the public directory:%0D%0A%0D%0A";
     for(var i=0;i<items.length;i++){body+=(i+1)+". "+items[i].name+" ("+(items[i].state||"India")+") - "+(items[i].url||"")+"%0D%0A";}
     body+="%0D%0AKindly update these stream endpoints on your public directory.%0D%0ARegards,%0D%0AAkashvani Listener";
-    mailEl.href="mailto:techsupport@prasarbharati.gov.in,feedback@https://newsonair.com"+encodeURIComponent("Akashvani Live Stream Outage Report")+"&body="+body;
+
+        mailEl.href="mailto:techsupport@prasarbharati.gov.in,feedback@newsonair.com"+String.fromCharCode(63)+"subject="+encodeURIComponent("Akashvani Live Stream Outage Report")+"&body="+body;
+
   }
   btn.onclick=function(){renderCurrent();updateMailto();modal.className="open";};
   closeBtn.onclick=function(){modal.className="";};
