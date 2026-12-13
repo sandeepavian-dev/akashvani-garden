@@ -1457,52 +1457,57 @@ var EXTRA_FREQS = {
     <div id="agHealthFoot"><button id="agScanBtn" class="ag-fbtn primary" type="button">🔍 Scan Directory</button><a id="agReportMail" class="ag-fbtn" href="#">✉ Report to PB</a></div>
   </div>
 </div>
+
+
 <script>
 (function(){
   var modal=document.getElementById("agHealthModal"),closeBtn=document.getElementById("agHealthClose"),scanBtn=document.getElementById("agScanBtn"),sumEl=document.getElementById("agHealthSummary"),listEl=document.getElementById("agHealthList"),mailEl=document.getElementById("agReportMail");
-  var offlineLog=[];
-  function renderCurrent(){
-    var st=(typeof current!=="undefined"&&current)?current:null;
-    var badge=document.getElementById("stBadge");
-    var statusTxt=badge?badge.textContent:"READY";
-    if(!st){sumEl.innerHTML="No station tuned yet. Click <b>Scan Directory</b> below to audit all loaded stations.";return;}
-    var isLegacy=/bitgravity/i.test(st.url||"");
-    var cls=statusTxt==="LIVE"?"ag-ok":(isLegacy?"ag-bad":"ag-warn");
-    sumEl.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>"+st.name+"</b><span class='ag-h-pill "+cls+"'>"+statusTxt+"</span></div><div style='font-size:11px;color:#94a3b8;word-break:break-all'>Stream: "+(st.url||"N/A")+"</div>"+(isLegacy?"<div style='margin-top:6px;font-size:11px;color:#fca5a5'>Note: Prasar Bharati retired legacy BitGravity URLs (HTTP 404).</div>":"");
+  var offlineLog=[],allStations=[];
+  function getNow(){
+    var n=document.getElementById("stName"),s=document.getElementById("stSub"),b=document.getElementById("stBadge");
+    return{name:n?n.textContent.trim():"",sub:s?s.textContent.trim():"",status:b?b.textContent.trim():"READY"};
   }
-
-
+  function renderCurrent(){
+    var now=getNow();
+    if(!now.name){sumEl.innerHTML="No station selected. Click <b>Scan Directory</b> below to audit all stations.";return;}
+    var cls=now.status==="LIVE"?"ag-ok":(/RETIRED|OFF/i.test(now.status)?"ag-bad":"ag-warn");
+    sumEl.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>"+now.name+"</b><span class='ag-h-pill "+cls+"'>"+now.status+"</span></div><div style='font-size:11px;color:#94a3b8'>"+now.sub+"</div>";
+  }
   function updateMailto(){
-    var items=offlineLog.length?offlineLog:((typeof current!=="undefined"&&current)?[current]:[]);
+    var now=getNow();
     var body="Dear Prasar Bharati / Akashvani Technical Team,%0D%0A%0D%0AThe following Akashvani live audio streams are currently returning HTTP 404 / offline status on the public directory:%0D%0A%0D%0A";
-    for(var i=0;i<items.length;i++){body+=(i+1)+". "+items[i].name+" ("+(items[i].state||"India")+") - "+(items[i].url||"")+"%0D%0A";}
+    if(offlineLog.length){
+      for(var i=0;i<offlineLog.length;i++){body+=(i+1)+". "+offlineLog[i].name+" ("+(offlineLog[i].state||"India")+") - "+(offlineLog[i].stream_url||"")+"%0D%0A";}
+    }else if(now.name){
+      body+="1. "+now.name+" ("+now.sub+") - Status: "+now.status+"%0D%0A";
+    }
     body+="%0D%0AKindly update these stream endpoints on your public directory.%0D%0ARegards,%0D%0AAkashvani Listener";
     var dom=["newsonair","com"].join(String.fromCharCode(46));
     mailEl.href="mailto:techsupport@prasarbharati.gov.in,feedback@"+dom+String.fromCharCode(63)+"subject="+encodeURIComponent("Akashvani Live Stream Outage Report")+"&body="+body;
   }
-
-    setInterval(function(){
+  setInterval(function(){
     var hb=document.getElementById("hlthBtn");
     if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();renderCurrent();updateMailto();modal.className="open";},true);}
   },500);
-
-
   closeBtn.onclick=function(){modal.className="";};
   modal.onclick=function(e){if(e.target===modal)modal.className="";};
-  scanBtn.onclick=function(){
-    var list=(typeof STATIONS!=="undefined"&&STATIONS.length)?STATIONS:[];
-    if(!list.length){listEl.innerHTML="<div style='color:#fca5a5'>No stations loaded yet.</div>";return;}
+  function runAudit(list){
     offlineLog=[];var legacyCount=0,activeCount=0,html="";
     for(var i=0;i<list.length;i++){
-      var s=list[i],u=s.url||"";
+      var s=list[i],u=(s.stream_url||s.url||"").trim();
       if(!u||/bitgravity/i.test(u)){
         legacyCount++;offlineLog.push(s);
-        html+="<div class='ag-h-row'><span>"+s.name+" <small style='color:#94a3b8'>("+s.state+")</small></span><span class='ag-h-pill ag-bad'>PB 404 RETIRED</span></div>";
+        html+="<div class='ag-h-row'><span>"+s.name+" <small style='color:#94a3b8'>("+(s.state||"")+")</small></span><span class='ag-h-pill ag-bad'>PB 404 RETIRED</span></div>";
       }else{activeCount++;}
     }
     sumEl.innerHTML="<b>Directory Audit Complete ("+list.length+" Stations)</b><div style='margin-top:6px;display:flex;gap:10px'><span class='ag-h-pill ag-ok'>Active URLs: "+activeCount+"</span><span class='ag-h-pill ag-bad'>Retired PB Links: "+legacyCount+"</span></div>";
     listEl.innerHTML=html||"<div style='color:#6ee7b7;padding:8px 0'>All loaded stations use active modern stream endpoints!</div>";
     updateMailto();
+  }
+  scanBtn.onclick=function(){
+    if(allStations.length){runAudit(allStations);return;}
+    listEl.innerHTML="<div style='color:#38bdf8;padding:8px 0'>Scanning stations directory...</div>";
+    fetch("stations.json").then(function(r){return r.json();}).then(function(d){allStations=d;runAudit(d);}).catch(function(){listEl.innerHTML="<div style='color:#fca5a5'>Could not load stations.json.</div>";});
   };
 })();
 </script>
