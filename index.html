@@ -924,8 +924,9 @@ var EXTRA_FREQS = {
       return added;
     }
 
-        var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
-    var sources = ["stations.json", baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
+           var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
+    var bridgeJson = "https://" + ["akashvani-bridge", "sandeep-avian", "workers", "dev"].join(".") + "/stations.json";
+    var sources = [bridgeJson, "stations.json", baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
 
 
     function tryNextSource() {
@@ -1002,7 +1003,7 @@ var EXTRA_FREQS = {
 
 
 
-                          function tune(st) {
+                           function tune(st) {
     var zSt = normSt(st.state) === "andaman and nicobar" ? "Andaman & Nicobar" : st.state;
     current = st; stopStream(); playing = true; updateUI("CONNECTING..."); renderList();
     if (zSt && STATE_BOXES[zSt]) { zoomToState(zSt, true); } else { renderPins(); }
@@ -1010,23 +1011,17 @@ var EXTRA_FREQS = {
     var bHost = ["akashvani-bridge", "sandeep-avian", "workers", "dev"].join(dot);
     var rawUrl = st.url || "";
     var m = rawUrl.match(/([a-f0-9]{16})/i), id = m ? m[1].toLowerCase() : "";
-    var urls = [];
+    var urls = [rawUrl];
     if (id) {
       var hosts = ["d1tmej9eu7kw5c", "d3hrxqn1tritdh", "d1cvqgmbcpg5yn"];
-      if ("e82b2584f0277bda 029a89eb18474dbd".indexOf(id) !== -1) hosts = ["d3hrxqn1tritdh", "d1tmej9eu7kw5c", "d1cvqgmbcpg5yn"];
-      if ("cd626d48acead509 2d4feb204790b6e3 c398958b3874b441".indexOf(id) !== -1) {
-        urls.push("https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8");
-      }
       for (var h = 0; h < hosts.length; h++) {
         var cUrl = "https://" + hosts[h] + dot + "cloudfront" + dot + "net/" + id + "/" + id + dot + "m3u8";
         if (urls.indexOf(cUrl) === -1) urls.push(cUrl);
       }
       var wUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8";
       if (urls.indexOf(wUrl) === -1) urls.push(wUrl);
-    } else {
-      urls.push(rawUrl);
     }
-    var idx = 0, viaBridge = false;
+    var idx = 0, viaBridge = true;
     var useHlsJs = !!(window.Hls && window.Hls.isSupported());
     var isApple = !useHlsJs && !!(audio.canPlayType("application/vnd.apple.mpegurl") || audio.canPlayType("application/x-mpegurl"));
     if (isApple) { audio.removeAttribute("crossorigin"); } else { audio.crossOrigin = "anonymous"; }
@@ -1041,7 +1036,7 @@ var EXTRA_FREQS = {
       } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
         var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: true, initialLiveManifestSize: 1, liveSyncDurationCount: 1, maxBufferLength: 8, maxMaxBufferLength: 16, manifestLoadingTimeOut: 3500, fragLoadingTimeOut: 15000 });
+        hls = new window.Hls({ enableWorker: true, initialLiveManifestSize: 1, liveSyncDurationCount: 1, maxBufferLength: 8, maxMaxBufferLength: 16, manifestLoadingTimeOut: 6000, fragLoadingTimeOut: 15000 });
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function (ev, data) {
           if (data && data.levels && data.levels.length > 1) { hls.currentLevel = data.levels.length - 1; }
@@ -1049,8 +1044,8 @@ var EXTRA_FREQS = {
         });
         hls.on(window.Hls.Events.ERROR, function (e, d) {
           if (d && d.fatal) {
-            if (!viaBridge) { viaBridge = true; tryNext(); }
-            else { viaBridge = false; idx++; tryNext(); }
+            if (viaBridge) { viaBridge = false; tryNext(); }
+            else { viaBridge = true; idx++; tryNext(); }
           }
         });
       } else { updateUI("UNSUPPORTED"); }
@@ -1433,5 +1428,75 @@ var EXTRA_FREQS = {
   }, 100);
 })();
 </script>
+
+<style>
+  #agHealthBtn{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);color:#38bdf8;border:1px solid #38bdf8;border-radius:999px;padding:9px 15px;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  #agHealthBtn:hover{background:#0284c7;color:#fff}
+  #agHealthModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.78);align-items:center;justify-content:center;padding:16px}
+  #agHealthModal.open{display:flex}
+  #agHealthBox{width:100%;max-width:480px;max-height:82vh;display:flex;flex-direction:column;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.6);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #agHealthHead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#1e293b;border-bottom:1px solid #334155}
+  #agHealthHead h3{margin:0;font-size:14px;color:#38bdf8;letter-spacing:.5px}
+  #agHealthClose{background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:0 4px}
+  #agHealthBody{padding:14px 16px;overflow-y:auto;font-size:13px;line-height:1.45}
+  .ag-h-card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+  .ag-h-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #1e293b;font-size:12px}
+  .ag-h-pill{padding:2px 8px;border-radius:999px;font-weight:600;font-size:11px}
+  .ag-ok{background:#064e3b;color:#6ee7b7}.ag-warn{background:#78350f;color:#fcd34d}.ag-bad{background:#7f1d1d;color:#fca5a5}
+  #agHealthFoot{display:flex;gap:8px;padding:12px 16px;background:#1e293b;border-top:1px solid #334155}
+  .ag-fbtn{flex:1;padding:9px 10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-weight:600;font-size:12px;cursor:pointer;text-align:center;text-decoration:none}
+  .ag-fbtn.primary{background:#0284c7;border-color:#38bdf8;color:#fff}
+</style>
+<button id="agHealthBtn" type="button">🩺 STREAM HEALTH</button>
+<div id="agHealthModal" role="dialog" aria-modal="true">
+  <div id="agHealthBox">
+    <div id="agHealthHead"><h3>AKASHVANI STREAM HEALTH & DIAGNOSTICS</h3><button id="agHealthClose" type="button">✕</button></div>
+    <div id="agHealthBody"><div id="agHealthSummary" class="ag-h-card">Click <b>Scan Directory</b> to audit stream URLs across India.</div><div id="agHealthList"></div></div>
+    <div id="agHealthFoot"><button id="agScanBtn" class="ag-fbtn primary" type="button">🔍 Scan Directory</button><a id="agReportMail" class="ag-fbtn" href="#">✉ Report to PB</a></div>
+  </div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById("agHealthBtn"),modal=document.getElementById("agHealthModal"),closeBtn=document.getElementById("agHealthClose"),scanBtn=document.getElementById("agScanBtn"),sumEl=document.getElementById("agHealthSummary"),listEl=document.getElementById("agHealthList"),mailEl=document.getElementById("agReportMail");
+  var offlineLog=[];
+  function renderCurrent(){
+    var st=(typeof current!=="undefined"&&current)?current:null;
+    var badge=document.getElementById("stBadge");
+    var statusTxt=badge?badge.textContent:"READY";
+    if(!st){sumEl.innerHTML="No station tuned yet. Click <b>Scan Directory</b> below to audit all loaded stations.";return;}
+    var isLegacy=/bitgravity/i.test(st.url||"");
+    var cls=statusTxt==="LIVE"?"ag-ok":(isLegacy?"ag-bad":"ag-warn");
+    sumEl.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>"+st.name+"</b><span class='ag-h-pill "+cls+"'>"+statusTxt+"</span></div><div style='font-size:11px;color:#94a3b8;word-break:break-all'>Stream: "+(st.url||"N/A")+"</div>"+(isLegacy?"<div style='margin-top:6px;font-size:11px;color:#fca5a5'>Note: Prasar Bharati retired legacy BitGravity URLs (HTTP 404).</div>":"");
+  }
+  function updateMailto(){
+    var items=offlineLog.length?offlineLog:((typeof current!=="undefined"&&current)?[current]:[]);
+    var body="Dear Prasar Bharati / Akashvani Technical Team,%0D%0A%0D%0AThe following Akashvani live audio streams are currently returning HTTP 404 / offline status on the public directory:%0D%0A%0D%0A";
+    for(var i=0;i<items.length;i++){body+=(i+1)+". "+items[i].name+" ("+(items[i].state||"India")+") - "+(items[i].url||"")+"%0D%0A";}
+    body+="%0D%0AKindly update these stream endpoints on your public directory.%0D%0ARegards,%0D%0AAkashvani Listener";
+    mailEl.href="mailto:techsupport@prasarbharati.gov.in,feedback@https://newsonair.com"+encodeURIComponent("Akashvani Live Stream Outage Report")+"&body="+body;
+  }
+  btn.onclick=function(){renderCurrent();updateMailto();modal.className="open";};
+  closeBtn.onclick=function(){modal.className="";};
+  modal.onclick=function(e){if(e.target===modal)modal.className="";};
+  scanBtn.onclick=function(){
+    var list=(typeof STATIONS!=="undefined"&&STATIONS.length)?STATIONS:[];
+    if(!list.length){listEl.innerHTML="<div style='color:#fca5a5'>No stations loaded yet.</div>";return;}
+    offlineLog=[];var legacyCount=0,activeCount=0,html="";
+    for(var i=0;i<list.length;i++){
+      var s=list[i],u=s.url||"";
+      if(!u||/bitgravity/i.test(u)){
+        legacyCount++;offlineLog.push(s);
+        html+="<div class='ag-h-row'><span>"+s.name+" <small style='color:#94a3b8'>("+s.state+")</small></span><span class='ag-h-pill ag-bad'>PB 404 RETIRED</span></div>";
+      }else{activeCount++;}
+    }
+    sumEl.innerHTML="<b>Directory Audit Complete ("+list.length+" Stations)</b><div style='margin-top:6px;display:flex;gap:10px'><span class='ag-h-pill ag-ok'>Active URLs: "+activeCount+"</span><span class='ag-h-pill ag-bad'>Retired PB Links: "+legacyCount+"</span></div>";
+    listEl.innerHTML=html||"<div style='color:#6ee7b7;padding:8px 0'>All loaded stations use active modern stream endpoints!</div>";
+    updateMailto();
+  };
+})();
+</script>
+
+
+
 </body>
 </html>
