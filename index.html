@@ -906,6 +906,8 @@ var EXTRA_FREQS = {
           if (!nm || !rawUrl || seen[norm]) continue;
           seen[norm] = true; addStation(i, nm, rawUrl, item.state, item.language); added++;
         }
+
+
       } else {
         var lines = txt.split("\n");
         for (var r = 0; r < lines.length; r++) {
@@ -921,8 +923,11 @@ var EXTRA_FREQS = {
       if (added > 0) { renderList(); renderPins(); }
       return added;
     }
-    var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
-    var sources = [baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
+
+        var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
+    var sources = ["stations.json", baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
+
+
     function tryNextSource() {
 
       if (idx >= sources.length) { $("srchHint").textContent = "Showing " + STATIONS.length + " stations."; return; }
@@ -971,6 +976,8 @@ var EXTRA_FREQS = {
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     try {
+
+
       audio.crossOrigin = "anonymous";
       acx = new Ctx();
       var src = acx.createMediaElementSource(audio), freqs = new Array(60, 230, 910, 3600, 14000), prev = src;
