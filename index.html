@@ -924,8 +924,9 @@ var EXTRA_FREQS = {
       return added;
     }
 
-        var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
-    var sources = ["stations.json", baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
+           var baseCdn = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/gh/codito/akashvani@master/";
+    var bridgeJson = "https://" + ["akashvani-bridge", "sandeep-avian", "workers", "dev"].join(".") + "/stations.json";
+    var sources = [bridgeJson, "stations.json", baseCdn + "stations.json", baseCdn + "README.md"], idx = 0;
 
 
     function tryNextSource() {
