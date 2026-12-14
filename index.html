@@ -1548,12 +1548,18 @@ var EXTRA_FREQS = {
   }
 
 
-    setInterval(function(){
+      setInterval(function(){
     var hb=document.getElementById("hlthBtn");
     if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();modal.className="open";loadAndScan(false);},true);}
     var bc=document.querySelector(".brand-card"),lb=document.querySelector(".logo-box");
-    if(bc&&lb&&!bc.contains(lb)){bc.style.display="flex";bc.style.alignItems="center";bc.style.gap="10px";bc.insertBefore(lb,bc.firstChild);}
+    if(bc&&lb&&!bc.contains(lb)){
+      var txtBox=document.createElement("div");
+      while(bc.firstChild){txtBox.appendChild(bc.firstChild);}
+      bc.style.display="flex";bc.style.alignItems="center";bc.style.gap="10px";
+      bc.appendChild(lb);bc.appendChild(txtBox);
+    }
   },500);
+
 
 
 
