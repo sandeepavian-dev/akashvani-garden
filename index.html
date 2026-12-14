@@ -1199,10 +1199,11 @@ var EXTRA_FREQS = {
 
            left.appendChild(document.querySelector(".vfd-top")); left.appendChild($("stName")); left.appendChild($("stSub"));
 
-            var stBadge = document.createElement("span"); stBadge.id = "stereoInd"; stBadge.textContent = "STEREO";
-      stBadge.style.cssText = "display:inline-block;visibility:hidden;margin-right:4px;padding:1.5px 5px;border-radius:3px;border:1px solid #ef4444;background:rgba(127,29,29,0.45);color:#fca5a5;font-size:9px;font-weight:800;letter-spacing:0.8px;box-shadow:0 0 8px rgba(239,68,68,0.75);";
-      if (topCtrl) topCtrl.insertBefore(stBadge, topCtrl.firstChild);
-      var bEl = $("stBadge"); if (bEl) bEl.style.cssText += ";display:inline-block;width:78px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+                  var stBadge = document.createElement("span"); stBadge.id = "stereoInd"; stBadge.textContent = "STEREO";
+      stBadge.style.cssText = "display:inline-block;visibility:hidden;flex:0 0 auto;margin-right:6px;padding:1.5px 5px;border-radius:3px;border:1px solid #ef4444;background:rgba(127,29,29,0.45);color:#fca5a5;font-size:9px;font-weight:800;letter-spacing:0.8px;box-shadow:0 0 8px rgba(239,68,68,0.75);";
+      if (topCtrl) { topCtrl.insertBefore(stBadge, topCtrl.firstChild); if (topCtrl.children[1]) topCtrl.children[1].style.marginRight = "14px"; }
+      var bEl = $("stBadge"); if (bEl) bEl.style.cssText += ";display:inline-block;flex:0 0 88px;width:88px;min-width:88px;max-width:88px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
 
 
 
