@@ -1447,6 +1447,7 @@ var EXTRA_FREQS = {
 
     initVU(); applyPreset("warm"); renderPins(); renderList(); updateUI("READY");
 
+
   var ph = 0, lastT = -1, stallTicks = 0;
   setInterval(function () {
     var cEl = $("vfdClock");
@@ -1458,8 +1459,12 @@ var EXTRA_FREQS = {
       if (acx && compNode && !window._stSplit) { try { window._stSplit = acx.createChannelSplitter(2); window._anL = acx.createAnalyser(); window._anR = acx.createAnalyser(); window._anL.fftSize = 64; window._anR.fftSize = 64; compNode.connect(window._stSplit); window._stSplit.connect(window._anL, 0); window._stSplit.connect(window._anR, 1); } catch (e) {} }
       var trueStereo = false;
       if (playing && alcMode !== 2 && window._anL && window._anR) { var bL = new Uint8Array(32), bR = new Uint8Array(32); window._anL.getByteTimeDomainData(bL); window._anR.getByteTimeDomainData(bR); var diff = 0, actR = 0; for (var j = 0; j < 32; j++) { diff += Math.abs(bL[j] - bR[j]); actR += Math.abs(bR[j] - 128); } trueStereo = (actR > 12 && diff > 8); }
-      else if (playing && alcMode !== 2 && !acx && current && /fm|rainbow|gold/i.test(current.name)) { trueStereo = true; }
-      sInd.style.display = trueStereo ? "inline-block" : "none";
+
+
+            else if (playing && alcMode !== 2 && !acx && current && /fm|rainbow|gold/i.test(current.name)) { trueStereo = true; }
+      sInd.style.display = "inline-block"; sInd.style.visibility = trueStereo ? "visible" : "hidden";
+
+
     }
     if (!playing || navigator.onLine === false) { drawVU(0, 0); return; }
     if (!frameOn && (audio.paused || audio.readyState < 3 || audio.currentTime === lastT)) { stallTicks++; if (stallTicks > 1) drawVU(0, 0); return; }
