@@ -1461,8 +1461,8 @@ var EXTRA_FREQS = {
       if (playing && alcMode !== 2 && window._anL && window._anR) { var bL = new Uint8Array(32), bR = new Uint8Array(32); window._anL.getByteTimeDomainData(bL); window._anR.getByteTimeDomainData(bR); var diff = 0, actR = 0; for (var j = 0; j < 32; j++) { diff += Math.abs(bL[j] - bR[j]); actR += Math.abs(bR[j] - 128); } trueStereo = (actR > 12 && diff > 8); }
 
 
-            else if (playing && alcMode !== 2 && !acx && current && /fm|rainbow|gold/i.test(current.name)) { trueStereo = true; }
-      sInd.style.display = "inline-block"; sInd.style.visibility = trueStereo ? "visible" : "hidden";
+                  else if (playing && alcMode !== 2 && !acx && current && /fm|rainbow|gold/i.test(current.name)) { trueStereo = true; }
+      sInd.style.display = "inline-block"; sInd.style.marginRight = "5px"; sInd.style.visibility = trueStereo ? "visible" : "hidden";
 
 
     }
