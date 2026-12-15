@@ -1014,6 +1014,7 @@ var EXTRA_FREQS = {
     rock: new Array(5, 2, -2, 3, 5), jazz: new Array(3, 2, -1, 2, 4),
     pop: new Array(-1, 2, 4, 2, -1), vocal: new Array(-3, 1, 4, 3, -2)
   };
+
   function updateUI(status) {
     $("stName").textContent = current.name + " (" + current.freq + ")";
     $("stSub").textContent = current.city + ", " + current.state + " - All India Radio";
@@ -1102,12 +1103,16 @@ var EXTRA_FREQS = {
           if (data && data.levels && data.levels.length > 1) { hls.currentLevel = data.levels.length - 1; }
           audio.play().catch(function () { updateUI("TAP PLAY"); });
         });
-        hls.on(window.Hls.Events.ERROR, function (e, d) {
+
+
+                hls.on(window.Hls.Events.ERROR, function (e, d) {
           if (d && d.fatal) {
-            if (viaBridge) { viaBridge = false; tryNext(); }
-            else { viaBridge = true; idx++; tryNext(); }
+            if (!viaBridge) { viaBridge = true; tryNext(); }
+            else { viaBridge = false; idx++; tryNext(); }
           }
         });
+
+
       } else { updateUI("UNSUPPORTED"); }
     }
     tryNext();
@@ -1676,16 +1681,20 @@ var EXTRA_FREQS = {
     sumEl.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>Directory Audit ("+list.length+" Stations)</b>"+(now.name?"<span class='ag-h-pill ag-warn'>Tuned: "+now.status+"</span>":"")+"</div><div style='display:flex;gap:8px;flex-wrap:wrap'><span class='ag-h-pill ag-ok'>Active URLs: "+activeCount+"</span><span class='ag-h-pill ag-bad'>Retired PB Links: "+legacyCount+"</span></div>"+tunedBox;
     renderFilteredList();
   }
+
   function loadAndScan(force){
     if(allStations.length&&!force){runAudit(allStations);return;}
+
     listEl.innerHTML="<div style='color:#38bdf8;padding:8px 0'>Scanning stations directory...</div>";
     fetch("stations.json?t="+Date.now()).then(function(r){return r.json();}).then(function(d){allStations=d;populateStates(d);runAudit(d);}).catch(function(){listEl.innerHTML="<div style='color:#fca5a5'>Could not load stations.json.</div>";});
   }
 
-
     setInterval(function(){
+
+
     var hb=document.getElementById("hlthBtn"),ab=document.getElementById("alcBtn");
     if(!hb&&ab&&ab.parentNode){hb=document.createElement("button");hb.type="button";hb.id="hlthBtn";hb.className="hlth-btn";hb.textContent="RADIO STATION HEALTH";hb.style.cssText="width:100%;margin-top:6px;padding:6px 10px;border-radius:7px;background:#052e16;color:#4ade80;font-weight:700;font-size:11px;cursor:pointer;box-shadow:0 0 12px rgba(34,197,94,0.32);border:1px solid #22c55e;";ab.parentNode.appendChild(hb);}
+
     if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();modal.className="open";loadAndScan(false);},true);}
 
 
