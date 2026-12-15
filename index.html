@@ -1071,7 +1071,9 @@ var EXTRA_FREQS = {
         var cUrl = "https://" + hosts[h] + dot + "cloudfront" + dot + "net/" + id + "/" + id + dot + "m3u8";
         if (urls.indexOf(cUrl) === -1) urls.push(cUrl);
       }
+
       var wUrl = "https://radio" + dot + "wavespb" + dot + "com/live/" + id + "/" + id + dot + "m3u8";
+
       if (urls.indexOf(wUrl) === -1) urls.push(wUrl);
     }
     var idx = 0, viaBridge = true;
@@ -1081,6 +1083,8 @@ var EXTRA_FREQS = {
     function tryNext() {
       if (!playing) return;
       if (idx >= urls.length) { playing = false; updateUI(/bitgravity/i.test(rawUrl) ? "PB STREAM RETIRED" : "OFF AIR"); return; }
+
+
       var u = urls[idx];
       if (isApple) {
         audio.src = u;
@@ -1088,8 +1092,12 @@ var EXTRA_FREQS = {
         audio.play().catch(function () { updateUI("TAP PLAY"); });
       } else if (useHlsJs) {
         if (hls) { try { hls.destroy(); hls = null; } catch (e) {} }
-        var src = viaBridge ? ("https://" + bHost + "/?u=" + encodeURIComponent(u)) : u;
-        hls = new window.Hls({ enableWorker: true, initialLiveManifestSize: 1, liveSyncDurationCount: 1, maxBufferLength: 8, maxMaxBufferLength: 16, manifestLoadingTimeOut: 6000, fragLoadingTimeOut: 15000 });
+
+                var src = viaBridge ? ("https://" + bHost + "/live?u=" + encodeURIComponent(u)) : u;
+        hls = new window.Hls({ enableWorker: true, initialLiveManifestSize: 1, liveSyncDurationCount: 2, maxBufferLength: 15, maxMaxBufferLength: 30, manifestLoadingTimeOut: 8000, fragLoadingTimeOut: 20000 });
+
+
+
         hls.loadSource(src); hls.attachMedia(audio);
         hls.on(window.Hls.Events.MANIFEST_PARSED, function (ev, data) {
           if (data && data.levels && data.levels.length > 1) { hls.currentLevel = data.levels.length - 1; }
@@ -1484,6 +1492,8 @@ var EXTRA_FREQS = {
 
       if (acx && compNode && !window._stSplit) { try { window._stSplit = acx.createChannelSplitter(2); window._anL = acx.createAnalyser(); window._anR = acx.createAnalyser(); window._anL.fftSize = 64; window._anR.fftSize = 64; compNode.connect(window._stSplit); window._stSplit.connect(window._anL, 0); window._stSplit.connect(window._anR, 1); } catch (e) {} }
       var trueStereo = false;
+
+
       if (playing && alcMode !== 2 && window._anL && window._anR) { var bL = new Uint8Array(32), bR = new Uint8Array(32); window._anL.getByteTimeDomainData(bL); window._anR.getByteTimeDomainData(bR); var diff = 0, actR = 0; for (var j = 0; j < 32; j++) { diff += Math.abs(bL[j] - bR[j]); actR += Math.abs(bR[j] - 128); } trueStereo = (actR > 12 && diff > 8); }
 
 
@@ -1492,8 +1502,11 @@ var EXTRA_FREQS = {
 
 
     }
+
     if (!playing || navigator.onLine === false) { drawVU(0, 0); return; }
     if (!frameOn && (audio.paused || audio.readyState < 3 || audio.currentTime === lastT)) { stallTicks++; if (stallTicks > 1) drawVU(0, 0); return; }
+
+
     lastT = audio.currentTime; stallTicks = 0; ph += 0.42;
     var base = 6.8 + Math.sin(ph) * 2.2 + Math.random() * 2.6;
     if (alcMode > 0) base = Math.min(10, Math.max(6, base * 1.1));
