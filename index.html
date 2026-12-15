@@ -1657,9 +1657,14 @@ var EXTRA_FREQS = {
     listEl.innerHTML="<div style='color:#38bdf8;padding:8px 0'>Scanning stations directory...</div>";
     fetch("stations.json?t="+Date.now()).then(function(r){return r.json();}).then(function(d){allStations=d;populateStates(d);runAudit(d);}).catch(function(){listEl.innerHTML="<div style='color:#fca5a5'>Could not load stations.json.</div>";});
   }
-  setInterval(function(){
-    var hb=document.getElementById("hlthBtn");
+
+
+    setInterval(function(){
+    var hb=document.getElementById("hlthBtn"),ab=document.getElementById("alcBtn");
+    if(!hb&&ab&&ab.parentNode){hb=document.createElement("button");hb.type="button";hb.id="hlthBtn";hb.className="hlth-btn";hb.textContent="RADIO STATION HEALTH";hb.style.cssText="width:100%;margin-top:6px;padding:6px 10px;border-radius:7px;background:#052e16;color:#4ade80;font-weight:700;font-size:11px;cursor:pointer;box-shadow:0 0 12px rgba(34,197,94,0.32);border:1px solid #22c55e;";ab.parentNode.appendChild(hb);}
     if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();modal.className="open";loadAndScan(false);},true);}
+
+
     var bc=document.querySelector(".brand-card"),lb=document.querySelector(".logo-box");
     if(bc&&lb&&!bc.contains(lb)){
       var txtBox=document.createElement("div");
