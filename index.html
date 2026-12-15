@@ -1243,25 +1243,22 @@ var EXTRA_FREQS = {
 
 
 
-         setInterval(function () {
-        var city = (current && (current.city || current.name)) ? (current.city || current.name).replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs)\s+/i, "").split(/[\(\-,]/)[0].trim() : "Delhi";
+               /* === LIVE CITY TEMPERATURE ENGINE === */
+      setInterval(function () {
+        var raw = (current && (current.city || current.name)) ? (current.city || current.name) : "Delhi";
+        var cleaned = raw.replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs|all\s*india\s*radio)\s+/i, "").split(/[\(\-,]/)[0].trim();
+        var city = (current && current.city) ? cleaned : (cleaned.split(/\s+/)[0] || "Delhi");
+        if (/^(national|news|rainbow|gold|urdu|external|north|south|east|west|rajdhani|prasar)/i.test(city)) city = "Delhi";
         if (!city || city === lastWxCity) return;
         lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
-
-
-                var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&name=" + encodeURIComponent(city + " India");
+        var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&countryCode=IN&name=" + encodeURIComponent(city);
         fetch(gUrl)
           .then(function (r) { return r.json(); })
           .then(function (g) {
             if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
-
-
-                       var wUrl = "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude;
+            var wUrl = "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude;
             return fetch(wUrl);
           })
-
-
-
           .then(function (r) { return r ? r.json() : null; })
           .then(function (w) {
             var temp = w && w.current ? w.current.temperature_2m : null;
@@ -1271,8 +1268,7 @@ var EXTRA_FREQS = {
             } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
           }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
       }, 1500);
-
-
+      /* === END LIVE CITY TEMPERATURE ENGINE === */
 
 
 
