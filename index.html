@@ -1243,30 +1243,37 @@ var EXTRA_FREQS = {
 
 
 
-               /* === LIVE CITY TEMPERATURE ENGINE === */
+                    /* === LIVE CITY TEMPERATURE ENGINE === */
       setInterval(function () {
-        var raw = (current && (current.city || current.name)) ? (current.city || current.name) : "Delhi";
-        var cleaned = raw.replace(/^(akashvani|air|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|vbs|all\s*india\s*radio)\s+/i, "").split(/[\(\-,]/)[0].trim();
-        var city = (current && current.city) ? cleaned : (cleaned.split(/\s+/)[0] || "Delhi");
-        if (/^(national|news|rainbow|gold|urdu|external|north|south|east|west|rajdhani|prasar)/i.test(city)) city = "Delhi";
-        if (!city || city === lastWxCity) return;
-        lastWxCity = city; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
-        var dot = String.fromCharCode(46), gUrl = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&countryCode=IN&name=" + encodeURIComponent(city);
-        fetch(gUrl)
-          .then(function (r) { return r.json(); })
-          .then(function (g) {
-            if (!g || !g.results || !g.results.length) { wxEl.textContent = wxF ? "--°F" : "--°C"; return; }
-            var wUrl = "https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + g.results[0].latitude + "&longitude=" + g.results[0].longitude;
-            return fetch(wUrl);
-          })
-          .then(function (r) { return r ? r.json() : null; })
-          .then(function (w) {
-            var temp = w && w.current ? w.current.temperature_2m : null;
-            if (typeof temp === "number") {
-              wxC = temp;
-              wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C";
-            } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
-          }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
+        try {
+          var raw = (current && (current.city || current.name)) ? (current.city || current.name) : "Delhi";
+          var cleaned = raw.replace(/^(akashvani|air|radio\s*kashmir|radio|vivid[h]?\s*bharati|fm\s*(gold|rainbow)|gold|rainbow|vbs|all\s*india\s*radio)\s+/i, "").replace(/\s+(fm|gold|rainbow|vbs|urdu|news|digital|live|primary|indraprastha|geetanjali|sanchayita)$/i, "").split(/[\(\-,]/)[0].trim();
+          var city = cleaned || "Delhi";
+          if (/^(national|news|rainbow|gold|urdu|external|north|south|east|west|rajdhani|prasar|india)$/i.test(city)) city = "Delhi";
+          var stFallback = (current && current.state) ? (/kashmir/i.test(current.state) ? "Srinagar" : current.state.split(/[\(\-,]/)[0].trim()) : "Delhi";
+          var key = city + "|" + stFallback;
+          if (key === lastWxCity) return;
+          lastWxCity = key; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
+          var dot = String.fromCharCode(46), baseG = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&countryCode=IN&name=";
+          fetch(baseG + encodeURIComponent(city))
+            .then(function (r) { return r.json(); })
+            .then(function (g) {
+              if (g && g.results && g.results.length) return g.results[0];
+              return fetch(baseG + encodeURIComponent(stFallback)).then(function (r2) { return r2.json(); }).then(function (g2) { return (g2 && g2.results && g2.results.length) ? g2.results[0] : null; });
+            })
+            .then(function (loc) {
+              if (!loc) { wxEl.textContent = wxF ? "--°F" : "--°C"; return null; }
+              return fetch("https://api" + dot + "open-meteo" + dot + "com/v1/forecast?current=temperature_2m&latitude=" + loc.latitude + "&longitude=" + loc.longitude);
+            })
+            .then(function (r) { return r ? r.json() : null; })
+            .then(function (w) {
+              var temp = w && w.current ? w.current.temperature_2m : null;
+              if (typeof temp === "number") {
+                wxC = temp;
+                wxEl.textContent = wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C";
+              } else { wxEl.textContent = wxF ? "--°F" : "--°C"; }
+            }).catch(function () { wxEl.textContent = wxF ? "--°F" : "--°C"; });
+        } catch (e) {}
       }, 1500);
       /* === END LIVE CITY TEMPERATURE ENGINE === */
 
