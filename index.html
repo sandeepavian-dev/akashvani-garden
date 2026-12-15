@@ -1559,63 +1559,104 @@ var EXTRA_FREQS = {
 
 
 
+<!-- === STREAM HEALTH & PB REPORT SCRIPT === -->
 <script>
 (function(){
-  var modal=document.getElementById("agHealthModal"),closeBtn=document.getElementById("agHealthClose"),scanBtn=document.getElementById("agScanBtn"),copyBtn=document.getElementById("agCopyReport"),searchEl=document.getElementById("agHealthSearch"),sumEl=document.getElementById("agHealthSummary"),listEl=document.getElementById("agHealthList"),mailEl=document.getElementById("agReportMail");
-  var offlineLog=[],allStations=[];
+  var modal=document.getElementById("agHealthModal"),closeBtn=document.getElementById("agHealthClose"),copyBtn=document.getElementById("agCopyReport"),portalBtn=document.getElementById("agOpenPortal"),stateEl=document.getElementById("agHealthState"),searchEl=document.getElementById("agHealthSearch"),selCountEl=document.getElementById("agSelCount"),selShownBtn=document.getElementById("agSelShown"),selClearBtn=document.getElementById("agSelClear"),sumEl=document.getElementById("agHealthSummary"),listEl=document.getElementById("agHealthList"),mailEl=document.getElementById("agReportMail");
+  var allStations=[],selectedMap={};
   function getNow(){
     var n=document.getElementById("stName"),s=document.getElementById("stSub"),b=document.getElementById("stBadge");
     return{name:n?n.textContent.trim():"",sub:s?s.textContent.trim():"",status:b?b.textContent.trim():"READY"};
   }
+  function getSelectedStations(){
+    var out=[];
+    for(var i=0;i<allStations.length;i++){if(selectedMap[i])out.push(allStations[i]);}
+    return out;
+  }
   function buildReportText(){
-    var now=getNow();
-    var lines=["Dear Prasar Bharati / Akashvani Technical Team,","", "The following Akashvani live audio streams are returning HTTP 404 (Retired BitGravity endpoints) on the public directory:",""];
-    if(offlineLog.length){
-      for(var i=0;i<offlineLog.length;i++){lines.push((i+1)+". "+offlineLog[i].name+" ("+(offlineLog[i].state||"India")+") - "+(offlineLog[i].stream_url||offlineLog[i].url||""));}
+    var picked=getSelectedStations(),now=getNow();
+    var lines=["Dear Prasar Bharati / Akashvani Digital & IT Team,",""];
+    if(picked.length){
+      lines.push("The following "+picked.length+" Akashvani live stream(s) are currently offline / returning HTTP 404 on the public directory:","");
+      for(var i=0;i<picked.length;i++){
+        var u=(picked[i].stream_url||picked[i].url||"").trim();
+        var note=/bitgravity/i.test(u)?" [Legacy BitGravity 404]":"";
+        lines.push((i+1)+". "+picked[i].name+" ("+(picked[i].state||"India")+") - "+u+note);
+      }
     }else if(now.name){
-      lines.push("1. "+now.name+" ("+now.sub+") - Status: "+now.status);
+      lines.push("The following Akashvani live stream is currently offline / not playing:","","1. "+now.name+" ("+now.sub+") - Status: "+now.status);
+    }else{
+      lines.push("Kindly check and update offline Akashvani live audio streams on the public directory.");
     }
-    lines.push("","Kindly update these stream URLs on your public live radio directory.","Regards,","Akashvani Listener");
+    lines.push("","Kindly restore or update these stream endpoints on your live directory.","Regards,","Akashvani Listener");
     return lines.join("\n");
   }
-  function updateMailto(){
+  function updateReportLinks(){
+    var picked=getSelectedStations(),now=getNow();
+    var cnt=picked.length||(now.name?1:0);
+    selCountEl.textContent="Selected: "+picked.length+(picked.length===0&&now.name?" (defaults to tuned station)":"");
     var txt=buildReportText();
-    var dom=["newsonair","com"].join(String.fromCharCode(46));
-    mailEl.href="mailto:techsupport@prasarbharati.gov.in,feedback@"+dom+String.fromCharCode(63)+"subject="+encodeURIComponent("Akashvani Live Stream Outage Report ("+offlineLog.length+" Retired URLs)")+"&body="+encodeURIComponent(txt);
+    var subj=picked.length===1?("Akashvani Stream Outage: "+picked[0].name):("Akashvani Live Stream Outage Report ("+cnt+" Station"+(cnt===1?"":"s")+")");
+    mailEl.href="mailto:digital@prasarbharati.gov.in,nsdnewswebsite@gmail.com"+String.fromCharCode(63)+"subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(txt);
   }
-  function renderFilteredList(){
+  function getFilteredIndices(){
+    var stFilter=(stateEl.value||"").toLowerCase().trim();
     var q=(searchEl.value||"").toLowerCase().trim();
-    var html="",shown=0;
+    var idxs=[];
     for(var i=0;i<allStations.length;i++){
       var s=allStations[i],u=(s.stream_url||s.url||"").trim();
+      var stName=(s.state||"").trim();
+      if(stFilter&&stName.toLowerCase()!==stFilter)continue;
       var retired=!u||/bitgravity/i.test(u);
       var tag=retired?"PB 404 RETIRED":"ACTIVE URL";
-      var hay=(s.name+" "+(s.state||"")+" "+tag).toLowerCase();
+      var hay=(s.name+" "+stName+" "+tag).toLowerCase();
       if(q&&hay.indexOf(q)===-1)continue;
-      shown++;
-      html+="<div class='ag-h-row'><span>"+s.name+" <small style='color:#94a3b8'>("+(s.state||"")+")</small></span><span class='ag-h-pill "+(retired?"ag-bad":"ag-ok")+"'>"+tag+"</span></div>";
+      idxs.push(i);
+    }
+    return idxs;
+  }
+  function renderFilteredList(){
+    var idxs=getFilteredIndices(),html="";
+    for(var k=0;k<idxs.length;k++){
+      var i=idxs[k],s=allStations[i],u=(s.stream_url||s.url||"").trim();
+      var retired=!u||/bitgravity/i.test(u);
+      var tag=retired?"PB 404 RETIRED":"ACTIVE URL";
+      var chk=selectedMap[i]?" checked":"";
+      html+="<div class='ag-h-row'><label style='display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;min-width:0'><input type='checkbox' data-idx='"+i+"'"+chk+" style='accent-color:#22c55e;width:14px;height:14px'><span>"+s.name+" <small style='color:#94a3b8'>("+(s.state||"")+")</small></span></label><span class='ag-h-pill "+(retired?"ag-bad":"ag-ok")+"'>"+tag+"</span></div>";
     }
     listEl.innerHTML=html||"<div style='color:#94a3b8;padding:8px 0'>No matching stations found.</div>";
+    updateReportLinks();
+  }
+  function populateStates(list){
+    var seen={},states=[];
+    for(var i=0;i<list.length;i++){
+      var st=(list[i].state||"").trim();
+      if(st&&!seen[st]){seen[st]=1;states.push(st);}
+    }
+    states.sort();
+    var opts="<option value=''>All States / UTs ("+states.length+")</option>";
+    for(var j=0;j<states.length;j++){opts+="<option value='"+states[j].replace(/'/g,"&#39;")+"'>"+states[j]+"</option>";}
+    stateEl.innerHTML=opts;
   }
   function runAudit(list){
-    offlineLog=[];var legacyCount=0,activeCount=0;
+    var legacyCount=0,activeCount=0,now=getNow(),tunedIdx=-1;
+    selectedMap={};
     for(var i=0;i<list.length;i++){
       var s=list[i],u=(s.stream_url||s.url||"").trim();
-      if(!u||/bitgravity/i.test(u)){legacyCount++;offlineLog.push(s);}else{activeCount++;}
+      if(!u||/bitgravity/i.test(u)){legacyCount++;}else{activeCount++;}
+      if(now.name&&s.name&&now.name.toLowerCase().indexOf(s.name.toLowerCase())>-1){tunedIdx=i;}
     }
-    var now=getNow();
-    sumEl.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>Directory Audit ("+list.length+" Stations)</b>"+(now.name?"<span class='ag-h-pill ag-warn'>Tuned: "+now.status+"</span>":"")+"</div><div style='display:flex;gap:8px;flex-wrap:wrap'><span class='ag-h-pill ag-ok'>Active URLs: "+activeCount+"</span><span class='ag-h-pill ag-bad'>Retired PB Links: "+legacyCount+"</span></div>";
+    if(tunedIdx>-1)selectedMap[tunedIdx]=true;
+    var tunedBox=tunedIdx>-1?("<div style='margin-top:8px;padding-top:8px;border-top:1px solid #334155;display:flex;justify-content:space-between;align-items:center;gap:8px'><span style='font-size:12px'>Map / Tuned: <b>"+list[tunedIdx].name+"</b></span><span class='ag-h-pill ag-warn'>"+now.status+"</span></div>"):"";
+    sumEl.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>Directory Audit ("+list.length+" Stations)</b>"+(now.name?"<span class='ag-h-pill ag-warn'>Tuned: "+now.status+"</span>":"")+"</div><div style='display:flex;gap:8px;flex-wrap:wrap'><span class='ag-h-pill ag-ok'>Active URLs: "+activeCount+"</span><span class='ag-h-pill ag-bad'>Retired PB Links: "+legacyCount+"</span></div>"+tunedBox;
     renderFilteredList();
-    updateMailto();
   }
   function loadAndScan(force){
     if(allStations.length&&!force){runAudit(allStations);return;}
     listEl.innerHTML="<div style='color:#38bdf8;padding:8px 0'>Scanning stations directory...</div>";
-    fetch("stations.json?t="+Date.now()).then(function(r){return r.json();}).then(function(d){allStations=d;runAudit(d);}).catch(function(){listEl.innerHTML="<div style='color:#fca5a5'>Could not load stations.json.</div>";});
+    fetch("stations.json?t="+Date.now()).then(function(r){return r.json();}).then(function(d){allStations=d;populateStates(d);runAudit(d);}).catch(function(){listEl.innerHTML="<div style='color:#fca5a5'>Could not load stations.json.</div>";});
   }
-
-
-      setInterval(function(){
+  setInterval(function(){
     var hb=document.getElementById("hlthBtn");
     if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();modal.className="open";loadAndScan(false);},true);}
     var bc=document.querySelector(".brand-card"),lb=document.querySelector(".logo-box");
@@ -1623,26 +1664,42 @@ var EXTRA_FREQS = {
       var txtBox=document.createElement("div");
       while(bc.firstChild){txtBox.appendChild(bc.firstChild);}
       bc.style.display="flex";bc.style.alignItems="center";bc.style.gap="10px";
-
-            bc.appendChild(lb);bc.appendChild(txtBox);
+      bc.appendChild(lb);bc.appendChild(txtBox);
     }
     var sp=bc?bc.querySelectorAll("span"):[];
     for(var s=0;s<sp.length;s++){if(/VU3TQT/i.test(sp[s].textContent)){sp[s].style.cssText="font-family:monospace;font-size:11px;font-weight:800;color:#39ff14;background:rgba(57,255,20,0.14);border:1px solid rgba(57,255,20,0.55);border-radius:4px;padding:1px 6px;margin-left:6px;text-shadow:0 0 8px #39ff14;box-shadow:0 0 10px rgba(57,255,20,0.35);";}}
   },500);
-
-
-
-
+  listEl.onchange=function(e){
+    var cb=e.target;
+    if(cb&&cb.dataset&&cb.dataset.idx!==undefined){
+      if(cb.checked)selectedMap[cb.dataset.idx]=true; else delete selectedMap[cb.dataset.idx];
+      updateReportLinks();
+    }
+  };
+  selShownBtn.onclick=function(){
+    var idxs=getFilteredIndices();
+    for(var k=0;k<idxs.length;k++)selectedMap[idxs[k]]=true;
+    renderFilteredList();
+  };
+  selClearBtn.onclick=function(){selectedMap={};renderFilteredList();};
+  stateEl.onchange=renderFilteredList;
   searchEl.oninput=renderFilteredList;
-  scanBtn.onclick=function(){loadAndScan(true);};
   copyBtn.onclick=function(){
     var txt=buildReportText();
     if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){copyBtn.textContent="✓ Copied!";setTimeout(function(){copyBtn.textContent="📋 Copy Report";},2000);});}
+  };
+  portalBtn.onclick=function(){
+    var txt=buildReportText();
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});
+    var u=["https:/","newsonair.gov.in","feedback",""].join("/");
+    window.open(u,"_blank","noopener");
   };
   closeBtn.onclick=function(){modal.className="";};
   modal.onclick=function(e){if(e.target===modal)modal.className="";};
 })();
 </script>
+<!-- === END STREAM HEALTH & PB REPORT SCRIPT === -->
+
 
 
 
