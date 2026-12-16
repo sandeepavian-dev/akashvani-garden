@@ -1811,25 +1811,48 @@ var EXTRA_FREQS = {
     var out=new Int16Array(f32.length);
     for(var i=0;i<f32.length;i++){var s=Math.max(-1,Math.min(1,f32[i]));out[i]=s<0?s*0x8000:s*0x7FFF;}
     return out;
+
   }
-  function ensureTap(){
+
+
+    function ensureTap(){
     var ctx=window._agAcx,node=window._agPreGain;
-    if(!ctx){
-      var Ctx=window.AudioContext||window.webkitAudioContext;
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!ctx&&Ctx){try{ctx=new Ctx();window._agAcx=ctx;}catch(e){}}
+    if(!ctx)return null;
+    if(ctx.state==="suspended")ctx.resume();
+    if(!node){
       var a=document.querySelector("audio");
-      if(Ctx&&a){
+      var isSaf=/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      if(a&&!isSaf){
         try{
           a.crossOrigin="anonymous";
-          ctx=new Ctx();
           var src=ctx.createMediaElementSource(a);
-          node=ctx.createGain();
-          src.connect(node);node.connect(ctx.destination);
-          window._agAcx=ctx;window._agPreGain=node;
+          node=ctx.createGain();src.connect(node);node.connect(ctx.destination);
+          window._agPreGain=node;
+        }catch(e){}
+      }
+      if(!node&&a&&a.currentSrc){
+        try{
+          if(!window._agSafTap){
+            var tapA=document.createElement("audio");
+            tapA.crossOrigin="anonymous";tapA.volume=0.0001;tapA.setAttribute("playsinline","");
+            window._agSafTap=tapA;
+            var sSrc=ctx.createMediaElementSource(tapA);
+            var sGain=ctx.createGain();sGain.gain.value=1.0;
+            sSrc.connect(sGain);
+            window._agSafNode=sGain;
+          }
+          var dot=String.fromCharCode(46);
+          var bHost=["akashvani-bridge","sandeep-avian","workers","dev"].join(dot);
+          var rawU=a.currentSrc;
+          window._agSafTap.src="https://"+bHost+"/?u="+encodeURIComponent(rawU);
+          window._agSafTap.play().catch(function(){});
+          node=window._agSafNode;
         }catch(e){}
       }
     }
-    if(!ctx||!node)return null;
-    if(ctx.state==="suspended")ctx.resume();
+    if(!node)return null;
     if(!procNode){
       procNode=ctx.createScriptProcessor(4096,2,2);
       procNode.onaudioprocess=function(e){
@@ -1844,6 +1867,8 @@ var EXTRA_FREQS = {
     }
     return ctx;
   }
+
+
   recBtn.onclick=function(){
     if(recState==="idle"){
       if(typeof playing!=="undefined"&&!playing){alert("Please play a station first before recording.");return;}
