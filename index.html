@@ -1757,6 +1757,85 @@ var EXTRA_FREQS = {
 
 
 
-
+<!-- === END STREAM HEALTH & PB REPORT SCRIPT === -->
+<!-- === TAPE RECORDER ENGINE === -->
+<script>
+(function(){
+  var recBtn=document.getElementById("recBtn"),timerEl=document.getElementById("recTimer"),saveBtn=document.getElementById("recSaveBtn");
+  if(!recBtn||!timerEl||!saveBtn)return;
+  var recorder=null,chunks=[],recState="idle",elapsedSec=0,tickId=null;
+  function fmt(s){var m=Math.floor(s/60),r=s%60;return("0"+m).slice(-2)+":"+("0"+r).slice(-2);}
+  function startTick(){
+    clearInterval(tickId);
+    tickId=setInterval(function(){if(recState==="recording"){elapsedSec++;timerEl.textContent=fmt(elapsedSec);}},1000);
+  }
+  function updateBtns(){
+    if(recState==="idle"){
+      recBtn.textContent="● REC";recBtn.style.background="#7f1d1d";recBtn.style.color="#fecaca";recBtn.style.borderColor="#ef4444";
+      timerEl.style.color="#94a3b8";saveBtn.style.display="none";
+    }else if(recState==="recording"){
+      recBtn.textContent="❚❚ PAUSE";recBtn.style.background="#991b1b";recBtn.style.color="#ffffff";recBtn.style.borderColor="#f87171";
+      timerEl.style.color="#f87171";saveBtn.style.display="inline-block";
+    }else if(recState==="paused"){
+      recBtn.textContent="● RESUME";recBtn.style.background="#78350f";recBtn.style.color="#fde68a";recBtn.style.borderColor="#f59e0b";
+      timerEl.style.color="#fbbf24";saveBtn.style.display="inline-block";
+    }
+  }
+  function getAudioStream(){
+    try{
+      if(typeof acx!=="undefined"&&acx&&typeof preGain!=="undefined"&&preGain){
+        if(acx.state==="suspended")acx.resume();
+        if(!window._agRecDest){window._agRecDest=acx.createMediaStreamDestination();preGain.connect(window._agRecDest);}
+        return window._agRecDest.stream;
+      }
+    }catch(e){}
+    var a=document.querySelector("audio");
+    if(a){
+      if(a.captureStream)return a.captureStream();
+      if(a.mozCaptureStream)return a.mozCaptureStream();
+    }
+    return null;
+  }
+  recBtn.onclick=function(){
+    if(recState==="idle"){
+      if(typeof playing!=="undefined"&&!playing){alert("Please play a station first before recording.");return;}
+      var st=getAudioStream();
+      if(!st||typeof MediaRecorder==="undefined"){alert("Live stream recording is not supported in this browser mode.");return;}
+      chunks=[];elapsedSec=0;timerEl.textContent="00:00";
+      var mime="";
+      var types=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];
+      for(var i=0;i<types.length;i++){if(MediaRecorder.isTypeSupported(types[i])){mime=types[i];break;}}
+      try{recorder=mime?new MediaRecorder(st,{mimeType:mime}):new MediaRecorder(st);}catch(e){recorder=new MediaRecorder(st);}
+      recorder.ondataavailable=function(e){if(e.data&&e.data.size>0)chunks.push(e.data);};
+      recorder.onstop=function(){
+        var bType=(recorder&&recorder.mimeType)||"audio/webm";
+        var ext=/mp4|m4a/i.test(bType)?"m4a":(/ogg/i.test(bType)?"ogg":"webm");
+        var blob=new Blob(chunks,{type:bType});
+        var url=URL.createObjectURL(blob);
+        var stEl=document.getElementById("stName");
+        var sName=(stEl?stEl.textContent:"Akashvani").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"").slice(0,28)||"Akashvani";
+        var d=new Date(),stamp=d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"_"+("0"+d.getHours()).slice(-2)+("0"+d.getMinutes()).slice(-2);
+        var a=document.createElement("a");a.href=url;a.download=sName+"_"+stamp+"."+ext;
+        document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(url);},5000);
+      };
+      recorder.start(500);
+      recState="recording";updateBtns();startTick();
+    }else if(recState==="recording"){
+      if(recorder&&recorder.state==="recording"&&recorder.pause)recorder.pause();
+      recState="paused";updateBtns();
+    }else if(recState==="paused"){
+      if(recorder&&recorder.state==="paused"&&recorder.resume)recorder.resume();
+      recState="recording";updateBtns();
+    }
+  };
+  saveBtn.onclick=function(){
+    clearInterval(tickId);
+    if(recorder&&recorder.state!=="inactive")recorder.stop();
+    recState="idle";elapsedSec=0;timerEl.textContent="00:00";updateBtns();
+  };
+})();
+</script>
+<!-- === END TAPE RECORDER ENGINE === -->
 </body>
 </html>
