@@ -1765,8 +1765,11 @@ var EXTRA_FREQS = {
 
 
 <!-- === TAPE RECORDER ENGINE === -->
-<script src="https://jsdelivr.net"></script>
 <script>
+(function(){if(!window.lamejs){var s=document.createElement("script");s.src=["https:/","cdn.jsdelivr.net","npm","lamejs@1.2.1","lame.min.js"].join("/");document.head.appendChild(s);}})();
+
+
+
 (function(){
   var dock=document.getElementById("recDock");
   if(!dock){
