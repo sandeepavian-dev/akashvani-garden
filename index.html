@@ -1761,11 +1761,18 @@ var EXTRA_FREQS = {
 
 
 <!-- === END STREAM HEALTH & PB REPORT SCRIPT === -->
+
+
 <!-- === TAPE RECORDER ENGINE === -->
 <script>
 (function(){
+  var pb=document.getElementById("playBtn"),dock=document.getElementById("recDock");
+  if(pb&&dock&&dock.previousElementSibling!==pb&&pb.parentNode){pb.parentNode.insertBefore(dock,pb.nextSibling);}
   var recBtn=document.getElementById("recBtn"),timerEl=document.getElementById("recTimer"),saveBtn=document.getElementById("recSaveBtn");
   if(!recBtn||!timerEl||!saveBtn)return;
+
+
+
   var recorder=null,chunks=[],recState="idle",elapsedSec=0,tickId=null;
   function fmt(s){var m=Math.floor(s/60),r=s%60;return("0"+m).slice(-2)+":"+("0"+r).slice(-2);}
   function startTick(){
