@@ -1058,10 +1058,13 @@ var EXTRA_FREQS = {
         var f = acx.createBiquadFilter(); f.type = i === 0 ? "lowshelf" : (i === 4 ? "highshelf" : "peaking");
         f.frequency.value = getAt(freqs, i); f.Q.value = 1.1; f.gain.value = getAt(eqGains, i);
         prev.connect(f); prev = f; eqFilters.push(f);
+
       }
-      compNode = acx.createDynamicsCompressor(); compNode.threshold.value = -24; compNode.ratio.value = 1;
+           compNode = acx.createDynamicsCompressor(); compNode.threshold.value = -24; compNode.ratio.value = 1;
       preGain = acx.createGain(); prev.connect(compNode); compNode.connect(preGain); preGain.connect(acx.destination);
+      window._agAcx = acx; window._agPreGain = preGain;
     } catch (e) { acx = null; }
+
   }
 
 
