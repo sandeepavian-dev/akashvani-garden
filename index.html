@@ -1766,10 +1766,16 @@ var EXTRA_FREQS = {
 <!-- === TAPE RECORDER ENGINE === -->
 <script>
 (function(){
-  var pb=document.getElementById("playBtn"),dock=document.getElementById("recDock");
-  if(pb&&dock&&dock.previousElementSibling!==pb&&pb.parentNode){pb.parentNode.insertBefore(dock,pb.nextSibling);}
-  var recBtn=document.getElementById("recBtn"),timerEl=document.getElementById("recTimer"),saveBtn=document.getElementById("recSaveBtn");
-  if(!recBtn||!timerEl||!saveBtn)return;
+  var recBtn=document.getElementById("recBtn"),timerEl=document.getElementById("recTimer"),saveBtn=document.getElementById("recSaveBtn"),dock=document.getElementById("recDock");
+  if(!recBtn||!timerEl||!saveBtn||!dock)return;
+  setInterval(function(){
+    var pb=document.getElementById("playBtn");
+    if(pb&&pb.parentNode&&dock.previousElementSibling!==pb){
+      pb.parentNode.style.display="flex";pb.parentNode.style.alignItems="center";pb.parentNode.style.gap="8px";
+      pb.parentNode.insertBefore(dock,pb.nextSibling);
+    }
+  },500);
+
 
 
 
