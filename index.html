@@ -1876,10 +1876,14 @@ var EXTRA_FREQS = {
   saveBtn.onclick=function(){
     clearInterval(tickId);
     recState="idle";
-    if(mp3Encoder){
+
+        if(mp3Encoder){
       var endBuf=mp3Encoder.flush();
       if(endBuf&&endBuf.length>0)mp3Data.push(endBuf);
+      if(!mp3Data.length){mp3Encoder=null;elapsedSec=0;timerEl.textContent="00:00";updateBtns();alert("No audio captured—toggle ALC ON before pressing REC on mobile.");return;}
       var blob=new Blob(mp3Data,{type:"audio/mp3"});
+
+
       var url=URL.createObjectURL(blob);
       var stEl=document.getElementById("stName");
       var sName=(stEl?stEl.textContent:"Akashvani").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"").slice(0,28)||"Akashvani";
