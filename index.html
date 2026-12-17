@@ -1817,39 +1817,38 @@ var EXTRA_FREQS = {
   }
 
 
-    function ensureTap(){
+      function ensureTap(){
     var ctx=window._agAcx,node=window._agPreGain;
     var Ctx=window.AudioContext||window.webkitAudioContext;
     if(!ctx&&Ctx){try{ctx=new Ctx();window._agAcx=ctx;}catch(e){}}
     if(!ctx)return null;
     if(ctx.state==="suspended")ctx.resume();
     if(!node){
-      var a=document.querySelector("audio");
-      var isSaf=/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-      if(a&&!isSaf){
-        try{
-          a.crossOrigin="anonymous";
-          var src=ctx.createMediaElementSource(a);
-          node=ctx.createGain();src.connect(node);node.connect(ctx.destination);
-          window._agPreGain=node;
-        }catch(e){}
-      }
-      if(!node&&a&&a.currentSrc){
+      var stObj=window._agCurrent,a=document.querySelector("audio");
+      var rawU=(stObj&&stObj.url)||(a&&a.currentSrc&&!/^blob:/i.test(a.currentSrc)?a.currentSrc:"");
+      if(rawU){
         try{
           if(!window._agSafTap){
             var tapA=document.createElement("audio");
-            tapA.crossOrigin="anonymous";tapA.volume=0.0001;tapA.setAttribute("playsinline","");
+            tapA.crossOrigin="anonymous";tapA.setAttribute("playsinline","");
             window._agSafTap=tapA;
             var sSrc=ctx.createMediaElementSource(tapA);
-            var sGain=ctx.createGain();sGain.gain.value=1.0;
-            sSrc.connect(sGain);
-            window._agSafNode=sGain;
+            var sGain=ctx.createGain();sGain.gain.value=0.001;
+            sSrc.connect(sGain);sGain.connect(ctx.destination);
+            window._agSafNode=sSrc;
           }
           var dot=String.fromCharCode(46);
           var bHost=["akashvani-bridge","sandeep-avian","workers","dev"].join(dot);
-          var rawU=a.currentSrc;
-          window._agSafTap.src="https://"+bHost+"/?u="+encodeURIComponent(rawU);
-          window._agSafTap.play().catch(function(){});
+          var proxU="https://"+bHost+"/?u="+encodeURIComponent(rawU);
+          if(window._agSafHls){try{window._agSafHls.destroy();}catch(e){}window._agSafHls=null;}
+          if(window.Hls&&window.Hls.isSupported()&&/\.m3u8/i.test(rawU)){
+            window._agSafHls=new window.Hls({enableWorker:true});
+            window._agSafHls.loadSource(proxU);window._agSafHls.attachMedia(window._agSafTap);
+            window._agSafHls.on(window.Hls.Events.MANIFEST_PARSED,function(){window._agSafTap.play().catch(function(){});});
+          }else{
+            window._agSafTap.src=proxU;
+            window._agSafTap.play().catch(function(){});
+          }
           node=window._agSafNode;
         }catch(e){}
       }
@@ -1869,6 +1868,8 @@ var EXTRA_FREQS = {
     }
     return ctx;
   }
+
+
 
 
   recBtn.onclick=function(){
