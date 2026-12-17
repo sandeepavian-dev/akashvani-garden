@@ -1854,13 +1854,16 @@ var EXTRA_FREQS = {
 
 
 
-
-  recBtn.onclick=function(){
+    recBtn.onclick=function(){
     if(recState==="idle"){
       if(typeof playing!=="undefined"&&!playing){alert("Please play a station first before recording.");return;}
+      if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){alert("Direct MP3 recording requires Chrome, Edge, or Brave (Safari blocks live HLS audio capture).");return;}
       if(!window.lamejs){alert("MP3 encoder is still loading—please try again in 2 seconds.");return;}
       var ctx=ensureTap();
-      if(!ctx){alert("Unable to tap audio in this browser mode.");return;}
+      if(!ctx){alert("Tap any EQ slider once before recording so the audio processor is active.");return;}
+
+
+
       mp3Encoder=new window.lamejs.Mp3Encoder(2,ctx.sampleRate||44100,128);
       mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";
       recState="recording";updateBtns();startTick();
