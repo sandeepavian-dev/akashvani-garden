@@ -1836,19 +1836,26 @@ var EXTRA_FREQS = {
         }catch(e){}
       }
     }
+
+
     if(!node)return null;
     if(!procNode){
+      var muteGain=ctx.createGain();muteGain.gain.value=0;
       procNode=ctx.createScriptProcessor(4096,2,2);
       procNode.onaudioprocess=function(e){
         if(recState!=="recording"||!mp3Encoder)return;
-        var l=f32ToI16(e.inputBuffer.getChannelData(0));
-        var r=e.inputBuffer.numberOfChannels>1?f32ToI16(e.inputBuffer.getChannelData(1)):l;
+        var c0=e.inputBuffer.getChannelData(0);
+        var c1=e.inputBuffer.numberOfChannels>1?e.inputBuffer.getChannelData(1):c0;
+        var l=f32ToI16(c0),r=f32ToI16(c1);
         var buf=mp3Encoder.encodeBuffer(l,r);
         if(buf&&buf.length>0)mp3Data.push(buf);
       };
       node.connect(procNode);
-      procNode.connect(ctx.destination);
+      procNode.connect(muteGain);
+      muteGain.connect(ctx.destination);
     }
+
+
     return ctx;
   }
   recBtn.onclick=function(){
