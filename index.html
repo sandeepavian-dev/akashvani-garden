@@ -1892,9 +1892,12 @@ var EXTRA_FREQS = {
       var endBuf=mp3Encoder.flush();
       if(endBuf&&endBuf.length>0)mp3Data.push(endBuf);
 
-                 var totalBytes=0;for(var k=0;k<mp3Data.length;k++)totalBytes+=mp3Data[k].length;
+
+
+                       var totalBytes=0;for(var k=0;k<mp3Data.length;k++)totalBytes+=mp3Data[k].length;
       if(totalBytes<512){mp3Encoder=null;mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";updateBtns();flashMsg("SILENT STREAM");return;}
-      var blob=new Blob(mp3Data,{type:"audio/mp3"});
+      var id3Tag=new Uint8Array([73,68,51,3,0,0,0,0,0,20,84,73,84,50,0,0,0,10,0,0,0,65,107,97,115,104,118,97,110,105]);
+      var blob=new Blob([id3Tag].concat(mp3Data),{type:"audio/mpeg"});
 
 
 
