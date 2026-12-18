@@ -1768,16 +1768,18 @@ var EXTRA_FREQS = {
 
 <!-- === TAPE RECORDER ENGINE === -->
 <script>
-(function(){if(!window.lamejs){var s=document.createElement("script");s.src=["https:/","cdn.jsdelivr.net","npm","lamejs@1.2.1","lame.min.js"].join("/");document.head.appendChild(s);}})();
-
-
-
 (function(){
+  if(!window.lamejs){var s=document.createElement("script");s.src=["https:/","cdn.jsdelivr.net","npm","lamejs@1.2.1","lame.min.js"].join("/");document.head.appendChild(s);}
   var dock=document.getElementById("recDock");
   if(!dock){
     dock=document.createElement("div");dock.id="recDock";
-    dock.style.cssText="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;background:#0b0f17;border:1px solid #2b3545;border-radius:999px;padding:3px 8px;z-index:999;";
     dock.innerHTML='<button type="button" id="recBtn" title="Record / Pause MP3" style="background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;letter-spacing:0.4px;">● REC</button><span id="recTimer" style="font-family:monospace;font-size:12px;font-weight:800;color:#94a3b8;min-width:42px;text-align:center;">00:00</span><button type="button" id="recSaveBtn" title="Stop & Save MP3" style="display:none;background:#14532d;color:#bbf7d0;border:1px solid #22c55e;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;">■ SAVE</button>';
+  }
+  var previewBtn=document.getElementById("recPlayBtn");
+  if(!previewBtn){
+    previewBtn=document.createElement("button");previewBtn.type="button";previewBtn.id="recPlayBtn";previewBtn.textContent="▶ PLAY REC";
+    previewBtn.style.cssText="display:none;background:#1e3a8a;color:#bfdbfe;border:1px solid #3b82f6;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;";
+    dock.appendChild(previewBtn);
   }
   var recBtn=dock.querySelector("#recBtn"),timerEl=dock.querySelector("#recTimer"),saveBtn=dock.querySelector("#recSaveBtn");
   function placeDock(){
@@ -1788,11 +1790,14 @@ var EXTRA_FREQS = {
       dock.style.cssText="display:inline-flex !important;visibility:visible !important;opacity:1 !important;align-items:center;gap:6px;flex-shrink:0;background:#0b0f17;border:1px solid #ef4444;border-radius:999px;padding:3px 9px;margin-left:6px;z-index:9999;";
     }
   }
-  placeDock();
-  setInterval(placeDock,500);
+  placeDock();setInterval(placeDock,500);
 
-  var recState="idle",elapsedSec=0,tickId=null,mp3Encoder=null,mp3Data=[],procNode=null;
+  var recState="idle",elapsedSec=0,tickId=null,mp3Encoder=null,mp3Data=[],procNode=null,lastUrl="",previewAudio=new Audio();
   function fmt(s){var m=Math.floor(s/60),r=s%60;return("0"+m).slice(-2)+":"+("0"+r).slice(-2);}
+  function flashMsg(msg){
+    var orig=recBtn.textContent;recBtn.textContent=msg;
+    setTimeout(function(){if(recState==="idle")updateBtns();else recBtn.textContent=orig;},2200);
+  }
   function startTick(){
     clearInterval(tickId);
     tickId=setInterval(function(){if(recState==="recording"){elapsedSec++;timerEl.textContent=fmt(elapsedSec);}},1000);
@@ -1813,11 +1818,8 @@ var EXTRA_FREQS = {
     var out=new Int16Array(f32.length);
     for(var i=0;i<f32.length;i++){var s=Math.max(-1,Math.min(1,f32[i]));out[i]=s<0?s*0x8000:s*0x7FFF;}
     return out;
-
   }
-
-
-        function ensureTap(){
+  function ensureTap(){
     if(typeof initDSP==="function"){try{initDSP();}catch(e){}}
     var ctx=window._agAcx,node=window._agPreGain;
     var Ctx=window.AudioContext||window.webkitAudioContext;
@@ -1828,10 +1830,8 @@ var EXTRA_FREQS = {
       var a=document.querySelector("audio");
       if(a){
         try{
-          a.crossOrigin="anonymous";
           var src=ctx.createMediaElementSource(a);
-          node=ctx.createGain();
-          src.connect(node);node.connect(ctx.destination);
+          node=ctx.createGain();src.connect(node);node.connect(ctx.destination);
           window._agPreGain=node;
         }catch(e){}
       }
@@ -1851,19 +1851,13 @@ var EXTRA_FREQS = {
     }
     return ctx;
   }
-
-
-
-    recBtn.onclick=function(){
+  recBtn.onclick=function(){
     if(recState==="idle"){
-      if(typeof playing!=="undefined"&&!playing){alert("Please play a station first before recording.");return;}
-      if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){alert("Direct MP3 recording requires Chrome, Edge, or Brave (Safari blocks live HLS audio capture).");return;}
-      if(!window.lamejs){alert("MP3 encoder is still loading—please try again in 2 seconds.");return;}
+      if(typeof playing!=="undefined"&&!playing){flashMsg("PLAY FIRST");return;}
+      if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){flashMsg("USE CHROME");return;}
+      if(!window.lamejs){flashMsg("LOADING...");return;}
       var ctx=ensureTap();
-      if(!ctx){alert("Tap any EQ slider once before recording so the audio processor is active.");return;}
-
-
-
+      if(!ctx){flashMsg("NO AUDIO TAP");return;}
       mp3Encoder=new window.lamejs.Mp3Encoder(2,ctx.sampleRate||44100,128);
       mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";
       recState="recording";updateBtns();startTick();
@@ -1874,26 +1868,31 @@ var EXTRA_FREQS = {
     }
   };
   saveBtn.onclick=function(){
-    clearInterval(tickId);
-    recState="idle";
-
-        if(mp3Encoder){
+    clearInterval(tickId);recState="idle";
+    if(mp3Encoder){
       var endBuf=mp3Encoder.flush();
       if(endBuf&&endBuf.length>0)mp3Data.push(endBuf);
-      if(!mp3Data.length){mp3Encoder=null;elapsedSec=0;timerEl.textContent="00:00";updateBtns();alert("No audio captured—toggle ALC ON before pressing REC on mobile.");return;}
+      var totalBytes=0;for(var k=0;k<mp3Data.length;k++)totalBytes+=mp3Data[k].length;
+      if(totalBytes<512){mp3Encoder=null;mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";updateBtns();flashMsg("SILENT STREAM");return;}
       var blob=new Blob(mp3Data,{type:"audio/mp3"});
-
-
-      var url=URL.createObjectURL(blob);
+      if(lastUrl)URL.revokeObjectURL(lastUrl);
+      lastUrl=URL.createObjectURL(blob);
+      previewBtn.style.display="inline-block";
       var stEl=document.getElementById("stName");
       var sName=(stEl?stEl.textContent:"Akashvani").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"").slice(0,28)||"Akashvani";
       var d=new Date(),stamp=d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"_"+("0"+d.getHours()).slice(-2)+("0"+d.getMinutes()).slice(-2);
-      var a=document.createElement("a");a.href=url;a.download=sName+"_"+stamp+".mp3";
+      var a=document.createElement("a");a.href=lastUrl;a.download=sName+"_"+stamp+".mp3";
       document.body.appendChild(a);a.click();document.body.removeChild(a);
-      setTimeout(function(){URL.revokeObjectURL(url);},5000);
       mp3Encoder=null;mp3Data=[];
     }
     elapsedSec=0;timerEl.textContent="00:00";updateBtns();
+  };
+  previewBtn.onclick=function(){
+    if(!lastUrl)return;
+    if(!previewAudio.paused){previewAudio.pause();previewBtn.textContent="▶ PLAY REC";return;}
+    previewAudio.src=lastUrl;previewAudio.play().catch(function(){});
+    previewBtn.textContent="■ STOP REC";
+    previewAudio.onended=function(){previewBtn.textContent="▶ PLAY REC";};
   };
 })();
 </script>
