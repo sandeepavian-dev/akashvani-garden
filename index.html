@@ -1866,15 +1866,16 @@ var EXTRA_FREQS = {
 
 
             if(!window.lamejs){flashMsg("LOADING...");return;}
-      if(typeof initDSP==="function"){try{initDSP();}catch(e){}}
-      setTimeout(function(){
-        var ctx=ensureTap();
-        if(!ctx){flashMsg("TAP ALC FIRST");return;}
-        mp3Encoder=new window.lamejs.Mp3Encoder(2,ctx.sampleRate||44100,128);
-        mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";
-        recState="recording";updateBtns();startTick();
-      },120);
-      return;
+      var ctx=ensureTap();
+      if(!ctx){
+        var ab=document.getElementById("alcBtn");
+        if(ab){ab.click();ab.click();}
+        ctx=ensureTap();
+      }
+      if(!ctx){flashMsg("NO AUDIO TAP");return;}
+      mp3Encoder=new window.lamejs.Mp3Encoder(2,ctx.sampleRate||44100,128);
+      mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";
+      recState="recording";updateBtns();startTick();
 
 
 
