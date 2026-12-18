@@ -1826,7 +1826,8 @@ var EXTRA_FREQS = {
     if(!ctx&&Ctx){try{ctx=new Ctx();window._agAcx=ctx;}catch(e){}}
     if(!ctx)return null;
     if(ctx.state==="suspended")ctx.resume();
-    if(!node){
+
+        if(!node){
       var a=document.querySelector("audio");
       if(a){
         try{
