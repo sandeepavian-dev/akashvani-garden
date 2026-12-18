@@ -1862,12 +1862,23 @@ var EXTRA_FREQS = {
     if(recState==="idle"){
       if(typeof playing!=="undefined"&&!playing){flashMsg("PLAY FIRST");return;}
       if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){flashMsg("USE CHROME");return;}
-      if(!window.lamejs){flashMsg("LOADING...");return;}
-      var ctx=ensureTap();
-      if(!ctx){flashMsg("NO AUDIO TAP");return;}
-      mp3Encoder=new window.lamejs.Mp3Encoder(2,ctx.sampleRate||44100,128);
-      mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";
-      recState="recording";updateBtns();startTick();
+
+
+
+            if(!window.lamejs){flashMsg("LOADING...");return;}
+      if(typeof initDSP==="function"){try{initDSP();}catch(e){}}
+      setTimeout(function(){
+        var ctx=ensureTap();
+        if(!ctx){flashMsg("TAP ALC FIRST");return;}
+        mp3Encoder=new window.lamejs.Mp3Encoder(2,ctx.sampleRate||44100,128);
+        mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";
+        recState="recording";updateBtns();startTick();
+      },120);
+      return;
+
+
+
+
     }else if(recState==="recording"){
       recState="paused";updateBtns();
     }else if(recState==="paused"){
