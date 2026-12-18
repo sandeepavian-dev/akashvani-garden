@@ -1894,17 +1894,22 @@ var EXTRA_FREQS = {
       var d=new Date(),stamp=d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"_"+("0"+d.getHours()).slice(-2)+("0"+d.getMinutes()).slice(-2);
 
 
+
             var fName=sName+"_"+stamp+".mp3";
-      if(/Android|iPhone|iPad/i.test(navigator.userAgent)){
-        var rd=new FileReader();
-        rd.onloadend=function(){var a=document.createElement("a");a.href=rd.result;a.download=fName;document.body.appendChild(a);a.click();document.body.removeChild(a);};
-        rd.readAsDataURL(blob);
-      }else{
-        var a=document.createElement("a");a.href=lastUrl;a.download=fName;
-        document.body.appendChild(a);a.click();document.body.removeChild(a);
+      var a=document.createElement("a");a.href=lastUrl;a.download=fName;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      if(navigator.share&&typeof File!=="undefined"){
+        try{
+          var fObj=new File([blob],fName,{type:"audio/mpeg"});
+          if(!navigator.canShare||navigator.canShare({files:[fObj]})){
+            navigator.share({files:[fObj],title:fName}).catch(function(){});
+          }
+        }catch(e){}
       }
       mp3Encoder=null;mp3Data=[];
 
+
+     
 
     }
     elapsedSec=0;timerEl.textContent="00:00";updateBtns();
