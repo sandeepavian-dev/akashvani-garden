@@ -1892,9 +1892,20 @@ var EXTRA_FREQS = {
       var stEl=document.getElementById("stName");
       var sName=(stEl?stEl.textContent:"Akashvani").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"").slice(0,28)||"Akashvani";
       var d=new Date(),stamp=d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"_"+("0"+d.getHours()).slice(-2)+("0"+d.getMinutes()).slice(-2);
-      var a=document.createElement("a");a.href=lastUrl;a.download=sName+"_"+stamp+".mp3";
-      document.body.appendChild(a);a.click();document.body.removeChild(a);
+
+
+            var fName=sName+"_"+stamp+".mp3";
+      if(/Android|iPhone|iPad/i.test(navigator.userAgent)){
+        var rd=new FileReader();
+        rd.onloadend=function(){var a=document.createElement("a");a.href=rd.result;a.download=fName;document.body.appendChild(a);a.click();document.body.removeChild(a);};
+        rd.readAsDataURL(blob);
+      }else{
+        var a=document.createElement("a");a.href=lastUrl;a.download=fName;
+        document.body.appendChild(a);a.click();document.body.removeChild(a);
+      }
       mp3Encoder=null;mp3Data=[];
+
+
     }
     elapsedSec=0;timerEl.textContent="00:00";updateBtns();
   };
