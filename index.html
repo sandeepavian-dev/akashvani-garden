@@ -1792,6 +1792,8 @@ var EXTRA_FREQS = {
   }
   placeDock();setInterval(placeDock,500);
 
+
+
    var isMob=/Android|iPhone|iPad/i.test(navigator.userAgent);
   var recState="idle",elapsedSec=0,tickId=null,mp3Encoder=null,mp3Data=[],wavL=[],wavR=[],wavSR=44100,procNode=null,lastUrl="",previewAudio=new Audio();
   function buildWavBlob(lChunks,rChunks,sr){
@@ -1813,9 +1815,12 @@ var EXTRA_FREQS = {
 
   function fmt(s){var m=Math.floor(s/60),r=s%60;return("0"+m).slice(-2)+":"+("0"+r).slice(-2);}
   function flashMsg(msg){
+
     var orig=recBtn.textContent;recBtn.textContent=msg;
     setTimeout(function(){if(recState==="idle")updateBtns();else recBtn.textContent=orig;},2200);
   }
+
+
   function startTick(){
     clearInterval(tickId);
     tickId=setInterval(function(){if(recState==="recording"){elapsedSec++;timerEl.textContent=fmt(elapsedSec);}},1000);
@@ -1845,16 +1850,20 @@ var EXTRA_FREQS = {
     if(!ctx)return null;
     if(ctx.state==="suspended")ctx.resume();
 
-        if(!node){
+
+            if(!node&&window._agMediaSrc){node=window._agMediaSrc;}
+    if(!node){
       var a=document.querySelector("audio");
       if(a){
         try{
           var src=ctx.createMediaElementSource(a);
+          window._agMediaSrc=src;
           node=ctx.createGain();src.connect(node);node.connect(ctx.destination);
           window._agPreGain=node;
         }catch(e){}
       }
     }
+
 
 
     if(!node)return null;
@@ -1904,6 +1913,9 @@ var EXTRA_FREQS = {
     clearInterval(tickId);recState="idle";
     var blob=null,ext="mp3";
     if(isMob){
+
+
+
       if(!wavL.length){elapsedSec=0;timerEl.textContent="00:00";updateBtns();flashMsg("SILENT STREAM");return;}
       blob=buildWavBlob(wavL,wavR,wavSR);ext="wav";wavL=[];wavR=[];
     }else if(mp3Encoder){
@@ -1921,18 +1933,13 @@ var EXTRA_FREQS = {
       var stEl=document.getElementById("stName");
       var sName=(stEl?stEl.textContent:"Akashvani").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"").slice(0,28)||"Akashvani";
       var d=new Date(),stamp=d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"_"+("0"+d.getHours()).slice(-2)+("0"+d.getMinutes()).slice(-2);
-      var fName=sName+"_"+stamp+"."+ext;
+
+
+            var fName=sName+"_"+stamp+"."+ext;
       var a=document.createElement("a");a.href=lastUrl;a.download=fName;
       document.body.appendChild(a);a.click();document.body.removeChild(a);
-      if(navigator.share&&typeof File!=="undefined"){
-        try{
-          var fObj=new File([blob],fName,{type:blob.type});
-          if(!navigator.canShare||navigator.canShare({files:[fObj]})){
-            navigator.share({files:[fObj],title:fName}).catch(function(){});
-          }
-        }catch(e){}
-      }
     }
+
     elapsedSec=0;timerEl.textContent="00:00";updateBtns();
   };
 
