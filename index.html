@@ -1872,14 +1872,14 @@ var EXTRA_FREQS = {
 
 
 
-            procNode=ctx.createScriptProcessor(4096,2,2);
+                  procNode=ctx.createScriptProcessor(4096,2,2);
       procNode.onaudioprocess=function(e){
-        if(recState!=="recording")return;
+        if(recState!=="recording"||!mp3Encoder)return;
         var c0=e.inputBuffer.getChannelData(0);
         var c1=e.inputBuffer.numberOfChannels>1?e.inputBuffer.getChannelData(1):c0;
         var l=f32ToI16(c0),r=f32ToI16(c1);
-        if(isMob){wavL.push(l);wavR.push(r);}
-        else if(mp3Encoder){var buf=mp3Encoder.encodeBuffer(l,r);if(buf&&buf.length>0)mp3Data.push(buf);}
+        var buf=mp3Encoder.encodeBuffer(l,r);
+        if(buf&&buf.length>0)mp3Data.push(buf);
       };
       node.connect(procNode);
       procNode.connect(muteGain);
@@ -1891,7 +1891,7 @@ var EXTRA_FREQS = {
     if(recState==="idle"){
       if(typeof playing!=="undefined"&&!playing){flashMsg("PLAY FIRST");return;}
       if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){flashMsg("USE CHROME");return;}
-      if(!isMob&&!window.lamejs){flashMsg("LOADING...");return;}
+      if(!window.lamejs){flashMsg("LOADING...");return;}
       var ctx=ensureTap();
       if(!ctx){
         var ab=document.getElementById("alcBtn");
@@ -1899,9 +1899,8 @@ var EXTRA_FREQS = {
         ctx=ensureTap();
       }
       if(!ctx){flashMsg("NO AUDIO TAP");return;}
-      wavSR=ctx.sampleRate||44100;wavL=[];wavR=[];mp3Data=[];
-      mp3Encoder=isMob?null:new window.lamejs.Mp3Encoder(2,wavSR,128);
-      elapsedSec=0;timerEl.textContent="00:00";
+      mp3Encoder=new window.lamejs.Mp3Encoder(2,ctx.sampleRate||44100,128);
+      mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";
       recState="recording";updateBtns();startTick();
     }else if(recState==="recording"){
       recState="paused";updateBtns();
@@ -1912,23 +1911,21 @@ var EXTRA_FREQS = {
   saveBtn.onclick=function(){
     clearInterval(tickId);recState="idle";
     var blob=null,ext="mp3";
-    if(isMob){
-
-
-
-      if(!wavL.length){elapsedSec=0;timerEl.textContent="00:00";updateBtns();flashMsg("SILENT STREAM");return;}
-      blob=buildWavBlob(wavL,wavR,wavSR);ext="wav";wavL=[];wavR=[];
-    }else if(mp3Encoder){
+    if(mp3Encoder){
       var endBuf=mp3Encoder.flush();
       if(endBuf&&endBuf.length>0)mp3Data.push(endBuf);
       var totalBytes=0;for(var k=0;k<mp3Data.length;k++)totalBytes+=mp3Data[k].length;
       if(totalBytes<512){mp3Encoder=null;mp3Data=[];elapsedSec=0;timerEl.textContent="00:00";updateBtns();flashMsg("SILENT STREAM");return;}
-      blob=new Blob(mp3Data,{type:"audio/mpeg"});
+      var id3Tag=new Uint8Array([73,68,51,3,0,0,0,0,0,20,84,73,84,50,0,0,0,10,0,0,0,65,107,97,115,104,118,97,110,105]);
+      blob=new Blob([id3Tag].concat(mp3Data),{type:"audio/mpeg"});
       mp3Encoder=null;mp3Data=[];
     }
+
+
     if(blob){
       if(lastUrl)URL.revokeObjectURL(lastUrl);
       lastUrl=URL.createObjectURL(blob);
+
       previewBtn.style.display="inline-block";
       var stEl=document.getElementById("stName");
       var sName=(stEl?stEl.textContent:"Akashvani").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"").slice(0,28)||"Akashvani";
