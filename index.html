@@ -1342,6 +1342,8 @@ var EXTRA_FREQS = {
     if (topCtrl && abt) { abt.style.cssText = "padding:3px 10px;font-size:10.5px;font-weight:700;border-radius:5px;border:1px solid #38bdf8;color:#bae6fd;background:rgba(14,116,144,0.22);box-shadow:0 0 8px rgba(56,189,248,0.45);white-space:nowrap;cursor:pointer;"; topCtrl.appendChild(abt); }
     var vfd = document.querySelector(".vfd"), rw = document.querySelector(".row-wrap");
     if (vfd && rw) {
+
+
       var split = document.createElement("div"); split.className = "vfd-split";
       var left = document.createElement("div"); left.className = "vfd-left"; left.style.position = "relative";
       var right = document.createElement("div"); right.className = "vfd-right";
@@ -1370,8 +1372,10 @@ var EXTRA_FREQS = {
 
            clkBox.appendChild(clk); clkBox.appendChild(dtEl);
       var wxEl = document.createElement("button"); wxEl.type = "button"; wxEl.id = "vfdWx"; wxEl.textContent = "--°C"; wxEl.title = "Tap to toggle °C / °F";
+
       wxEl.style.cssText = "position:absolute;right:0;bottom:0;padding:1px 6px;border-radius:4px;border:1px solid #2b3545;background:#10151f;color:#67e8f9;font-family:monospace;font-size:11px;font-weight:700;cursor:pointer;line-height:1.2;";
       left.appendChild(clkBox); left.appendChild(wxEl); right.appendChild($("ledBox")); right.appendChild($("analogBox"));
+
       var wxC = null, wxF = false, lastWxCity = "";
       wxEl.onclick = function () { wxF = !wxF; wxEl.textContent = wxC === null ? (wxF ? "--°F" : "--°C") : (wxF ? Math.round(wxC * 9 / 5 + 32) + "°F" : Math.round(wxC) + "°C"); };
 
@@ -1899,18 +1903,28 @@ var EXTRA_FREQS = {
   }
 
 
-   function placeMobileAbout(){
+     function placeMobileAbout(){
     var isM=window.innerWidth<=900;
-    var abt=document.getElementById("openAbout"),mAbt=document.getElementById("mobAboutBtn");
-    var bar=document.querySelector(".vfd-meta, .clk-bar, .vfd-subbar, .vfd-foot")||(document.querySelector(".vfd")&&document.querySelector(".vfd").nextElementSibling);
+    var wx=document.getElementById("vfdWx"),mAbt=document.getElementById("mobAboutBtn");
+    var clk=document.getElementById("vfdClock");
+    if(isM&&clk&&clk.parentNode){
+      clk.parentNode.style.position="static";
+      clk.parentNode.style.marginTop="4px";
+      clk.parentNode.style.textAlign="left";
+      clk.style.fontSize="14px";
+    }
+    var bar=wx&&wx.parentNode;
     if(isM&&bar&&!mAbt){
       mAbt=document.createElement("button");mAbt.type="button";mAbt.id="mobAboutBtn";mAbt.textContent="About";
-      mAbt.style.cssText="background:#1e293b;color:#86efac;border:1px solid #334155;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;flex-shrink:0;";
+      mAbt.style.cssText="background:rgba(14,116,144,0.28);color:#bae6fd;border:1px solid #38bdf8;border-radius:999px;padding:2px 11px;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,0.35);";
       mAbt.onclick=function(){var m=document.getElementById("abtModal");if(m)m.className="modal open";};
-      bar.style.display="flex";bar.style.alignItems="center";bar.style.gap="8px";
+      bar.style.display="flex";bar.style.alignItems="center";bar.style.gap="8px";bar.style.flexWrap="wrap";
       bar.appendChild(mAbt);
     }else if(!isM&&mAbt&&mAbt.parentNode){mAbt.parentNode.removeChild(mAbt);}
   }
+
+
+
   placeDock();placeMobileAbout();setInterval(function(){placeDock();placeMobileAbout();},600);
 
 
