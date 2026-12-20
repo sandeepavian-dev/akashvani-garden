@@ -1903,26 +1903,21 @@ var EXTRA_FREQS = {
   }
 
 
-     function placeMobileAbout(){
+    function placeMobileAbout(){
     var isM=window.innerWidth<=900;
-    var wx=document.getElementById("vfdWx"),mAbt=document.getElementById("mobAboutBtn");
-    var clk=document.getElementById("vfdClock");
-    if(isM&&clk&&clk.parentNode){
-      clk.parentNode.style.position="static";
-      clk.parentNode.style.marginTop="4px";
-      clk.parentNode.style.textAlign="left";
-      clk.style.fontSize="14px";
-    }
-    var bar=wx&&wx.parentNode;
-    if(isM&&bar&&!mAbt){
+    var vfd=document.querySelector(".vfd"),mAbt=document.getElementById("mobAboutBtn");
+    var slimBar=vfd&&vfd.nextElementSibling;
+    if(isM&&slimBar&&!mAbt){
       mAbt=document.createElement("button");mAbt.type="button";mAbt.id="mobAboutBtn";mAbt.textContent="About";
-      mAbt.style.cssText="background:rgba(14,116,144,0.28);color:#bae6fd;border:1px solid #38bdf8;border-radius:999px;padding:2px 11px;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,0.35);";
+      mAbt.style.cssText="position:static !important;background:rgba(14,116,144,0.28);color:#bae6fd;border:1px solid #38bdf8;border-radius:999px;padding:3px 14px;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,0.35);";
       mAbt.onclick=function(){var m=document.getElementById("abtModal");if(m)m.className="modal open";};
-      bar.style.display="flex";bar.style.alignItems="center";bar.style.gap="8px";bar.style.flexWrap="wrap";
-      bar.appendChild(mAbt);
+      slimBar.style.display="flex";slimBar.style.alignItems="center";slimBar.style.justifyContent="space-between";slimBar.style.padding="4px 10px";
+      slimBar.appendChild(mAbt);
     }else if(!isM&&mAbt&&mAbt.parentNode){mAbt.parentNode.removeChild(mAbt);}
   }
 
+
+  
 
 
   placeDock();placeMobileAbout();setInterval(function(){placeDock();placeMobileAbout();},600);
