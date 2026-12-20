@@ -370,7 +370,34 @@
             <button type="button" class="alc-btn" id="alcBtn">ALC: OFF (Click to Engage)</button>
           </div>
           <div>
-            <div class="hw-hdr"><span>Sleep Timer</span><span id="slpTxt" style="color:#4ade80;">OFF</span></div>
+            <div class="hw-hdr"><span>Sleep Timer</span><span id="slpTxt" style="color:#4ade80;">OFF<  function fixMobSpeaker(){
+    if(window.innerWidth>900)return;
+    var b=document.getElementById("boostBtn");
+    if(b&&b.textContent.indexOf("\uD83D\uDD0A")===0&&!b.querySelector(".ag-spk")){
+      var rest=b.textContent.slice(2);
+      b.innerHTML='<span class="ag-spk" style="display:inline-block;filter:grayscale(1) brightness(1.35);margin-right:4px;">\uD83D\uDD0A</span>'+rest;
+    }
+  }
+  placeDock();placeMobileAbout();fixMobSpeaker();setInterval(function(){placeDock();placeMobileAbout();fixMobSpeaker();},600);
+
+    if(window.innerWidth>900)return;
+    var b=document.getElementById("boostBtn");
+    if(b&&b.textContent.indexOf("\uD83D\uDD0A")===0&&!b.querySelector(".ag-spk")){
+      var rest=b.textContent.slice(2);
+      b.innerHTML='<span class="ag-spk" style="display:inline-block;filter:grayscale(1) brightness(1.35);margin-right:4px;">\uD83D\uDD0A</span>'+rest;
+    }
+  }
+  placeDock();placeMobileAbout();fixMobSpeaker();setInterval(function(){placeDock();placeMobileAbout();fixMobSpeaker();},600);
+
+    if(window.innerWidth>900)return;
+    var b=document.getElementById("boostBtn");
+    if(b&&b.textContent.indexOf("\uD83D\uDD0A")===0&&!b.querySelector(".ag-spk")){
+      var rest=b.textContent.slice(2);
+      b.innerHTML='<span class="ag-spk" style="display:inline-block;filter:grayscale(1) brightness(1.35);margin-right:4px;">\uD83D\uDD0A</span>'+rest;
+    }
+  }
+  placeDock();placeMobileAbout();fixMobSpeaker();setInterval(function(){placeDock();placeMobileAbout();fixMobSpeaker();},600);
+/span></div>
             <div class="sleep-row" id="slpBtns">
               <button type="button" class="slp-btn active" data-m="0">OFF</button>
               <button type="button" class="slp-btn" data-m="15">15m</button>
