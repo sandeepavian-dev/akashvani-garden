@@ -508,7 +508,9 @@
 
 
 
-    <iframe id="streamFrame" referrerpolicy="no-referrer" allow="autoplay" style="display:none;position:fixed;right:12px;bottom:52px;width:230px;height:38px;z-index:50;border:1px solid #22c55e;border-radius:8px;background:#080c0a;"></iframe>
+    <iframe id="streamFrame" referrerpolicy="no-referrer" allow="autoplay"
+ 
+style="display:none;position:fixed;right:12px;bottom:52px;width:230px;height:38px;z-index:50;border:1px solid #22c55e;border-radius:8px;background:#080c0a;"></iframe>
 
 
 
@@ -1803,7 +1805,7 @@ var EXTRA_FREQS = {
     var hb=document.getElementById("hlthBtn"),ab=document.getElementById("alcBtn");
     if(!hb&&ab&&ab.parentNode){hb=document.createElement("button");hb.type="button";hb.id="hlthBtn";hb.className="hlth-btn";hb.textContent="RADIO STATION HEALTH";hb.style.cssText="width:100%;margin-top:6px;padding:6px 10px;border-radius:7px;background:#052e16;color:#4ade80;font-weight:700;font-size:11px;cursor:pointer;box-shadow:0 0 12px rgba(34,197,94,0.32);border:1px solid #22c55e;";ab.parentNode.appendChild(hb);}
 
-    if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();modal.className="open";loadAndScan(false);},true);}
+        if(hb&&!hb.dataset.agBound){hb.dataset.agBound="1";hb.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();modal.className="open";loadAndScan(false);},true);}
 
 
     var bc=document.querySelector(".brand-card"),lb=document.querySelector(".logo-box");
