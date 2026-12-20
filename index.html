@@ -74,11 +74,14 @@
       /* === MOBILE SMARTPHONE LAYOUT === */
   .sig-brush, .c-green { font-family: 'Caveat', 'Brush Script MT', cursive !important; font-size: 1.32em !important; letter-spacing: 0.3px !important; }
   @media (max-width: 900px) {
-    .topbar { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; padding: 8px 10px !important; width: 100% !important; }
-    .brand-wrap { flex: 1 !important; min-width: 0 !important; }
-    .brand-title { font-size: 16px !important; white-space: nowrap !important; }
-    .brand-sub { font-size: 11px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-    #openAbout { display: inline-flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; padding: 5px 11px !important; font-size: 11px !important; font-weight: 700 !important; background: #1e293b !important; color: #e2e8f0 !important; border: 1px solid #475569 !important; border-radius: 6px !important; }
+    .topbar { display: none !important; }
+    #openAbout { display: none !important; }
+    .vfd-top { justify-content: space-between !important; width: 100% !important; }
+    .vfd-top > div { margin-left: auto !important; justify-content: flex-end !important; }
+    #stBadge { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; max-width: none !important; text-align: right !important; }
+    .vfd-right:empty, .hw-box:empty { display: none !important; }
+    .map-wrap, #mapBox { padding-left: 2px !important; padding-right: 2px !important; overflow: visible !important; }
+    #indiaSvg { width: 100% !important; height: auto !important; max-height: 46vh !important; }
 
 
 
