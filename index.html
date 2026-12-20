@@ -1207,6 +1207,8 @@ var EXTRA_FREQS = {
     this.style.borderColor = boostMode === 2 ? "#f97316" : ""; this.style.color = boostMode === 2 ? "#ffedd5" : "";
     this.textContent = boostMode === 0 ? "🔊 AUDIO BOOST: OFF" : (boostMode === 1 ? "🔊 AUDIO BOOST: +8dB" : "🔊 AUDIO BOOST: +12dB MAX"); setGain();
   };
+
+
   $("vuModeBtn").onclick = function () {
     analogVU = !analogVU; this.textContent = analogVU ? "VU: NEEDLE" : "VU: LED"; this.className = analogVU ? "vu-toggle amber" : "vu-toggle";
     $("ledBox").style.display = analogVU ? "none" : "block"; $("analogBox").className = analogVU ? "vu-box analog-wrap show" : "vu-box analog-wrap";
@@ -1225,18 +1227,52 @@ var EXTRA_FREQS = {
   $("volSldr").oninput = function () { setGain(); };
   var eqS = document.querySelectorAll(".eq-s"), preB = document.querySelectorAll(".pre-btn");
   function setPresetUI(name) { for (var i = 0; i < preB.length; i++) { preB.item(i).className = preB.item(i).getAttribute("data-p") === name ? "pre-btn active" : "pre-btn"; } }
+
+
+
+    /* === PERSISTENT CUSTOM EQ MEMORY === */
+  try {
+    var savedC = JSON.parse(localStorage.getItem("ag_eq_custom") || "null");
+    if (Array.isArray(savedC) && savedC.length === 5) { PRESETS.custom = savedC; }
+  } catch (e) {}
   function applyPreset(name) {
-
-
-    setPresetUI(name); if (!PRESETS[name]) return; var vals = PRESETS[name];
-    for (var i = 0; i < 5; i++) { var v = getAt(vals, i); setAt(eqGains, i, v); eqS.item(i).value = v; $("ev" + i).textContent = (v > 0 ? "+" : "") + v + "dB"; } setGain();
+    setPresetUI(name);
+    if (name === "custom" && !PRESETS.custom) { PRESETS.custom = [getAt(eqGains, 0), getAt(eqGains, 1), getAt(eqGains, 2), getAt(eqGains, 3), getAt(eqGains, 4)]; }
+    if (!PRESETS[name]) return;
+    var vals = PRESETS[name];
+    for (var i = 0; i < 5; i++) { var v = getAt(vals, i); setAt(eqGains, i, v); eqS.item(i).value = v; $("ev" + i).textContent = (v > 0 ? "+" : "") + v + "dB"; }
+    try { localStorage.setItem("ag_eq_preset", name); } catch (e) {}
+    setGain();
   }
   for (var p = 0; p < preB.length; p++) { (function (b) { b.onclick = function () { initDSP(); applyPreset(b.getAttribute("data-p")); }; })(preB.item(p)); }
   for (var k = 0; k < eqS.length; k++) {
-    (function (s) { s.oninput = function () { initDSP(); var b = parseInt(s.getAttribute("data-b"), 10), val = parseInt(s.value, 10); setAt(eqGains, b, val); $("ev" + b).textContent = (val > 0 ? "+" : "") + val + "dB"; setPresetUI("custom"); setGain(); }; })(eqS.item(k));
+    (function (s) {
+      s.oninput = function () {
+        initDSP();
+        var b = parseInt(s.getAttribute("data-b"), 10), val = parseInt(s.value, 10);
+        setAt(eqGains, b, val); $("ev" + b).textContent = (val > 0 ? "+" : "") + val + "dB";
+        PRESETS.custom = [getAt(eqGains, 0), getAt(eqGains, 1), getAt(eqGains, 2), getAt(eqGains, 3), getAt(eqGains, 4)];
+        try { localStorage.setItem("ag_eq_custom", JSON.stringify(PRESETS.custom)); localStorage.setItem("ag_eq_preset", "custom"); } catch (e) {}
+        setPresetUI("custom"); setGain();
+      };
+    })(eqS.item(k));
   }
+  setTimeout(function () {
+    try {
+      var lastP = localStorage.getItem("ag_eq_preset");
+      if (lastP && PRESETS[lastP]) applyPreset(lastP);
+    } catch (e) {}
+  }, 50);
+  /* === END PERSISTENT CUSTOM EQ MEMORY === */
+
+
+
+
+
+
   $("indiaSvg").onclick = function (e) { var t = e.target, st = t && t.getAttribute ? t.getAttribute("data-st") : ""; if (st) zoomToState(st, false); };
   $("resetZoomBtn").onclick = function () { zoomToState("", false); $("srchIn").value = ""; renderList(); };
+
   var slpB = document.querySelectorAll(".slp-btn");
   for (var j = 0; j < slpB.length; j++) {
     (function (btn) {
