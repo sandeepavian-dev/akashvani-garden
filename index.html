@@ -1245,12 +1245,13 @@ var EXTRA_FREQS = {
     }
     $("volTxt").textContent = $("volSldr").value + "%";
   }
+  var spkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+  if ($("boostBtn")) $("boostBtn").innerHTML = spkSvg + "AUDIO BOOST: OFF";
   $("boostBtn").onclick = function () {
-
     initDSP(); boostMode = (boostMode + 1) % 3; this.className = boostMode === 0 ? "alc-btn" : "alc-btn orange";
     this.style.background = boostMode === 2 ? "linear-gradient(180deg, #9a3412 0%, #431407 100%)" : "";
     this.style.borderColor = boostMode === 2 ? "#f97316" : ""; this.style.color = boostMode === 2 ? "#ffedd5" : "";
-    this.textContent = boostMode === 0 ? "🔊 AUDIO BOOST: OFF" : (boostMode === 1 ? "🔊 AUDIO BOOST: +8dB" : "🔊 AUDIO BOOST: +12dB MAX"); setGain();
+    this.innerHTML = spkSvg + (boostMode === 0 ? "AUDIO BOOST: OFF" : (boostMode === 1 ? "AUDIO BOOST: +8dB" : "AUDIO BOOST: +12dB MAX")); setGain();
   };
 
 
