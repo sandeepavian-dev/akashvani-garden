@@ -1903,18 +1903,34 @@ var EXTRA_FREQS = {
   }
 
 
-    function placeMobileAbout(){
+      function placeMobileAbout(){
     var isM=window.innerWidth<=900;
     var vfd=document.querySelector(".vfd"),mAbt=document.getElementById("mobAboutBtn");
-    var slimBar=vfd&&vfd.nextElementSibling;
-    if(isM&&slimBar&&!mAbt){
+    var clk=document.getElementById("vfdClock"),wx=document.getElementById("vfdWx"),sub=document.getElementById("stSub");
+    if(isM&&vfd&&!mAbt){
+      if(sub){sub.style.maxWidth="100%";}
+      var strip=document.createElement("div");strip.id="mobVfdStrip";
+      strip.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:5px 10px;border-radius:8px;background:#0a0f18;border:1px solid #1e293b;";
+      if(clk&&clk.parentNode){
+        clk.parentNode.style.cssText="position:static !important;text-align:left;line-height:1;";
+        clk.style.fontSize="15px";
+        strip.appendChild(clk.parentNode);
+      }
+      if(wx){
+        wx.style.cssText="position:static !important;padding:2px 8px;border-radius:5px;border:1px solid #2b3545;background:#10151f;color:#67e8f9;font-family:monospace;font-size:11px;font-weight:700;cursor:pointer;";
+        strip.appendChild(wx);
+      }
       mAbt=document.createElement("button");mAbt.type="button";mAbt.id="mobAboutBtn";mAbt.textContent="About";
       mAbt.style.cssText="position:static !important;background:rgba(14,116,144,0.28);color:#bae6fd;border:1px solid #38bdf8;border-radius:999px;padding:3px 14px;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,0.35);";
       mAbt.onclick=function(){var m=document.getElementById("abtModal");if(m)m.className="modal open";};
-      slimBar.style.display="flex";slimBar.style.alignItems="center";slimBar.style.justifyContent="space-between";slimBar.style.padding="4px 10px";
-      slimBar.appendChild(mAbt);
-    }else if(!isM&&mAbt&&mAbt.parentNode){mAbt.parentNode.removeChild(mAbt);}
+      strip.appendChild(mAbt);
+      vfd.appendChild(strip);
+    }else if(!isM){
+      var oldStrip=document.getElementById("mobVfdStrip");
+      if(oldStrip&&oldStrip.parentNode)oldStrip.parentNode.removeChild(oldStrip);
+    }
   }
+
 
 
   
