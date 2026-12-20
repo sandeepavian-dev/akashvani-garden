@@ -1945,15 +1945,8 @@ var EXTRA_FREQS = {
   
 
 
-   function fixMobSpeaker(){
-    if(window.innerWidth>900)return;
-    var b=document.getElementById("boostBtn");
-    if(b&&b.textContent.indexOf("\uD83D\uDD0A")===0&&!b.querySelector(".ag-spk")){
-      var rest=b.textContent.slice(2);
-      b.innerHTML='<span class="ag-spk" style="display:inline-block;filter:grayscale(1) brightness(1.35);margin-right:4px;">\uD83D\uDD0A</span>'+rest;
-    }
-  }
-  placeDock();placeMobileAbout();fixMobSpeaker();setInterval(function(){placeDock();placeMobileAbout();fixMobSpeaker();},600);
+  placeDock();placeMobileAbout();setInterval(function(){placeDock();placeMobileAbout();},600);
+
 
 
 
