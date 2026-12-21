@@ -2115,47 +2115,77 @@ var EXTRA_FREQS = {
 </script>
 <!-- === END TAPE RECORDER ENGINE === -->
 
+
+
 <!-- === MOBILE COLLAPSIBLE DRAWERS === -->
 <style>
-  .ag-mob-drawer-btn { display: none; }
+  .ag-mob-drawer-btn, .ag-sheet-close { display: none; }
   @media (max-width: 900px) {
     .ag-mob-drawer-btn {
       display: flex !important; align-items: center; justify-content: space-between;
-      width: 100%; padding: 11px 14px; margin-top: 8px;
+      width: 100%; padding: 10px 14px; margin-top: 7px;
       background: linear-gradient(180deg, #161f2e 0%, #0d131d 100%);
       color: #e2e8f0; border: 1px solid #2b3a4f; border-radius: 9px;
-      font-size: 13px; font-weight: 700; letter-spacing: 0.3px; cursor: pointer;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.3px; cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.45);
     }
-    .ag-mob-drawer-btn .ag-arr { color: #38bdf8; font-size: 14px; transition: transform 0.2s ease; }
-    .ag-mob-drawer-btn.open .ag-arr { transform: rotate(180deg); }
+    .ag-mob-drawer-btn .ag-arr { color: #38bdf8; font-size: 13px; }
     .ag-mob-collapsed { display: none !important; }
+    .ag-mob-sheet {
+      display: flex !important; flex-direction: column !important;
+      position: fixed !important; left: 8px !important; right: 8px !important; bottom: 56px !important;
+      max-height: 60vh !important; z-index: 9995 !important;
+      background: #0d131d !important; border: 1px solid #38bdf8 !important;
+      border-radius: 14px !important; padding: 10px 12px !important;
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.85) !important;
+      overflow-y: auto !important;
+    }
+    .ag-mob-sheet #stList { max-height: 36vh !important; overflow-y: auto !important; }
+    .ag-sheet-close {
+      display: inline-flex !important; align-items: center; justify-content: center;
+      margin-left: auto; padding: 2px 9px; border-radius: 6px;
+      background: #1e293b; color: #f87171; border: 1px solid #475569;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
   }
 </style>
 <script>
 (function(){
   function setupMobDrawers(){
     var dir=document.querySelector(".dir-card"),rack=document.querySelector(".rack-col");
+    function closeAll(){
+      if(dir){dir.classList.add("ag-mob-collapsed");dir.classList.remove("ag-mob-sheet");}
+      if(rack){rack.classList.add("ag-mob-collapsed");rack.classList.remove("ag-mob-sheet");}
+    }
     if(dir&&!document.getElementById("agDirDrawerBtn")){
       var b1=document.createElement("button");b1.type="button";b1.id="agDirDrawerBtn";b1.className="ag-mob-drawer-btn";
-      b1.innerHTML='<span>📻 Station Directory (Text &amp; Voice Search)</span><span class="ag-arr">▾</span>';
+      b1.innerHTML='<span>📻 Station Directory (Text &amp; Voice Search)</span><span class="ag-arr">▲</span>';
       dir.parentNode.insertBefore(b1,dir);
+      var hdr=dir.querySelector(".c-hdr");
+      if(hdr&&!hdr.querySelector(".ag-sheet-close")){
+        hdr.style.display="flex";hdr.style.alignItems="center";
+        var x1=document.createElement("button");x1.type="button";x1.className="ag-sheet-close";x1.textContent="✕ Close";
+        x1.onclick=closeAll;hdr.appendChild(x1);
+      }
       dir.classList.add("ag-mob-collapsed");
       b1.onclick=function(){
-        var open=!dir.classList.contains("ag-mob-collapsed");
-        dir.classList.toggle("ag-mob-collapsed",open);
-        b1.classList.toggle("open",!open);
+        var wasOpen=dir.classList.contains("ag-mob-sheet");
+        closeAll();
+        if(!wasOpen){dir.classList.remove("ag-mob-collapsed");dir.classList.add("ag-mob-sheet");}
       };
     }
     if(rack&&!document.getElementById("agRackDrawerBtn")){
       var b2=document.createElement("button");b2.type="button";b2.id="agRackDrawerBtn";b2.className="ag-mob-drawer-btn";
-      b2.innerHTML='<span>🎛 Studio Console &amp; 5-Band EQ</span><span class="ag-arr">▾</span>';
+      b2.innerHTML='<span>🎛 Studio Console &amp; 5-Band EQ</span><span class="ag-arr">▲</span>';
       rack.parentNode.insertBefore(b2,rack);
+      var x2=document.createElement("button");x2.type="button";x2.className="ag-sheet-close";x2.textContent="✕ Close";
+      x2.style.marginBottom="6px";x2.onclick=closeAll;
+      rack.insertBefore(x2,rack.firstChild);
       rack.classList.add("ag-mob-collapsed");
       b2.onclick=function(){
-        var open=!rack.classList.contains("ag-mob-collapsed");
-        rack.classList.toggle("ag-mob-collapsed",open);
-        b2.classList.toggle("open",!open);
+        var wasOpen=rack.classList.contains("ag-mob-sheet");
+        closeAll();
+        if(!wasOpen){rack.classList.remove("ag-mob-collapsed");rack.classList.add("ag-mob-sheet");}
       };
     }
   }
@@ -2163,6 +2193,7 @@ var EXTRA_FREQS = {
 })();
 </script>
 <!-- === END MOBILE COLLAPSIBLE DRAWERS === -->
+
 
 </body>
 
