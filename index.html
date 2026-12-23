@@ -2209,7 +2209,10 @@ var EXTRA_FREQS = {
       b2.onclick=function(){
         var wasOpen=rack.classList.contains("ag-mob-sheet");
         closeAll();
-        if(!wasOpen){rack.classList.remove("ag-mob-collapsed");rack.classList.add("ag-mob-sheet");}
+
+                if(!wasOpen){rack.classList.remove("ag-mob-collapsed");rack.classList.add("ag-mob-sheet");window.scrollTo({top:0,behavior:"smooth"});}
+
+
       };
     }
   }
