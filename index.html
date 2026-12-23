@@ -1238,7 +1238,9 @@ var EXTRA_FREQS = {
             if (compNode) compNode.ratio.value = alcMode > 0 ? 6 : 1;
       preGain.channelCount = alcMode === 2 ? 1 : 2;
       preGain.channelCountMode = alcMode === 2 ? "explicit" : "max";
-      preGain.gain.value = v * (boostMode === 1 ? 2.5 : (boostMode === 2 ? 4.0 : 1.0)) * (alcMode === 2 ? 1.6 : (alcMode === 1 ? 1.25 : 1.0));
+
+      preGain.gain.value = v * (boostMode === 1 ? 3.1 : (boostMode === 2 ? 4.8 : 1.55)) * (alcMode === 2 ? 1.45 : (alcMode === 1 ? 1.2 : 1.0));
+
       audio.volume = 1;
 
 
