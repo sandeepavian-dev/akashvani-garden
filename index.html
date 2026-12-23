@@ -2221,6 +2221,46 @@ var EXTRA_FREQS = {
 </script>
 <!-- === END MOBILE COLLAPSIBLE DRAWERS === -->
 
+<!-- === 3-DOT SHARE MENU === -->
+<script>
+(function(){
+  function initShareMenu(){
+    var bar=document.querySelector(".bbar > div")||document.querySelector(".bbar");
+    if(!bar||document.getElementById("agShareBtn"))return;
+    var btn=document.createElement("button");btn.type="button";btn.id="agShareBtn";btn.title="Share";
+    btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>';
+    btn.style.cssText="display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:7px;background:#1e293b;color:#38bdf8;border:1px solid #334155;cursor:pointer;flex-shrink:0;";
+    var menu=document.createElement("div");menu.id="agShareMenu";
+    menu.style.cssText="display:none;position:fixed;right:12px;bottom:58px;z-index:10000;background:#0f172a;border:1px solid #38bdf8;border-radius:10px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,0.85);min-width:210px;flex-direction:column;gap:4px;";
+    var itemCss="width:100%;text-align:left;padding:9px 12px;border:none;border-radius:7px;background:transparent;color:#f8fafc;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;";
+    var m1=document.createElement("button");m1.type="button";m1.style.cssText=itemCss;m1.innerHTML="<span>📻</span><span>Share Current Station</span>";
+    var m2=document.createElement("button");m2.type="button";m2.style.cssText=itemCss;m2.innerHTML="<span>🌿</span><span>Share Akashvani Garden</span>";
+    m1.onmouseover=m2.onmouseover=function(){this.style.background="#1e293b";};
+    m1.onmouseout=m2.onmouseout=function(){this.style.background="transparent";};
+    function doShare(title,text,url){
+      menu.style.display="none";
+      if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){});}
+      else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+url).then(function(){var old=btn.style.color;btn.style.color="#4ade80";setTimeout(function(){btn.style.color=old;},1200);});}
+    }
+    m1.onclick=function(){
+      var st=(document.getElementById("stName")&&document.getElementById("stName").textContent)||"Akashvani Live";
+      var sub=(document.getElementById("stSub")&&document.getElementById("stSub").textContent)||"All India Radio";
+      doShare(st+" - Akashvani Garden","Listening live to "+st+" ("+sub+") on Akashvani Garden:",window.location.href.split("?")[0]);
+    };
+    m2.onclick=function(){
+      doShare("Akashvani Garden","Listen to All India Radio stations live on Akashvani Garden:",window.location.href.split("?")[0]);
+    };
+    menu.appendChild(m1);menu.appendChild(m2);document.body.appendChild(menu);
+    btn.onclick=function(e){e.stopPropagation();menu.style.display=menu.style.display==="flex"?"none":"flex";};
+    document.addEventListener("click",function(){menu.style.display="none";});
+    bar.appendChild(btn);
+  }
+  initShareMenu();setInterval(initShareMenu,800);
+})();
+</script>
+<!-- === END 3-DOT SHARE MENU === -->
+
+
 
 </body>
 
