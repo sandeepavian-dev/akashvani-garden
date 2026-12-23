@@ -2140,18 +2140,20 @@ var EXTRA_FREQS = {
     }
     .ag-mob-drawer-btn .ag-arr { color: #38bdf8; font-size: 13px; }
     .ag-mob-collapsed { display: none !important; }
-    .ag-mob-sheet {
+
+
+        .ag-mob-sheet {
       display: flex !important; flex-direction: column !important;
-      position: fixed !important; left: 8px !important; right: 8px !important; bottom: 56px !important;
-      max-height: 60vh !important; z-index: 9995 !important;
+      position: fixed !important; left: 8px !important; right: 8px !important;
+      top: 174px !important; bottom: 56px !important; max-height: none !important; z-index: 9995 !important;
       background: #0d131d !important; border: 1px solid #38bdf8 !important;
       border-radius: 14px !important; padding: 10px 12px !important;
       box-shadow: 0 -8px 28px rgba(0,0,0,0.85) !important;
       overflow-y: auto !important;
     }
-
-        .ag-mob-sheet #stList { max-height: 36vh !important; overflow-y: auto !important; }
+    .ag-mob-sheet #stList { flex: 1 !important; max-height: none !important; overflow-y: auto !important; }
     .ag-mob-sheet .eq-wrap { padding-right: 34px !important; }
+
 
 
     .ag-sheet-close {
