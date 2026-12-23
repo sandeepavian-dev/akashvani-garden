@@ -1482,27 +1482,50 @@ var EXTRA_FREQS = {
       almBox.appendChild(almLbl); almBox.appendChild(almIn); almBox.appendChild(almB);
       hw[1].appendChild(almBox);
       rack.appendChild(hw[1]);
-      var almOn = false, almFired = "";
+
+
+            var almOn = false, almTargetTs = 0, agWakeLock = null;
+      function calcNextAlarmTs(hhmm) {
+        var p = (hhmm || "06:30").split(":"), h = parseInt(p[0], 10) || 0, m = parseInt(p[1], 10) || 0;
+        var d = new Date(); d.setHours(h, m, 0, 0);
+        if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
+        return d.getTime();
+      }
+      function reqWakeLock() {
+        try { if (almOn && navigator.wakeLock && !agWakeLock) { navigator.wakeLock.request("screen").then(function (wl) { agWakeLock = wl; wl.addEventListener("release", function () { agWakeLock = null; }); }).catch(function () {}); } } catch (e) {}
+      }
+      function relWakeLock() {
+        try { if (agWakeLock) { agWakeLock.release(); agWakeLock = null; } } catch (e) {}
+      }
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && almOn) reqWakeLock(); });
+      if (almIn) almIn.onchange = function () { if (almOn) almTargetTs = calcNextAlarmTs(almIn.value); };
       almB.onclick = function () {
-        almOn = !almOn; almFired = "";
+        almOn = !almOn;
+        if (almOn) {
+          if (typeof initDSP === "function") initDSP();
+          if (typeof acx !== "undefined" && acx && acx.state === "suspended") acx.resume();
+          almTargetTs = calcNextAlarmTs(almIn ? almIn.value : "06:30");
+          reqWakeLock();
+        } else {
+          almTargetTs = 0;
+          relWakeLock();
+        }
         this.textContent = almOn ? "ALARM: ON" : "ALARM: OFF";
         this.style.borderColor = almOn ? "#22c55e" : "#374151";
         this.style.color = almOn ? "#4ade80" : "#9ca3af";
         this.style.background = almOn ? "rgba(20,83,45,0.35)" : "#1a1f29";
         this.style.boxShadow = almOn ? "0 0 8px rgba(34,197,94,0.35)" : "none";
       };
-
-
       setInterval(function () {
-        if (!almOn) return;
-        var now = new Date(), cur = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
-        var tgt = almIn ? almIn.value : "";
-        if (tgt && cur === tgt && almFired !== cur) {
-          almFired = cur;
+        if (!almOn || !almTargetTs) return;
+        if (Date.now() >= almTargetTs) {
+          almTargetTs = calcNextAlarmTs(almIn ? almIn.value : "06:30");
           if (typeof initDSP === "function") initDSP();
+          if (typeof acx !== "undefined" && acx && acx.state === "suspended") acx.resume();
           if (!playing && current) tune(current);
         }
       }, 2000);
+
 
 
 
