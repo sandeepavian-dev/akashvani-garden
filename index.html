@@ -2142,10 +2142,13 @@ var EXTRA_FREQS = {
     .ag-mob-collapsed { display: none !important; }
 
 
-        .ag-mob-sheet {
+              .ag-mob-sheet {
       display: flex !important; flex-direction: column !important;
       position: fixed !important; left: 8px !important; right: 8px !important;
-      top: 174px !important; bottom: 56px !important; max-height: none !important; z-index: 9995 !important;
+
+      top: 235px !important; bottom: 56px !important; max-height: none !important; z-index: 9995 !important;
+
+
       background: #0d131d !important; border: 1px solid #38bdf8 !important;
       border-radius: 14px !important; padding: 10px 12px !important;
       box-shadow: 0 -8px 28px rgba(0,0,0,0.85) !important;
@@ -2186,7 +2189,8 @@ var EXTRA_FREQS = {
       b1.onclick=function(){
         var wasOpen=dir.classList.contains("ag-mob-sheet");
         closeAll();
-        if(!wasOpen){dir.classList.remove("ag-mob-collapsed");dir.classList.add("ag-mob-sheet");}
+                if(!wasOpen){dir.classList.remove("ag-mob-collapsed");dir.classList.add("ag-mob-sheet");window.scrollTo({top:0,behavior:"smooth"});}
+
       };
     }
     if(rack&&!document.getElementById("agRackDrawerBtn")){
