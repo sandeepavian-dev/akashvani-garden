@@ -2190,9 +2190,11 @@ var EXTRA_FREQS = {
       b2.innerHTML='<span>🎛 Studio Console &amp; 5-Band EQ</span><span class="ag-arr">▲</span>';
       rack.parentNode.insertBefore(b2,rack);
 
-            var x2=document.createElement("button");x2.type="button";x2.className="ag-sheet-close";x2.textContent="✕ Close Console";
-      x2.style.cssText="width:100%;margin-top:8px;padding:7px 12px;justify-content:center;";x2.onclick=closeAll;
-      rack.appendChild(x2);
+            var x2=document.createElement("button");x2.type="button";x2.className="ag-sheet-close";x2.textContent="✕";
+      x2.style.cssText="margin-left:8px;padding:2px 8px;line-height:1.1;";x2.onclick=closeAll;
+      var slpHdr=rack.querySelector(".hw-hdr");
+      if(slpHdr){slpHdr.style.alignItems="center";slpHdr.appendChild(x2);}
+      else{rack.insertBefore(x2,rack.firstChild);}
 
 
       rack.classList.add("ag-mob-collapsed");
