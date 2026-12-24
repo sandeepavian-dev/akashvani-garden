@@ -899,19 +899,23 @@ if (k === "Delhi" && total > 1) {
        var rawQ = $("srchIn").value.toLowerCase().replace(/^\s+|\s+$/g, "");
     var q = CITY_ALIASES[rawQ] || rawQ;
     var list = $("stList"), out = new Array(), seen = {}, states = {}, i, st;
+    var netRx = /^(vbs|vividh(\s*bharati)?)$/.test(q) ? /\b(vbs|vividh\s*bharati)\b/i : (/^(fm\s*)?rainbow$/.test(q) ? /\brainbow\b/i : (/^(fm\s*)?gold$/.test(q) ? /\bgold\b/i : null));
     if (!q) {
       for (i = 0; i < STATIONS.length; i++) { out.push({ st: getAt(STATIONS, i), tag: "" }); }
     } else {
       for (i = 0; i < STATIONS.length; i++) {
         st = getAt(STATIONS, i);
-        if ((st.name + " " + st.freq + " " + st.city + " " + (st.region || "")).toLowerCase().indexOf(q) !== -1 || sameState(st.state, q)) {
-          out.push({ st: st, tag: st.region === "North East" && q === "north east" ? st.state : "Match" }); seen[st.id] = true; states[st.state.toLowerCase()] = true;
+        var hay = (st.name + " " + st.freq + " " + st.city + " " + (st.region || ""));
+        if ((netRx && netRx.test(hay)) || (!netRx && (hay.toLowerCase().indexOf(q) !== -1 || sameState(st.state, q)))) {
+          out.push({ st: st, tag: st.region === "North East" && q === "north east" ? st.state : "Match" }); seen[st.id] = true; if (!netRx) states[st.state.toLowerCase()] = true;
         }
       }
-      for (i = 0; i < STATIONS.length; i++) {
-        st = getAt(STATIONS, i);
-        if (!seen[st.id] && (st.state.toLowerCase().indexOf(q) !== -1 || states[st.state.toLowerCase()])) {
-          out.push({ st: st, tag: st.state }); seen[st.id] = true;
+      if (!netRx) {
+        for (i = 0; i < STATIONS.length; i++) {
+          st = getAt(STATIONS, i);
+          if (!seen[st.id] && (st.state.toLowerCase().indexOf(q) !== -1 || states[st.state.toLowerCase()])) {
+            out.push({ st: st, tag: st.state }); seen[st.id] = true;
+          }
         }
       }
     }
