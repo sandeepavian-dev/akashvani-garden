@@ -1420,9 +1420,16 @@ var EXTRA_FREQS = {
 
                    if (!tc) { for (var tk in TOWN_COORDS) { if (fullStr.indexOf(tk) !== -1) { tc = TOWN_COORDS[tk]; break; } } }
           if (tc && current) { current.lat = tc[0]; current.lon = tc[1]; }
-          else if (current && !current.lat) {
-            var mx = current.sx || current.x, my = current.sy || current.y;
-            if (mx && my) { current.lat = +(36.77 - 0.055 * my).toFixed(2); current.lon = +(71.65 + 0.0367 * mx).toFixed(2); }
+
+                else if (current && !current.lat && typeof CAPITALS !== "undefined") {
+            var stL = (current.state || "").toLowerCase();
+            for (var ci = 0; ci < CAPITALS.length; ci++) {
+              if (CAPITALS[ci].st.toLowerCase() === stL || fullStr.indexOf(CAPITALS[ci].key) !== -1) {
+                current.lat = +(36.77 - 0.055 * CAPITALS[ci].sy).toFixed(2);
+                current.lon = +(71.65 + 0.0367 * CAPITALS[ci].sx).toFixed(2);
+                break;
+              }
+            }
           }
 
 
