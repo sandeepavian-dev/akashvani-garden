@@ -1417,7 +1417,8 @@ var EXTRA_FREQS = {
           if (key === lastWxCity) return;
           lastWxCity = key; wxC = null; wxEl.textContent = wxF ? "...°F" : "...°C";
           var dot = String.fromCharCode(46), baseG = "https://geocoding-api" + dot + "open-meteo" + dot + "com/v1/search?count=1&countryCode=IN&name=";
-          var locP = (current && current.lat && current.lon) ? Promise.resolve({ latitude: current.lat, longitude: current.lon }) : fetch(baseG + encodeURIComponent(city))
+          var sLon = current && (current.lon || current.lng);
+          var locP = (current && current.lat && sLon) ? Promise.resolve({ latitude: current.lat, longitude: sLon }) : fetch(baseG + encodeURIComponent(city))
             .then(function (r) { return r.json(); })
             .then(function (g) {
               if (g && g.results && g.results.length) return g.results[0];
