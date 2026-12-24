@@ -1417,8 +1417,14 @@ var EXTRA_FREQS = {
           var TOWN_COORDS = { jowai: [25.45, 92.20], tura: [25.51, 90.20], williamnagar: [25.50, 90.61], gangtok: [27.33, 88.61], aizawl: [23.73, 92.72], lunglei: [22.88, 92.73], saiha: [22.49, 92.98], kohima: [25.67, 94.11], mokokchung: [26.32, 94.52], dimapur: [25.91, 93.73], imphal: [24.82, 93.94], churachandpur: [24.33, 93.68], ukhrul: [25.10, 94.36], agartala: [23.83, 91.28], itanagar: [27.08, 93.61], pasighat: [28.07, 95.33], shillong: [25.57, 91.89], guwahati: [26.14, 91.74], tezpur: [26.65, 92.79], dibrugarh: [27.47, 94.91], silchar: [24.83, 92.78], jorhat: [26.75, 94.20], haflong: [25.17, 93.02], diphu: [25.84, 93.43], kokrajhar: [26.40, 90.27], kurseong: [26.88, 88.28], "port blair": [11.62, 92.73], leh: [34.15, 77.58], kargil: [34.56, 76.13] };
           var fullStr = ((current ? (current.city + " " + current.name) : "") + " " + city).toLowerCase();
           var tc = TOWN_COORDS[city.toLowerCase()];
-          if (!tc) { for (var tk in TOWN_COORDS) { if (fullStr.indexOf(tk) !== -1) { tc = TOWN_COORDS[tk]; break; } } }
+
+                   if (!tc) { for (var tk in TOWN_COORDS) { if (fullStr.indexOf(tk) !== -1) { tc = TOWN_COORDS[tk]; break; } } }
           if (tc && current) { current.lat = tc[0]; current.lon = tc[1]; }
+          else if (current && !current.lat) {
+            var mx = current.sx || current.x, my = current.sy || current.y;
+            if (mx && my) { current.lat = +(36.77 - 0.055 * my).toFixed(2); current.lon = +(71.65 + 0.0367 * mx).toFixed(2); }
+          }
+
 
 
           if (/^(national|news|rainbow|gold|urdu|external|north|south|east|west|rajdhani|prasar|india)$/i.test(city)) city = "Delhi";
