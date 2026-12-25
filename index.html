@@ -582,7 +582,7 @@ style="display:none;position:fixed;right:12px;bottom:52px;width:230px;height:38p
 
 
 <!-- === BATCH 6 OF 8: DUAL VU METER, NORTH EAST & STATE ZOOM === -->
-   var zoomedState = "", activeBox = new Array(0, 0, 475, 505);
+   var zoomedState = "", activeBox = new Array(0, 0, 468, 505);
 
  
     var STATE_BOXES = {
@@ -667,7 +667,8 @@ style="display:none;position:fixed;right:12px;bottom:52px;width:230px;height:38p
     { st: "Meghalaya", pin: "Shillong", key: "shillong", sx: 336, sy: 188, align: "left" },
     { st: "Nagaland", pin: "Kohima", key: "kohima", sx: 388, sy: 194 },
 
-    { st: "Manipur", pin: "Imphal", key: "imphal", sx: 390, sy: 213 },
+       { st: "Manipur", pin: "Imphal", key: "imphal", sx: 385, sy: 213 },
+
 
 
     { st: "Mizoram", pin: "Aizawl", key: "aizawl", sx: 373, sy: 229, align: "down" },
@@ -784,7 +785,7 @@ if (k === "Delhi" && total > 1) {
       p.setAttribute("class", p.getAttribute("data-st") === stName ? "st-poly active-st" : "st-poly");
     }
     if (!stName || !STATE_BOXES[stName] || (!keep && zoomedState === stName)) {
-      zoomedState = ""; activeBox = new Array(0, 0, 440, 505); svg.setAttribute("viewBox", "0 0 440 505");
+      zoomedState = ""; activeBox = new Array(0, 0, 468, 505); svg.setAttribute("viewBox", "0 0 468 505");
       mt.textContent = "India Transmitter Map (Tap State / Capital to Zoom)";
       $("resetZoomBtn").style.display = "none"; renderPins(); return;
     }
