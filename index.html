@@ -2328,8 +2328,12 @@ var EXTRA_FREQS = {
   }
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&keepAwake)syncWake();});
     function initVfdGuards(){
-    var vfd=document.querySelector(".vfd");
-    var target=(window.innerWidth<=900&&vfd&&vfd.nextElementSibling)?vfd.nextElementSibling:document.querySelector(".vfd-right");
+
+        var vfd=document.querySelector(".vfd");
+    var belowVfd=vfd&&(vfd.nextElementSibling||(vfd.parentNode&&vfd.parentNode.nextElementSibling));
+    var target=(window.innerWidth<=900&&belowVfd)?belowVfd:document.querySelector(".vfd-right");
+
+
     if(!target||document.getElementById("agGuardBox"))return;
     var shield=document.createElement("div");shield.id="agTouchShield";
     shield.style.cssText="display:none;position:fixed;inset:0;z-index:10020;background:rgba(2,6,23,0.18);touch-action:none;";
