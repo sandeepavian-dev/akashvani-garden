@@ -2331,7 +2331,8 @@ var EXTRA_FREQS = {
 
         var vfd=document.querySelector(".vfd");
     var belowVfd=vfd&&(vfd.nextElementSibling||(vfd.parentNode&&vfd.parentNode.nextElementSibling));
-    var target=(window.innerWidth<=900&&belowVfd)?belowVfd:document.querySelector(".vfd-right");
+       var target=(window.innerWidth<=900&&belowVfd)?belowVfd:document.querySelector(".vfd-right");
+    if(window.innerWidth<=900&&belowVfd){belowVfd.style.padding="3px 10px";belowVfd.style.minHeight="0";}
 
 
     if(!target||document.getElementById("agGuardBox"))return;
