@@ -2328,13 +2328,14 @@ var EXTRA_FREQS = {
   }
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&keepAwake)syncWake();});
     function initVfdGuards(){
-    var target=document.querySelector(".vfd-right");
+    var vfd=document.querySelector(".vfd");
+    var target=(window.innerWidth<=900&&vfd&&vfd.nextElementSibling)?vfd.nextElementSibling:document.querySelector(".vfd-right");
     if(!target||document.getElementById("agGuardBox"))return;
     var shield=document.createElement("div");shield.id="agTouchShield";
     shield.style.cssText="display:none;position:fixed;inset:0;z-index:10020;background:rgba(2,6,23,0.18);touch-action:none;";
     document.body.appendChild(shield);
     var box=document.createElement("div");box.id="agGuardBox";
-    box.style.cssText="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:2px 0;position:relative;z-index:10030;";
+    box.style.cssText="display:flex;align-items:center;justify-content:space-between;width:100%;padding:2px 14px;box-sizing:border-box;position:relative;z-index:10030;";
     var pCss="padding:1.5px 8px;border-radius:999px;font-size:9.5px;font-weight:700;font-family:monospace;cursor:pointer;border:1px solid #334155;background:#10151f;color:#94a3b8;white-space:nowrap;line-height:1.2;";
 
     var bLock=document.createElement("button");bLock.type="button";bLock.id="agLockBtn";bLock.textContent="🔓 LOCK";bLock.style.cssText=pCss;
