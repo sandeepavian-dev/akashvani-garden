@@ -2312,7 +2312,57 @@ var EXTRA_FREQS = {
   initShareMenu();setInterval(initShareMenu,800);
 })();
 </script>
+
 <!-- === END 3-DOT SHARE MENU === -->
+
+<!-- === VFD TOUCH LOCK & KEEP SCREEN AWAKE === -->
+<script>
+(function(){
+  var locked=false,keepAwake=false,wlObj=null;
+  function syncWake(){
+    try{
+      if(keepAwake&&navigator.wakeLock&&!wlObj){
+        navigator.wakeLock.request("screen").then(function(w){wlObj=w;w.addEventListener("release",function(){wlObj=null;});}).catch(function(){});
+      }else if(!keepAwake&&wlObj){wlObj.release();wlObj=null;}
+    }catch(e){}
+  }
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&keepAwake)syncWake();});
+  function initVfdGuards(){
+    var target=document.getElementById("mobVfdStrip")||document.querySelector(".vfd-right");
+    if(!target||document.getElementById("agGuardBox"))return;
+    var shield=document.createElement("div");shield.id="agTouchShield";
+    shield.style.cssText="display:none;position:fixed;inset:0;z-index:10020;background:rgba(2,6,23,0.18);touch-action:none;";
+    document.body.appendChild(shield);
+    var box=document.createElement("div");box.id="agGuardBox";
+    box.style.cssText="display:inline-flex;align-items:center;gap:5px;margin-left:4px;position:relative;z-index:10030;";
+    var pCss="padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;font-family:monospace;cursor:pointer;border:1px solid #334155;background:#10151f;color:#94a3b8;white-space:nowrap;line-height:1.2;";
+    var bLock=document.createElement("button");bLock.type="button";bLock.id="agLockBtn";bLock.textContent="🔓 LOCK";bLock.style.cssText=pCss;
+    var bWake=document.createElement("button");bWake.type="button";bWake.id="agWakeBtn";bWake.textContent="☀ STAY ON";bWake.style.cssText=pCss;
+    bLock.onclick=function(e){
+      e.stopPropagation();locked=!locked;
+      shield.style.display=locked?"block":"none";
+      bLock.textContent=locked?"🔒 LOCKED":"🔓 LOCK";
+      bLock.style.borderColor=locked?"#f59e0b":"#334155";
+      bLock.style.color=locked?"#fde68a":"#94a3b8";
+      bLock.style.background=locked?"rgba(180,83,9,0.45)":"#10151f";
+    };
+    bWake.onclick=function(e){
+      e.stopPropagation();keepAwake=!keepAwake;syncWake();
+      bWake.textContent=keepAwake?"☀ STAY ON: ON":"☀ STAY ON";
+      bWake.style.borderColor=keepAwake?"#22c55e":"#334155";
+      bWake.style.color=keepAwake?"#86efac":"#94a3b8";
+      bWake.style.background=keepAwake?"rgba(20,83,45,0.45)":"#10151f";
+    };
+    box.appendChild(bLock);box.appendChild(bWake);
+    var abt=document.getElementById("mobAboutBtn");
+    if(abt&&abt.parentNode===target)target.insertBefore(box,abt);
+    else target.appendChild(box);
+  }
+  initVfdGuards();setInterval(initVfdGuards,700);
+})();
+</script>
+<!-- === END VFD TOUCH LOCK & KEEP SCREEN AWAKE === -->
+
 
 
 
