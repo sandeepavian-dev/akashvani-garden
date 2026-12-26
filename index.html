@@ -1555,7 +1555,10 @@ var EXTRA_FREQS = {
       }
       document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && almOn) reqWakeLock(); });
       if (almIn) almIn.onchange = function () { if (almOn) almTargetTs = calcNextAlarmTs(almIn.value); };
-            var almDurOpts =, almDurIdx = 2, almStopTmr = null;
+
+                  var almDurOpts =, almDurIdx = 2, almStopTmr = null;
+
+
       var almDurB = document.createElement("button"); almDurB.type = "button"; almDurB.id = "almDurBtn"; almDurB.textContent = "30m";
       almDurB.title = "Auto-stop duration after alarm wakes up";
       almDurB.style.cssText = "padding:3px 7px;border-radius:5px;border:1px solid #2e3545;background:#10151f;color:#93c5fd;font-size:10.5px;font-weight:700;font-family:monospace;cursor:pointer;white-space:nowrap;";
