@@ -1559,13 +1559,14 @@ var EXTRA_FREQS = {
                               var almDurOpts = new Array(0, 15, 30, 60), almDurIdx = 2, almStopTmr = null;
 
 
+      if (almLbl) almLbl.style.whiteSpace = "nowrap";
       var almDurB = document.createElement("button"); almDurB.type = "button"; almDurB.id = "almDurBtn"; almDurB.textContent = "30m";
-      almDurB.title = "Auto-stop duration after alarm wakes up";
-      almDurB.style.cssText = "padding:3px 7px;border-radius:5px;border:1px solid #2e3545;background:#10151f;color:#93c5fd;font-size:10.5px;font-weight:700;font-family:monospace;cursor:pointer;white-space:nowrap;";
+      almDurB.title = "Auto-stop duration after alarm wakes up (ALL = continuous)";
+      almDurB.style.cssText = "padding:3px 6px;min-width:34px;text-align:center;border-radius:5px;border:1px solid #2e3545;background:#10151f;color:#93c5fd;font-size:10.5px;font-weight:700;font-family:monospace;cursor:pointer;white-space:nowrap;";
       almDurB.onclick = function () {
         almDurIdx = (almDurIdx + 1) % almDurOpts.length;
         var m = almDurOpts[almDurIdx];
-        this.textContent = m ? (m + "m") : "CONT";
+        this.textContent = m ? (m + "m") : "ALL";
       };
       almBox.insertBefore(almDurB, almB);
       almB.onclick = function () {
