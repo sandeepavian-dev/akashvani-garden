@@ -771,7 +771,14 @@ if (k === "Delhi" && total > 1) {
     var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
     var side = (idx % 3 === 0) ? 0 : (idx % 3 === 1 ? -1 : 1);
     var outX = cx + (-dy / len) * w * side, outY = cy + (dx / len) * w * side;
-    if (k === "West Bengal" && /(gold|rainbow|vbs|murshidabad|siliguri)/i.test(st.name || "")) outX -= 3.2;
+        if (k === "West Bengal") {
+      var wbN = st.name || "";
+      if (/murshidabad/i.test(wbN)) outX -= 3.2;
+      else if (/rainbow/i.test(wbN)) outX -= 1.2;
+      else if (/gold/i.test(wbN)) outX += 0.8;
+      else if (/sanch/i.test(wbN)) outX += 2.2;
+      else if (/vbs/i.test(wbN)) outX += 3.5;
+    }
 
     return { sx: outX, sy: outY };
   }
