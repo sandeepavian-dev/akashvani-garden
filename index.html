@@ -780,7 +780,9 @@ if (k === "Delhi" && total > 1) {
       else if (/vbs/i.test(wbN)) outX += 3.5;
     }
 
+        if (k === "Uttar Pradesh" && /varanasi/i.test(st.name || "")) { outX -= 6.0; outY -= 4.5; }
     return { sx: outX, sy: outY };
+
   }
 
 
