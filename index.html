@@ -790,7 +790,9 @@ if (k === "Delhi" && total > 1) {
       if (/varanasi/i.test(st.name || "")) { outX -= 6.0; outY -= 4.5; }
       else if (/najibabad/i.test(st.name || "")) { outX -= 7.0; }
     }
-        if (k === "Assam") { outY -= 1.2; }
+           if (k === "Assam") { outY -= 1.2; }
+    if (k === "Arunachal Pradesh" && /(itanagar|pasighat|passighat)/i.test(st.name || "")) { outY -= 2.5; }
+
 
 
     return { sx: outX, sy: outY };
