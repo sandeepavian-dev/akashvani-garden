@@ -771,7 +771,7 @@ if (k === "Delhi" && total > 1) {
     var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
     var side = (idx % 3 === 0) ? 0 : (idx % 3 === 1 ? -1 : 1);
     var outX = cx + (-dy / len) * w * side, outY = cy + (dx / len) * w * side;
-    if (k === "West Bengal" && /(gold|rainbow|murshidabad|siliguri)/i.test(st.name || "")) outX -= 6.5;
+    if (k === "West Bengal" && /(gold|rainbow|vbs|murshidabad|siliguri)/i.test(st.name || "")) outX -= 3.2;
 
     return { sx: outX, sy: outY };
   }
