@@ -1556,7 +1556,7 @@ var EXTRA_FREQS = {
       document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && almOn) reqWakeLock(); });
       if (almIn) almIn.onchange = function () { if (almOn) almTargetTs = calcNextAlarmTs(almIn.value); };
 
-                  var almDurOpts =, almDurIdx = 2, almStopTmr = null;
+                        var almDurOpts =, almDurIdx = 2, almStopTmr = null;
 
 
       var almDurB = document.createElement("button"); almDurB.type = "button"; almDurB.id = "almDurBtn"; almDurB.textContent = "30m";
