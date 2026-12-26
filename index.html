@@ -707,7 +707,8 @@ style="display:none;position:fixed;right:12px;bottom:52px;width:230px;height:38p
         "Bihar": new Array(247, 192, 273, 201, 2.2), "Jharkhand": new Array(247, 218, 267, 230, 2.5),
 
 
-    "West Bengal": new Array(298, 192, 302, 236, 3.5), "Odisha": new Array(250, 250, 282, 272, 8),
+    "West Bengal": new Array(294, 192, 297, 236, 2.2),
+ "Odisha": new Array(250, 250, 282, 272, 8),
     "Chhattisgarh": new Array(214, 238, 226, 274, 4), "Madhya Pradesh": new Array(122, 218, 186, 238, 7),
     "Gujarat": new Array(36, 222, 66, 254, 10), "Maharashtra": new Array(84, 264, 158, 290, 11),
 
@@ -769,7 +770,10 @@ if (k === "Delhi" && total > 1) {
     var t = idx / (total - 1), cx = x1 + (x2 - x1) * t, cy = y1 + (y2 - y1) * t;
     var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
     var side = (idx % 3 === 0) ? 0 : (idx % 3 === 1 ? -1 : 1);
-    return { sx: cx + (-dy / len) * w * side, sy: cy + (dx / len) * w * side };
+    var outX = cx + (-dy / len) * w * side, outY = cy + (dx / len) * w * side;
+    i    if (k === "West Bengal" && /(gold|rainbow|murshidabad|siliguri)/i.test(st.name || "")) outX -= 6.5;
+
+    return { sx: outX, sy: outY };
   }
 
 
