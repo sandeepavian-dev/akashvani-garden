@@ -1555,6 +1555,16 @@ var EXTRA_FREQS = {
       }
       document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && almOn) reqWakeLock(); });
       if (almIn) almIn.onchange = function () { if (almOn) almTargetTs = calcNextAlarmTs(almIn.value); };
+            var almDurOpts =, almDurIdx = 2, almStopTmr = null;
+      var almDurB = document.createElement("button"); almDurB.type = "button"; almDurB.id = "almDurBtn"; almDurB.textContent = "30m";
+      almDurB.title = "Auto-stop duration after alarm wakes up";
+      almDurB.style.cssText = "padding:3px 7px;border-radius:5px;border:1px solid #2e3545;background:#10151f;color:#93c5fd;font-size:10.5px;font-weight:700;font-family:monospace;cursor:pointer;white-space:nowrap;";
+      almDurB.onclick = function () {
+        almDurIdx = (almDurIdx + 1) % almDurOpts.length;
+        var m = almDurOpts[almDurIdx];
+        this.textContent = m ? (m + "m") : "CONT";
+      };
+      almBox.insertBefore(almDurB, almB);
       almB.onclick = function () {
         almOn = !almOn;
         if (almOn) {
@@ -1564,6 +1574,7 @@ var EXTRA_FREQS = {
           reqWakeLock();
         } else {
           almTargetTs = 0;
+          if (almStopTmr) { clearTimeout(almStopTmr); almStopTmr = null; }
           relWakeLock();
         }
         this.textContent = almOn ? "ALARM: ON" : "ALARM: OFF";
@@ -1579,6 +1590,14 @@ var EXTRA_FREQS = {
           if (typeof initDSP === "function") initDSP();
           if (typeof acx !== "undefined" && acx && acx.state === "suspended") acx.resume();
           if (!playing && current) tune(current);
+          var stopMins = almDurOpts[almDurIdx];
+          if (almStopTmr) { clearTimeout(almStopTmr); almStopTmr = null; }
+          if (stopMins > 0) {
+            almStopTmr = setTimeout(function () {
+              if (playing && typeof stopAudio === "function") stopAudio();
+              else if (playing && $("playBtn")) $("playBtn").click();
+            }, stopMins * 60000);
+          }
         }
       }, 2000);
 
