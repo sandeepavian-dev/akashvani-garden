@@ -801,7 +801,15 @@ if (k === "Delhi" && total > 1) {
       if (/varanasi/i.test(st.name || "")) { outX -= 6.0; outY -= 4.5; }
       else if (/najibabad/i.test(st.name || "")) { outX -= 7.0; }
     }
-           if (k === "Assam") { outY -= 1.2; }
+               if (k === "Assam") { outY -= 1.2; }
+    if (k === "Odisha") {
+      var odN = st.name || "";
+      if (/baripada/i.test(odN)) { outX += 1.5; outY += 3.5; }
+      else if (/mahanadi/i.test(odN)) { outX -= 5.5; outY -= 3.0; }
+      else if (/sambalpur/i.test(odN)) { outX -= 5.0; outY -= 1.5; }
+      else if (/rourkela/i.test(odN)) { outX -= 3.5; outY -= 4.5; }
+    }
+
     if (k === "Arunachal Pradesh" && /(itanagar|pasighat|passighat)/i.test(st.name || "")) { outY -= 2.5; }
 
 
