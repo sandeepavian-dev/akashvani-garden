@@ -804,10 +804,13 @@ if (k === "Delhi" && total > 1) {
                if (k === "Assam") { outY -= 1.2; }
     if (k === "Odisha") {
       var odN = st.name || "";
-      if (/baripada/i.test(odN)) { outX += 1.5; outY += 3.5; }
-      else if (/mahanadi/i.test(odN)) { outX -= 5.5; outY -= 3.0; }
-      else if (/sambalpur/i.test(odN)) { outX -= 5.0; outY -= 1.5; }
-      else if (/rourkela/i.test(odN)) { outX -= 3.5; outY -= 4.5; }
+      if (/baripada/i.test(odN)) { outX -= 1.5; outY += 2.6; }
+      else if (/rainbow/i.test(odN)) { outX -= 6.5; }
+      else if (/keonjhar/i.test(odN)) { outX -= 4.5; }
+      else if (/mahanadi/i.test(odN)) { outX -= 16.0; outY -= 1.6; }
+      else if (/sambalpur/i.test(odN)) { outX -= 15.5; outY -= 2.4; }
+      else if (/joranda/i.test(odN)) { outX -= 8.5; }
+      else if (/rourkela/i.test(odN)) { outX -= 8.0; outY -= 4.5; }
     }
 
     if (k === "Arunachal Pradesh" && /(itanagar|pasighat|passighat)/i.test(st.name || "")) { outY -= 2.5; }
