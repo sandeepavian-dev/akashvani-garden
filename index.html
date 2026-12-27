@@ -813,7 +813,6 @@ if (k === "Delhi" && total > 1) {
             else if (/rourkela/i.test(odN)) { outX -= 8.0; outY -= 4.5; }
     }
     if (k === "Andhra Pradesh" && /rainbow/i.test(st.name || "") && idx > 5) { outX -= 2.5; outY -= 5.0; }
-    if (k === "Gujarat" && /vadodara/i.test(st.name || "")) { outX -= 6.5; }
 
 
     if (k === "Arunachal Pradesh" && /(itanagar|pasighat|passighat)/i.test(st.name || "")) { outY -= 2.5; }
@@ -2411,7 +2410,9 @@ var EXTRA_FREQS = {
 
     if(!target||document.getElementById("agGuardBox"))return;
     var shield=document.createElement("div");shield.id="agTouchShield";
-    shield.style.cssText="display:none;position:fixed;inset:0;z-index:10020;background:rgba(2,6,23,0.18);touch-action:none;";
+
+        shield.style.cssText="display:none;position:fixed;inset:0;z-index:10020;background:transparent;touch-action:none;";
+
     document.body.appendChild(shield);
     var box=document.createElement("div");box.id="agGuardBox";
     box.style.cssText="display:flex;align-items:center;justify-content:space-between;width:100%;padding:2px 14px;box-sizing:border-box;position:relative;z-index:10030;";
